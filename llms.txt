@@ -1,0 +1,11 @@
+# Probabilidad
+
+> La teoría de la probabilidad de un curso universitario completo: axiomas y σ-álgebras, probabilidad condicional y Bayes, variables y vectores aleatorios, momentos y funciones generatrices, los modelos discretos y continuos, la normal multivariante, sus distribuciones derivadas y las formas cuadráticas.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/mate-probabilidad/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/mate-probabilidad/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/mate-probabilidad/temario.md)
