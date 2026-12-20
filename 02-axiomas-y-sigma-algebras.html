@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Axiomas y σ-álgebras · Probabilidad · Probabilidad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La teoría de la probabilidad de un curso universitario completo: axiomas y σ-álgebras, probabilidad condicional y Bayes, variables y vectores aleatorios, momentos y funciones generatrices, los modelos discretos y continuos, la normal multivariante, sus distribuciones derivadas y las formas cuadráticas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="axiomas-y-sigma-algebras">
+<header class="topbar"><a class="brand" href="index.html"><b>Probabilidad</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 16</span><h1>σ-álgebras y los axiomas de Kolmogorov</h1><p class="lede">Toda regla para calcular probabilidades, desde «la probabilidad de no A es uno menos la de A» hasta la fórmula de inclusión y exclusión, se deduce de tres axiomas. Este capítulo los escribe y los demuestra todos. Antes elige sobre qué conjuntos se define la probabilidad: una **σ-álgebra**, una familia de sucesos cerrada bajo «no» y bajo «o» numerable. Aparecen la σ-álgebra generada, los **borelianos** de la recta, las consecuencias de los axiomas, las desigualdades de Boole y Bonferroni con la cartera de pólizas y la continuidad de la probabilidad, que permite pasar al límite en sucesiones de sucesos.</p><p class="descargas"><a href="02-axiomas-y-sigma-algebras.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="01-naturaleza-de-la-probabilidad.html">cap. 1</a>, la frecuencia relativa cumplió tres reglas: está entre 0 y 1, vale 1 en el suceso seguro y se suma en sucesos incompatibles. Este capítulo las convierte en axiomas y deduce de ellas el resto. Antes hay que contestar una pregunta que el cap. 1 dejó abierta: ¿a qué subconjuntos de <span class="math">\Omega</span> se les asigna probabilidad? La respuesta, una σ-álgebra, es el tema que <a href="https://aaramirez.github.io/medida/02-sigma-algebras.html" target="_blank" rel="noopener">Teoría de la medida</a> desarrolla a fondo; aquí se toma lo necesario y se mira con ojos de probabilidad.</p></div></section>
+<section><h2>σ-álgebra, espacio probabilizable y sus teoremas básicos</h2><div class="analogia"><b>Imagínalo así</b><p>Una oficina de informes responde preguntas de sí o no sobre lo que pasó en un experimento. Si sabe responder «¿ocurrió <span class="math">A</span>?», también sabe responder «¿no ocurrió <span class="math">A</span>?». Si sabe responder sobre cada uno de una lista de sucesos, también sabe responder «¿ocurrió alguno?». Una σ-álgebra es la lista de preguntas que la oficina sabe contestar, con esa doble garantía.</p></div><div class="prose"><p>¿Por qué no declarar suceso a todo subconjunto de <span class="math">\Omega</span>, como en el cap. 1? En los espacios finitos o numerables se puede, y se hace. En <span class="math">[0,1]</span> no: no existe ninguna función definida en <b>todos</b> los subconjuntos de <span class="math">[0,1]</span> que cumpla los axiomas y le dé a cada intervalo su longitud. El ejemplo que lo muestra, el conjunto de Vitali, está en <a href="https://aaramirez.github.io/medida/04-medida-de-lebesgue.html" target="_blank" rel="noopener">Teoría de la medida</a>. Hay que elegir una familia más chica de sucesos, y la elección tiene que ser estable bajo las operaciones del cap. 1.</p></div><div class="enunciado enunciado-definicion" id="prob02-sigma"><p class="enunciado-t"><b>Definición 2.1</b> <span class="nombre">(σ-álgebra y espacio probabilizable)</span></p><p>Una familia <span class="math">\mathcal F</span> de subconjuntos de <span class="math">\Omega</span> es una <b>σ-álgebra</b> (<i>σ-algebra</i>) si</p><p>(S1) <span class="math">\Omega\in\mathcal F</span>;</p><p>(S2) si <span class="math">A\in\mathcal F</span>, entonces <span class="math">A^c\in\mathcal F</span>;</p><p>(S3) si <span class="math">A_1,A_2,\ldots\in\mathcal F</span>, entonces <span class="math">\bigcup_{n=1}^\infty A_n\in\mathcal F</span>.</p><p>Si en (S3) solo se piden uniones finitas, <span class="math">\mathcal F</span> es un <b>álgebra</b> (<i>algebra</i> o <i>field of sets</i>). El par <span class="math">(\Omega,\mathcal F)</span> es un <b>espacio probabilizable</b> (<i>measurable space</i>), y los elementos de <span class="math">\mathcal F</span> son los sucesos.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres cajas: omega con algunos puntos, los resultados posibles; F con algunos subconjuntos dibujados como regiones, los sucesos; y el intervalo de 0 a 1. Una flecha de F al intervalo rotulada P. Una llave abarca las dos primeras cajas: espacio probabilizable; otra abarca las tres: espacio probabilizado.">
+<defs><marker id="p02d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20.0" y="40.0" width="200.0" height="170.0" rx="8" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/>
+<text x="32.0" y="62.0" class="t t-b" text-anchor="start">Ω</text>
+<circle cx="59.1" cy="135.3" r="3.2" style="fill:var(--ink)"/>
+<circle cx="121.9" cy="178.2" r="3.2" style="fill:var(--ink)"/>
+<circle cx="56.4" cy="101.8" r="3.2" style="fill:var(--ink)"/>
+<circle cx="136.2" cy="141.8" r="3.2" style="fill:var(--ink)"/>
+<circle cx="165.3" cy="140.7" r="3.2" style="fill:var(--ink)"/>
+<circle cx="156.9" cy="167.2" r="3.2" style="fill:var(--ink)"/>
+<circle cx="160.2" cy="145.4" r="3.2" style="fill:var(--ink)"/>
+<circle cx="78.4" cy="148.7" r="3.2" style="fill:var(--ink)"/>
+<circle cx="57.7" cy="173.0" r="3.2" style="fill:var(--ink)"/>
+<circle cx="111.9" cy="172.8" r="3.2" style="fill:var(--ink)"/>
+<circle cx="149.6" cy="156.5" r="3.2" style="fill:var(--ink)"/>
+<circle cx="73.6" cy="105.2" r="3.2" style="fill:var(--ink)"/>
+<circle cx="196.8" cy="186.5" r="3.2" style="fill:var(--ink)"/>
+<circle cx="168.8" cy="195.0" r="3.2" style="fill:var(--ink)"/>
+<circle cx="122.2" cy="84.2" r="3.2" style="fill:var(--ink)"/>
+<circle cx="94.5" cy="141.9" r="3.2" style="fill:var(--ink)"/>
+<circle cx="86.7" cy="129.9" r="3.2" style="fill:var(--ink)"/>
+<circle cx="180.2" cy="159.5" r="3.2" style="fill:var(--ink)"/>
+<circle cx="132.4" cy="78.0" r="3.2" style="fill:var(--ink)"/>
+<circle cx="153.7" cy="118.6" r="3.2" style="fill:var(--ink)"/>
+<circle cx="107.6" cy="122.9" r="3.2" style="fill:var(--ink)"/>
+<circle cx="133.7" cy="134.8" r="3.2" style="fill:var(--ink)"/>
+<text x="120.0" y="230.0" class="t t-s" text-anchor="middle">resultados posibles</text>
+<rect x="270.0" y="40.0" width="220.0" height="170.0" rx="8" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.4"/>
+<text x="282.0" y="62.0" class="t t-b" text-anchor="start" style="fill:var(--accent)">F</text>
+<ellipse cx="330" cy="110" rx="40" ry="28" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;opacity:.9"/>
+<ellipse cx="420" cy="100" rx="45" ry="32" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;opacity:.9"/>
+<ellipse cx="370" cy="165" rx="55" ry="22" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;opacity:.9"/>
+<text x="330.0" y="114.0" class="t t-b" text-anchor="middle">A</text>
+<text x="420.0" y="104.0" class="t t-b" text-anchor="middle">B</text>
+<text x="370.0" y="169.0" class="t t-s t-b" text-anchor="middle">Aᶜ ∪ B</text>
+<text x="380.0" y="230.0" class="t t-s" text-anchor="middle">sucesos: cerrados bajo ᶜ y ⋃ numerable</text>
+<path d="M620.0 50.0 L620.0 200.0" class="ln" style="stroke:var(--muted);stroke-width:3;fill:none"/>
+<path d="M612.0 50.0 L628.0 50.0" class="ln" style="stroke:var(--muted);stroke-width:2;fill:none"/>
+<text x="636.0" y="54.0" class="t t-s t-mono" text-anchor="start">1</text>
+<path d="M612.0 125.0 L628.0 125.0" class="ln" style="stroke:var(--muted);stroke-width:2;fill:none"/>
+<text x="636.0" y="129.0" class="t t-s t-mono" text-anchor="start">0,5</text>
+<path d="M612.0 200.0 L628.0 200.0" class="ln" style="stroke:var(--muted);stroke-width:2;fill:none"/>
+<text x="636.0" y="204.0" class="t t-s t-mono" text-anchor="start">0</text>
+<text x="620.0" y="230.0" class="t t-s t-mono" text-anchor="middle">[0, 1]</text>
+<path d="M490.0 110.0 L606.0 110.0" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none" marker-end="url(#p02d1-warm)"/>
+<text x="548.0" y="100.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">P</text>
+<path d="M330.0 110.0 L330.0 110.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M20.0 256.0 L20.0 264.0 L490.0 264.0 L490.0 256.0" class="ln" style="stroke:var(--accent);stroke-width:1.6;fill:none"/>
+<text x="255.0" y="282.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">espacio probabilizable (Ω, F)</text>
+<path d="M20.0 292.0 L20.0 300.0 L680.0 300.0 L680.0 292.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none"/>
+<text x="350.0" y="318.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">espacio probabilizado (Ω, F, P)</text>
+</svg></div><figcaption><b>Las tres piezas de un modelo.</b> Tres cajas de izquierda a derecha. La primera, <span class="math">\Omega</span>, con algunos puntos: los resultados posibles. La segunda, <span class="math">\mathcal F</span>, con algunos subconjuntos de <span class="math">\Omega</span> dibujados como regiones: los sucesos, cerrados bajo complemento y unión numerable. La tercera, el intervalo <span class="math">[0,1]</span>. Una flecha de <span class="math">\mathcal F</span> a <span class="math">[0,1]</span> rotulada <span class="math">P</span>, la probabilidad. Una llave abarca las dos primeras cajas: espacio probabilizable <span class="math">(\Omega,\mathcal F)</span>; otra abarca las tres: espacio probabilizado <span class="math">(\Omega,\mathcal F,P)</span>.</figcaption></figure><div class="enunciado enunciado-proposicion" id="prob02-cerrada"><p class="enunciado-t"><b>Proposición 2.2</b> <span class="nombre">(lo que una σ-álgebra contiene)</span></p><p>Si <span class="math">\mathcal F</span> es una σ-álgebra y <span class="math">A,B,A_1,A_2,\ldots\in\mathcal F</span>, entonces</p><p>(a) <span class="math">\varnothing\in\mathcal F</span>;</p><p>(b) <span class="math">A\cup B\in\mathcal F</span>, y toda unión finita de sucesos es un suceso;</p><p>(c) <span class="math">\bigcap_{n=1}^\infty A_n\in\mathcal F</span>, y <span class="math">A\cap B\in\mathcal F</span>;</p><p>(d) <span class="math">A\setminus B\in\mathcal F</span> y <span class="math">A\,\triangle\,B\in\mathcal F</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-cerrada">Proposición 2.2</a></summary><p>(a) <span class="math">\varnothing=\Omega^c</span>, por (S1) y (S2). (b) La sucesión <span class="math">A,B,\varnothing,\varnothing,\dots</span> está en <span class="math">\mathcal F</span> por (a), y su unión es <span class="math">A\cup B</span>, que está en <span class="math">\mathcal F</span> por (S3); lo mismo con <span class="math">n</span> sucesos seguidos de vacíos. (c) Por De Morgan (<a href="01-naturaleza-de-la-probabilidad.html">cap. 1</a>), <span class="math">\bigcap_nA_n=\bigl(\bigcup_nA_n^c\bigr)^c</span>; cada <span class="math">A_n^c</span> está por (S2), su unión por (S3) y el complemento otra vez por (S2). La intersección de dos es el caso <span class="math">A,B,\Omega,\Omega,\dots</span> (d) <span class="math">A\setminus B=A\cap B^c</span>, por (S2) y (c), y <span class="math">A\triangle B=(A\setminus B)\cup(B\setminus A)</span>, por (b). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Una σ-álgebra es, entonces, una familia donde se puede operar sin salir: con complementos, uniones e intersecciones, finitas o numerables, en cualquier orden.</p></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Arriba, los axiomas S1, S2 y S3. Flechas rotuladas llevan a las consecuencias: el vacío está en F; las uniones finitas, completando con vacíos; las intersecciones numerables, por De Morgan; la diferencia; la diferencia simétrica. Al pie: un álgebra tiene todas las flechas finitas y le faltan las numerables.">
+<defs><marker id="p02d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30.0" y="20.0" width="200.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="130.0" y="49.0" class="t t-b" text-anchor="middle">(S1) Ω ∈ F</text>
+<rect x="280.0" y="20.0" width="200.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="49.0" class="t t-b" text-anchor="middle">(S2) A ∈ F ⇒ Aᶜ ∈ F</text>
+<rect x="530.0" y="20.0" width="200.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="630.0" y="49.0" class="t t-b" text-anchor="middle">(S3) ⋃ₙ Aₙ ∈ F</text>
+<rect x="30.0" y="150.0" width="200.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="130.0" y="173.0" class="t t-b" text-anchor="middle">∅ ∈ F</text>
+<text x="130.0" y="191.0" class="t t-s" text-anchor="middle">∅ = Ωᶜ</text>
+<rect x="280.0" y="150.0" width="200.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="173.0" class="t t-b" text-anchor="middle">uniones finitas</text>
+<text x="380.0" y="191.0" class="t t-s" text-anchor="middle">A ∪ B ∪ ∅ ∪ ∅ ∪ …</text>
+<rect x="530.0" y="150.0" width="200.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="630.0" y="173.0" class="t t-b" text-anchor="middle">⋂ₙ Aₙ ∈ F</text>
+<text x="630.0" y="191.0" class="t t-s" text-anchor="middle">De Morgan</text>
+<rect x="150.0" y="270.0" width="200.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="250.0" y="293.0" class="t t-b" text-anchor="middle">A ∖ B ∈ F</text>
+<text x="250.0" y="311.0" class="t t-s" text-anchor="middle">A ∩ Bᶜ</text>
+<rect x="410.0" y="270.0" width="200.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="510.0" y="293.0" class="t t-b" text-anchor="middle">A △ B ∈ F</text>
+<text x="510.0" y="311.0" class="t t-s" text-anchor="middle">(A ∖ B) ∪ (B ∖ A)</text>
+<path d="M130.0 70.0 L130.0 146.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<path d="M380.0 70.0 L170.0 146.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<path d="M130.0 206.0 L360.0 206.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<path d="M630.0 70.0 L380.0 146.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<path d="M380.0 70.0 L600.0 146.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<path d="M630.0 70.0 L650.0 146.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<path d="M630.0 206.0 L290.0 266.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<path d="M380.0 70.0 L240.0 266.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<path d="M380.0 206.0 L480.0 266.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<path d="M290.0 298.0 L406.0 298.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p02d2-muted)"/>
+<rect x="30.0" y="350.0" width="700.0" height="50.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="371.0" class="t t-s" text-anchor="middle">álgebra: (S3) solo para uniones finitas; tiene todo lo de arriba en versión finita</text>
+<text x="380.0" y="389.0" class="t t-s" text-anchor="middle">y le faltan las uniones e intersecciones numerables</text>
+</svg></div><figcaption><b>Qué implica qué en una σ-álgebra.</b> Arriba, los tres axiomas (S1), (S2) y (S3) en cajas. Flechas rotuladas con el argumento llevan a las consecuencias: de (S1) y (S2), <span class="math">\varnothing\in\mathcal F</span>; de eso y (S3), las uniones finitas (completar con vacíos); de (S2), (S3) y De Morgan, las intersecciones numerables; de complemento e intersección, la diferencia; de diferencia y unión finita, la diferencia simétrica. Al pie, el contraste: un álgebra tiene todas las flechas finitas y le faltan las numerables.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="prob02-ej-sigmas"><p class="enunciado-t"><b>Ejemplo 2.3</b> <span class="nombre">(σ-álgebras y una que no lo es)</span></p><p>(a) La σ-álgebra <b>trivial</b> <span class="math">\{\varnothing,\Omega\}</span>, la más pequeña: solo se sabe que ocurrió algo.</p><p>(b) Las <b>partes</b> de <span class="math">\Omega</span>, <span class="math">2^\Omega</span>, la más grande: todo subconjunto es un suceso. Es la que se usa en los espacios finitos y numerables.</p><p>(c) Para un suceso <span class="math">A</span>, la familia <span class="math">\{\varnothing,A,A^c,\Omega\}</span>: lo que se sabe cuando solo se observa si ocurrió <span class="math">A</span>.</p><p>(d) En <span class="math">\Omega=\mathbb N</span>, la familia de los conjuntos <b>finitos o cofinitos</b> (de complemento finito) es un álgebra, pero no una σ-álgebra: cada <span class="math">\{2k\}</span> es finito, y la unión numerable de todos, los pares, no es finita ni cofinita.</p><p>(e) En <span class="math">\Omega=\mathbb R</span>, la familia de los conjuntos <b>numerables o conumerables</b> es una σ-álgebra (<a class="ref" href="#prob02-ejr-conumerable">Ejercicio 2.3</a>). No contiene a <span class="math">[0,1]</span>: es demasiado pobre para hablar de intervalos.</p></div><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Es σ-álgebra? Propón una colección de subconjuntos de un conjunto de cuatro puntos y mira qué axioma falla, con el suceso que falta resaltado</h3></div><p class="hint">Los 16 subconjuntos de <span class="math">\Omega=\{a,b,c,d\}</span> forman un diagrama por niveles, del vacío abajo a <span class="math">\Omega</span> arriba. Toca los subconjuntos para meterlos o sacarlos de tu colección, o parte de una de las colecciones de la lista. La lectura revisa (S1), (S2) y (S3) y nombra el primer suceso que falta; en el dibujo, lo que falta se resalta en otro color. «Completar» agrega lo que falta hasta obtener la σ-álgebra generada.</p><style>
+[id="02-lab-3"] canvas{max-width:640px;margin:0 auto;cursor:pointer}
+</style>
+<div class="opciones">
+  <label>Parte de una colección
+    <select id="p2c-pre">
+      <option value="triv">{∅, Ω}</option>
+      <option value="a" selected>{∅, {a}, {b, c, d}, Ω}</option>
+      <option value="ab">{∅, {a}, {b}, Ω}</option>
+      <option value="cad">{∅, {a}, {a, b}, Ω}</option>
+      <option value="part">partición {a, b} | {c} | {d}</option>
+      <option value="todo">las 16 partes de Ω</option>
+      <option value="nada">colección vacía</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="p2c-comp">Completar</button>
+  <button type="button" id="p2c-limpiar">Vaciar</button>
+</div>
+<canvas id="p2c-cv" role="img" aria-label="Los 16 subconjuntos de a, b, c, d en cinco niveles, del vacío abajo a omega arriba, unidos por líneas cuando uno se obtiene del otro agregando un punto. Los de tu colección están rellenos; los que faltan para que sea una σ-álgebra tienen un anillo de otro color."></canvas>
+<p class="hint">Toca un subconjunto en el dibujo para meterlo o sacarlo de tu colección. En un conjunto finito, el axioma de uniones numerables se reduce a uniones de dos en dos.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>en tu colección</span><span><i style="background:var(--warm)"></i>falta para ser σ-álgebra</span><span><i style="background:var(--line)"></i>no hace falta</span></div>
+<div class="readout texto" id="p2c-out" aria-live="polite"></div></div><div class="prose"><p>En un conjunto finito, (S3) se reduce a uniones finitas, así que las álgebras y las σ-álgebras coinciden. La diferencia solo aparece en los espacios infinitos, y es la que permite pasar al límite.</p></div><div class="enunciado enunciado-proposicion" id="prob02-interseccion"><p class="enunciado-t"><b>Proposición 2.4</b> <span class="nombre">(intersección de σ-álgebras)</span></p><p>Si <span class="math">(\mathcal F_i)_{i\in I}</span> es una familia cualquiera de σ-álgebras sobre <span class="math">\Omega</span>, entonces <span class="math">\bigcap_{i\in I}\mathcal F_i</span> (los conjuntos que están en todas) es una σ-álgebra.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-interseccion">Proposición 2.4</a></summary><p><span class="math">\Omega</span> está en cada <span class="math">\mathcal F_i</span>. Si <span class="math">A</span> está en todas, <span class="math">A^c</span> está en todas, porque cada una cumple (S2). Si cada <span class="math">A_n</span> está en todas, su unión está en todas, porque cada una cumple (S3). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La unión de dos σ-álgebras, en cambio, no tiene por qué serlo: en <span class="math">\Omega=\{1,2,3\}</span>, la unión de <span class="math">\{\varnothing,\{1\},\{2,3\},\Omega\}</span> y <span class="math">\{\varnothing,\{2\},\{1,3\},\Omega\}</span> contiene <span class="math">\{1\}</span> y <span class="math">\{2\}</span>, pero no <span class="math">\{1,2\}</span>.</p></div></section>
+<section><h2>La σ-álgebra generada y los borelianos de la recta</h2><div class="prose"><p>Casi nunca se escribe una σ-álgebra elemento por elemento: se dice qué sucesos interesan y se toma la menor σ-álgebra que los contiene.</p></div><div class="enunciado enunciado-definicion" id="prob02-generada"><p class="enunciado-t"><b>Definición 2.5</b> <span class="nombre">(σ-álgebra generada)</span></p><p>Sea <span class="math">\mathcal C</span> una familia de subconjuntos de <span class="math">\Omega</span>. La <b>σ-álgebra generada</b> (<i>generated σ-algebra</i>) por <span class="math">\mathcal C</span> es</p><div class="math-display" id="eq:prob02-generada">\sigma(\mathcal C)=\bigcap\{\mathcal F:\ \mathcal F\text{ es σ-álgebra sobre }\Omega\text{ y }\mathcal C\subseteq\mathcal F\}.\tag{2.1}</div></div><div class="prose"><p>La intersección no es vacía, porque <span class="math">2^\Omega</span> es una de esas σ-álgebras, y por la <a class="ref" href="#prob02-interseccion">Proposición 2.4</a> es una σ-álgebra. Contiene a <span class="math">\mathcal C</span> y está contenida en cualquier σ-álgebra que contenga a <span class="math">\mathcal C</span>: es <b>la menor</b>. Esa propiedad es la que se usa en las demostraciones: para probar que <span class="math">\sigma(\mathcal C)\subseteq\mathcal G</span> basta ver que <span class="math">\mathcal G</span> es una σ-álgebra y que contiene a <span class="math">\mathcal C</span>.</p></div><div class="enunciado enunciado-proposicion" id="prob02-particion"><p class="enunciado-t"><b>Proposición 2.6</b> <span class="nombre">(la σ-álgebra de una partición)</span></p><p>Si <span class="math">\{B_1,B_2,\dots\}</span> es una partición finita o numerable de <span class="math">\Omega</span>, entonces <span class="math">\sigma(\{B_1,B_2,\dots\})</span> es la familia de las uniones <span class="math">\bigcup_{j\in J}B_j</span>, con <span class="math">J</span> un conjunto cualquiera de índices. Si la partición tiene <span class="math">k</span> bloques, la σ-álgebra tiene <span class="math">2^k</span> sucesos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-particion">Proposición 2.6</a></summary><p>Sea <span class="math">\mathcal G</span> la familia de esas uniones. Toda σ-álgebra que contenga a los bloques contiene sus uniones numerables, así que <span class="math">\mathcal G\subseteq\sigma(\{B_j\})</span>. Al revés, basta ver que <span class="math">\mathcal G</span> es una σ-álgebra, porque contiene a cada bloque. <span class="math">\Omega</span> es la unión de todos los bloques. El complemento de <span class="math">\bigcup_{j\in J}B_j</span> es <span class="math">\bigcup_{j\notin J}B_j</span>, porque los bloques son disjuntos y cubren <span class="math">\Omega</span>. Una unión de uniones de bloques es la unión de los bloques de la unión de los conjuntos de índices. Distintos <span class="math">J</span> dan uniones distintas, porque los bloques no son vacíos y son disjuntos; con <span class="math">k</span> bloques hay <span class="math">2^k</span> conjuntos <span class="math">J</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="A la izquierda, omega dividido en tres bloques B1, B2 y B3. A la derecha, los ocho sucesos de la σ-álgebra generada como diagrama por niveles: abajo el vacío; luego los tres bloques; luego las tres uniones de dos bloques; arriba omega. Líneas unen cada suceso con los que lo contienen; una línea punteada une cada suceso con su complemento.">
+<rect x="20.0" y="60.0" width="230.0" height="230.0" rx="0" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/>
+<rect x="20.0" y="60.0" width="90.0" height="230.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="65.0" y="180.0" class="t t-b" text-anchor="middle">B₁</text>
+<rect x="110.0" y="60.0" width="140.0" height="110.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="180.0" y="120.0" class="t t-b" text-anchor="middle">B₂</text>
+<rect x="110.0" y="170.0" width="140.0" height="120.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="180.0" y="235.0" class="t t-b" text-anchor="middle">B₃</text>
+<text x="30.0" y="50.0" class="t t-b" text-anchor="start">Ω</text>
+<text x="135.0" y="320.0" class="t t-s" text-anchor="middle">partición: disjuntos y cubren Ω</text>
+<path d="M520.0 324.0 L410.0 261.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M520.0 324.0 L520.0 261.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M520.0 324.0 L630.0 261.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M410.0 229.0 L410.0 166.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M410.0 229.0 L520.0 166.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M520.0 229.0 L410.0 166.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M520.0 229.0 L630.0 166.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M630.0 229.0 L520.0 166.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M630.0 229.0 L630.0 166.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M410.0 134.0 L520.0 71.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M520.0 134.0 L520.0 71.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M630.0 134.0 L520.0 71.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M440.0 237.0 L600.0 158.0" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+<path d="M550.0 237.0 L490.0 158.0" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+<path d="M660.0 237.0 L380.0 158.0" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+<rect x="474.0" y="324.0" width="92.0" height="32.0" rx="16" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="520.0" y="345.0" class="t t-s t-b" text-anchor="middle">∅</text>
+<rect x="364.0" y="229.0" width="92.0" height="32.0" rx="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="410.0" y="250.0" class="t t-s t-b" text-anchor="middle">B₁</text>
+<rect x="474.0" y="229.0" width="92.0" height="32.0" rx="16" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="520.0" y="250.0" class="t t-s t-b" text-anchor="middle">B₂</text>
+<rect x="584.0" y="229.0" width="92.0" height="32.0" rx="16" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="630.0" y="250.0" class="t t-s t-b" text-anchor="middle">B₃</text>
+<rect x="364.0" y="134.0" width="92.0" height="32.0" rx="16" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="410.0" y="155.0" class="t t-s t-b" text-anchor="middle">B₁ ∪ B₂</text>
+<rect x="474.0" y="134.0" width="92.0" height="32.0" rx="16" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="520.0" y="155.0" class="t t-s t-b" text-anchor="middle">B₁ ∪ B₃</text>
+<rect x="584.0" y="134.0" width="92.0" height="32.0" rx="16" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="630.0" y="155.0" class="t t-s t-b" text-anchor="middle">B₂ ∪ B₃</text>
+<rect x="474.0" y="39.0" width="92.0" height="32.0" rx="16" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="520.0" y="60.0" class="t t-s t-b" text-anchor="middle">Ω</text>
+<text x="750.0" y="30.0" class="t t-b" text-anchor="end">2³ = 8 sucesos</text>
+<text x="750.0" y="50.0" class="t t-s t-m" text-anchor="end">punteado: complementos</text>
+</svg></div><figcaption><b>La σ-álgebra de una partición en tres bloques.</b> A la izquierda, <span class="math">\Omega</span> dividido en tres bloques <span class="math">B_1</span>, <span class="math">B_2</span> y <span class="math">B_3</span>. A la derecha, los <span class="math">2^3=8</span> sucesos de <span class="math">\sigma(\{B_1,B_2,B_3\})</span> como diagrama por niveles: abajo <span class="math">\varnothing</span>; en el primer nivel los tres bloques; en el segundo las tres uniones de dos bloques, que son los complementos de los del primer nivel; arriba <span class="math">\Omega</span>. Las líneas unen cada suceso con los que lo contienen, y una línea punteada une cada suceso con su complemento.</figcaption></figure><div class="prose"><p>Con dos sucesos <span class="math">A</span> y <span class="math">B</span> que no forman una partición, se arma primero la partición en <b>átomos</b> (<i>atoms</i>): <span class="math">A\cap B</span>, <span class="math">A\cap B^c</span>, <span class="math">A^c\cap B</span> y <span class="math">A^c\cap B^c</span>, descartando los vacíos. La σ-álgebra generada por <span class="math">\{A,B\}</span> es la de esa partición, con a lo sumo <span class="math">2^4=16</span> sucesos. En los espacios finitos toda σ-álgebra sale así, y por eso su número de sucesos es siempre una potencia de 2 (<a class="ref" href="#prob02-ejr-potencia">Ejercicio 2.8</a>).</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Genera la σ-álgebra de una partición: elige los bloques y mira aparecer todos los sucesos que hay que agregar</h3></div><p class="hint">Hay dos modos. En «Elige los bloques», toca cada cara de un dado para cambiarla de bloque. En «Desde dos sucesos», marca qué caras están en <span class="math">A</span> y cuáles en <span class="math">B</span>, y la página arma los átomos. En los dos casos aparece la lista completa de los sucesos de la σ-álgebra generada, cada uno como unión de bloques, con los que diste marcados y los agregados en otro color. La lectura da el número de bloques <span class="math">k</span> y el de sucesos, <span class="math">2^k</span>.</p><style>
+[id="02-lab-1"] canvas{max-width:560px;margin:0 auto}
+[id="02-lab-1"] .p2a-fila{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.35rem 0}
+[id="02-lab-1"] .p2a-fila b{min-width:5.5rem;font:600 13px var(--f-display)}
+[id="02-lab-1"] .p2a-fila button{min-width:2.6rem}
+[id="02-lab-1"] .p2a-fila button.on{background:var(--accent-soft);border-color:var(--accent)}
+[id="02-lab-1"] .p2a-lista{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;margin:.6rem 0}
+[id="02-lab-1"] .p2a-ch{font:12px var(--f-mono);padding:.12rem .45rem;border-radius:6px;border:1px solid var(--line);background:var(--warm-soft)}
+[id="02-lab-1"] .p2a-ch.dado{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+</style>
+<div class="opciones">
+  <label>Modo
+    <select id="p2a-modo">
+      <option value="bloques" selected>Elige los bloques</option>
+      <option value="ab">Desde dos sucesos A y B</option>
+    </select></label>
+</div>
+<div id="p2a-bl">
+  <div class="p2a-fila"><b>Cara → bloque</b><span id="p2a-caras"></span></div>
+</div>
+<div id="p2a-ab" hidden>
+  <div class="p2a-fila"><b>Caras en A</b><span id="p2a-a"></span></div>
+  <div class="p2a-fila"><b>Caras en B</b><span id="p2a-b"></span></div>
+</div>
+<canvas id="p2a-cv" role="img" aria-label="Las seis caras de un dado como círculos coloreados según el bloque o el átomo al que pertenecen; en el modo de dos sucesos, contornos que marcan A y B."></canvas>
+<div class="p2a-lista" id="p2a-lista" aria-label="Sucesos de la σ-álgebra generada"></div>
+<p class="hint">Cada suceso de la σ-álgebra generada es una unión de bloques. Los recuadros azules son los conjuntos que diste; los anaranjados, los que la σ-álgebra obliga a agregar.</p>
+<div class="readout texto" id="p2a-out" aria-live="polite"></div></div><div class="prose"><p>En la recta, los sucesos que interesan son los intervalos: «la espera dura menos de dos minutos», «el monto está entre 1000 y 2000 dólares».</p></div><div class="enunciado enunciado-definicion" id="prob02-borel"><p class="enunciado-t"><b>Definición 2.7</b> <span class="nombre">(borelianos)</span></p><p>La σ-álgebra de <b>Borel</b> (<i>Borel σ-algebra</i>) de la recta es <span class="math">\mathcal B(\mathbb R)=\sigma(\{\text{abiertos de }\mathbb R\})</span>. Sus elementos son los <b>borelianos</b> (<i>Borel sets</i>). En <span class="math">\mathbb R^n</span>, <span class="math">\mathcal B(\mathbb R^n)</span> es la σ-álgebra generada por los abiertos de <span class="math">\mathbb R^n</span>.</p></div><div class="enunciado enunciado-teorema" id="prob02-generadores"><p class="enunciado-t"><b>Teorema 2.8</b> <span class="nombre">(generadores de los borelianos)</span></p><p><span class="math">\mathcal B(\mathbb R)</span> también es la σ-álgebra generada por cualquiera de estas familias: los intervalos <span class="math">(a,b]</span>; los intervalos <span class="math">(a,b)</span>; las semirrectas <span class="math">(-\infty,x]</span>, con <span class="math">a,b,x\in\mathbb R</span>. Se puede además pedir que <span class="math">a</span>, <span class="math">b</span> y <span class="math">x</span> sean racionales.</p></div><div class="prose"><p>La idea: cada familia se escribe con operaciones numerables a partir de cualquiera de las otras, y la minimalidad de la σ-álgebra generada hace el resto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-generadores">Teorema 2.8</a></summary><p>Sean <span class="math">\mathcal A_{\mathbb Q}</span>, <span class="math">\mathcal C_{\mathbb Q}</span> y <span class="math">\mathcal S_{\mathbb Q}</span> las familias de los <span class="math">(r,s)</span>, de los <span class="math">(r,s]</span> y de las <span class="math">(-\infty,r]</span> con extremos racionales. Se demuestra la cadena</p><div class="math-display">\mathcal B(\mathbb R)\subseteq\sigma(\mathcal A_{\mathbb Q})\subseteq\sigma(\mathcal C_{\mathbb Q})\subseteq\sigma(\mathcal S_{\mathbb Q})\subseteq\mathcal B(\mathbb R).</div><p>En cada paso basta ver que los generadores de la izquierda están en la σ-álgebra de la derecha, porque la σ-álgebra generada es la menor que los contiene.</p><p><b>Primer paso.</b> Todo abierto <span class="math">U</span> es la unión de los intervalos <span class="math">(r,s)</span> con <span class="math">r,s</span> racionales y <span class="math">(r,s)\subseteq U</span>: si <span class="math">x\in U</span>, hay <span class="math">\varepsilon</span> con <span class="math">(x-\varepsilon,x+\varepsilon)\subseteq U</span>, y hay racionales <span class="math">r\in(x-\varepsilon,x)</span> y <span class="math">s\in(x,x+\varepsilon)</span>. Esos intervalos son numerables, porque los pares de racionales lo son, así que <span class="math">U\in\sigma(\mathcal A_{\mathbb Q})</span>.</p><p><b>Segundo paso.</b> <span class="math">(r,s)=\bigcup_n(r,\,s-1/n]</span>, y si <span class="math">r,s</span> son racionales, también lo son los <span class="math">s-1/n</span>.</p><p><b>Tercer paso.</b> <span class="math">(r,s]=(-\infty,s]\setminus(-\infty,r]</span>.</p><p><b>Cuarto paso.</b> <span class="math">(-\infty,r]</span> es cerrado, complemento del abierto <span class="math">(r,\infty)</span>.</p><p>Así las cuatro σ-álgebras son iguales. Para las familias con extremos reales, cada una contiene a su versión racional y está formada por borelianos (<span class="math">(a,b)</span> es abierto, <span class="math">(-\infty,x]</span> es cerrado y <span class="math">(a,b]=(a,\infty)\cap(-\infty,b]</span>), así que su σ-álgebra generada queda entre <span class="math">\sigma</span> de la versión racional, que es <span class="math">\mathcal B(\mathbb R)</span>, y <span class="math">\mathcal B(\mathbb R)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Que las semirrectas <span class="math">(-\infty,x]</span> generen los borelianos tiene una consecuencia que el <a href="05-variables-aleatorias.html">cap. 5</a> aprovecha: para conocer la probabilidad de todo boreliano basta conocerla en las semirrectas, es decir, conocer la función de distribución <span class="math">F(x)=P((-\infty,x])</span>. Que eso baste es un teorema de unicidad que se enuncia en la última sección.</p></div><figure class="fig fig-flujo" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 820 420" role="img" aria-label="Cuatro cajas en círculo: abiertos, intervalos abiertos, intervalos semiabiertos y semirrectas. Entre cada par vecino, flechas con la operación que convierte una familia en la otra. En el centro, los borelianos de la recta. Al costado, los borelianos que salen de ahí: un punto, los racionales, los cerrados y el conjunto de Cantor.">
+<defs><marker id="p02d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="30.0" width="180.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="110.0" y="59.0" class="t t-b" text-anchor="middle">abiertos de ℝ</text>
+<rect x="410.0" y="30.0" width="180.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="500.0" y="59.0" class="t t-b" text-anchor="middle">intervalos (a, b)</text>
+<rect x="410.0" y="310.0" width="180.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="500.0" y="339.0" class="t t-b" text-anchor="middle">intervalos (a, b]</text>
+<rect x="20.0" y="310.0" width="180.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="110.0" y="339.0" class="t t-b" text-anchor="middle">semirrectas (−∞, x]</text>
+<rect x="180.0" y="165.0" width="230.0" height="60.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="295.0" y="190.0" class="t t-b" text-anchor="middle">B(ℝ)</text>
+<text x="295.0" y="208.0" class="t t-s" text-anchor="middle">la misma σ-álgebra</text>
+<path d="M200.0 46.0 L406.0 46.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d4-muted)"/>
+<text x="303.0" y="38.0" class="t t-xs" text-anchor="middle">cada (a, b) es abierto</text>
+<path d="M406.0 64.0 L200.0 64.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d4-muted)"/>
+<text x="303.0" y="80.0" class="t t-xs" text-anchor="middle">abierto = ⋃ de (r, s) con r, s ∈ ℚ</text>
+<path d="M470.0 80.0 L470.0 306.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d4-muted)"/>
+<text x="462.0" y="270.0" class="t t-xs" text-anchor="end">(a, b] = ⋂ₙ (a, b + 1/n)</text>
+<path d="M540.0 306.0 L540.0 80.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d4-muted)"/>
+<text x="548.0" y="120.0" class="t t-xs" text-anchor="start">(a, b) = ⋃ₙ (a, b − 1/n]</text>
+<path d="M406.0 326.0 L200.0 326.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d4-muted)"/>
+<text x="303.0" y="318.0" class="t t-xs" text-anchor="middle">(−∞, x] = ⋃ₙ (x − n, x]</text>
+<path d="M200.0 344.0 L406.0 344.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d4-muted)"/>
+<text x="303.0" y="362.0" class="t t-xs" text-anchor="middle">(a, b] = (−∞, b] ∖ (−∞, a]</text>
+<path d="M110.0 80.0 L202.5 137.5" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+<path d="M500.0 80.0 L397.5 137.5" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+<path d="M500.0 310.0 L397.5 252.5" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+<path d="M110.0 310.0 L202.5 252.5" class="ln" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+<rect x="625.0" y="120.0" width="185.0" height="170.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="717.0" y="144.0" class="t t-s t-b" text-anchor="middle">también borelianos</text>
+<text x="637.0" y="172.0" class="t t-xs" text-anchor="start">{x} = ⋂ₙ (x − 1/n, x]</text>
+<text x="637.0" y="200.0" class="t t-xs" text-anchor="start">ℚ: ⋃ numerable de puntos</text>
+<text x="637.0" y="228.0" class="t t-xs" text-anchor="start">cerrados: complementos</text>
+<text x="637.0" y="256.0" class="t t-xs" text-anchor="start">Cantor: [0, 1] ∖ ⋃ tercios</text>
+</svg></div><figcaption><b>Cuatro puertas a los mismos borelianos.</b> Cuatro cajas en círculo: abiertos, intervalos <span class="math">(a,b)</span>, intervalos <span class="math">(a,b]</span> y semirrectas <span class="math">(-\infty,x]</span>. Entre cada par vecino, flechas en los dos sentidos con la operación que convierte una familia en la otra: unión numerable de intervalos racionales; <span class="math">\bigcup_n(a,b-1/n]</span> y <span class="math">\bigcap_n(a,b+1/n)</span>; diferencia de semirrectas y <span class="math">\bigcup_n(x-n,x]</span>. En el centro, <span class="math">\mathcal B(\mathbb R)</span>. Al costado, los borelianos que salen de ahí: un punto, los racionales, los cerrados, el conjunto de Cantor.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="prob02-ej-borelianos"><p class="enunciado-t"><b>Ejemplo 2.9</b> <span class="nombre">(algunos borelianos)</span></p><p>(a) Un punto: <span class="math">\{x\}=\bigcap_n(x-1/n,\,x]</span>.</p><p>(b) Todo conjunto numerable, como <span class="math">\mathbb Q</span> o <span class="math">\mathbb Q\cap[0,1]</span>: es la unión numerable de sus puntos. Su complemento, los irracionales, también es boreliano.</p><p>(c) Todo cerrado, por ser complemento de un abierto. Y las uniones numerables de cerrados y las intersecciones numerables de abiertos, y así sin fin.</p><p>(d) El <b>conjunto de Cantor</b> (<i>Cantor set</i>): de <span class="math">[0,1]</span> se quita el tercio central abierto <span class="math">(1/3,2/3)</span>, de cada uno de los dos tramos que quedan su tercio central, y así sucesivamente. En el paso <span class="math">n</span> quedan <span class="math">2^n</span> intervalos cerrados de longitud <span class="math">3^{-n}</span>, con longitud total <span class="math">(2/3)^n</span>. El conjunto de Cantor es lo que queda al final: <span class="math">[0,1]</span> menos una unión numerable de intervalos abiertos, un cerrado y por eso boreliano. Su longitud es 0 y, sin embargo, tiene tantos puntos como <span class="math">[0,1]</span>.</p></div><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Borelianos desde intervalos: combina intervalos con uniones numerables y complementos y mira construirse un punto, los racionales de [0, 1] y el conjunto de Cantor</h3></div><p class="hint">Elige qué construir. Para el punto, mueve <span class="math">n</span> y mira la intersección de los intervalos <span class="math">(x-1/n,\,x]</span> encogerse. Para los racionales, agrega racionales de <span class="math">[0,1]</span> ordenados por denominador, cada uno cubierto por un intervalo de longitud <span class="math">\varepsilon/2^k</span>: la unión numerable de puntos es boreliana y la longitud total de la cubierta nunca pasa de <span class="math">\varepsilon</span>. Para el conjunto de Cantor, avanza los pasos y mira quitarse los tercios centrales. La lectura dice qué operación se usó (intersección numerable, unión numerable o complemento) y cuánta longitud queda.</p><style>
+[id="02-lab-4"] canvas{max-width:680px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Qué construir
+    <select id="p2d-modo">
+      <option value="punto" selected>un punto: {1/2} = ⋂ (1/2 − 1/n, 1/2]</option>
+      <option value="rac">los racionales de [0, 1]: unión numerable de puntos</option>
+      <option value="cantor">el conjunto de Cantor: [0, 1] menos tercios abiertos</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl"><span id="p2d-n-t">n =</span> <output id="p2d-n-o"></output>
+    <input id="p2d-n" type="range" min="1" max="40" step="1" value="3"></label>
+  <label class="ctl">ε de la cubierta (racionales) = <output id="p2d-e-o"></output>
+    <input id="p2d-e" type="range" min="5" max="100" step="5" value="50"></label>
+</div>
+<canvas id="p2d-cv" role="img" aria-label="La recta entre 0 y 1 con la construcción elegida: intervalos que se encogen hacia el punto un medio, racionales cubiertos por intervalos cada vez más cortos, o los pasos del conjunto de Cantor como filas de intervalos que se parten en tercios."></canvas>
+<p class="hint">Todos estos conjuntos se obtienen de intervalos con uniones numerables, intersecciones numerables y complementos: son borelianos.</p>
+<div class="readout texto" id="p2d-out" aria-live="polite"></div></div><div class="prose"><p>¿Es boreliano todo subconjunto de la recta? No. Hay tantos borelianos como números reales, mientras que los subconjuntos de <span class="math">\mathbb R</span> son estrictamente más (<a href="https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html" target="_blank" rel="noopener">Lógica y conjuntos, cap. 9</a>); la demostración de que <span class="math">\mathcal B(\mathbb R)</span> tiene la cardinalidad del continuo usa inducción transfinita y no se hace aquí. Lo que importa en la práctica es lo contrario: todo conjunto que aparece en un cálculo de probabilidades, descrito con desigualdades, uniones, intersecciones y límites, es boreliano.</p></div></section>
+<section><h2>Función de probabilidad y espacio probabilizado: los tres axiomas</h2><div class="enunciado enunciado-definicion" id="prob02-axiomas"><p class="enunciado-t"><b>Definición 2.10</b> <span class="nombre">(los axiomas de Kolmogorov)</span></p><p>Sea <span class="math">(\Omega,\mathcal F)</span> un espacio probabilizable. Una <b>función de probabilidad</b> o <b>probabilidad</b> (<i>probability measure</i>) es una función <span class="math">P:\mathcal F\to\mathbb R</span> que cumple</p><p>(A1) <span class="math">P(A)\ge0</span> para todo <span class="math">A\in\mathcal F</span>;</p><p>(A2) <span class="math">P(\Omega)=1</span>;</p><p>(A3) si <span class="math">A_1,A_2,\ldots\in\mathcal F</span> son incompatibles dos a dos, <span class="math">P\Bigl(\bigcup_{n=1}^\infty A_n\Bigr)=\sum_{n=1}^\infty P(A_n)</span>.</p><p>La terna <span class="math">(\Omega,\mathcal F,P)</span> es un <b>espacio probabilizado</b> o <b>espacio de probabilidad</b> (<i>probability space</i>). La propiedad (A3) se llama <b>aditividad numerable</b> o <b>σ-aditividad</b> (<i>countable additivity</i>).</p></div><div class="prose"><p>(A1) y (A2) son las reglas (a) y (b) de la frecuencia en el <a href="01-naturaleza-de-la-probabilidad.html">cap. 1</a>; (A3) es su regla (c), extendida a infinitos sucesos. La serie de (A3) es de términos no negativos, así que tiene sentido aunque diverja; el axioma dice que converge a la probabilidad de la unión. Y como no depende del orden de los <span class="math">A_n</span>, tampoco su suma (<a href="https://aaramirez.github.io/mate-sucesiones-y-series/04-series-y-suma.html" target="_blank" rel="noopener">Sucesiones y series</a>).</p></div><div class="enunciado enunciado-ejemplo" id="prob02-ej-discreto"><p class="enunciado-t"><b>Ejemplo 2.11</b> <span class="nombre">(los espacios discretos)</span></p><p>Sea <span class="math">\Omega</span> finito o numerable, <span class="math">\mathcal F=2^\Omega</span>, y pesos <span class="math">p_\omega\ge0</span> con <span class="math">\sum_{\omega\in\Omega}p_\omega=1</span>. Entonces <span class="math">P(A)=\sum_{\omega\in A}p_\omega</span> es una probabilidad. (A1) y (A2) son inmediatos. Para (A3), si los <span class="math">A_n</span> son disjuntos, cada punto de la unión está en exactamente un <span class="math">A_n</span>, y una serie de términos no negativos se puede reagrupar por bloques sin cambiar su suma: <span class="math">\sum_{\omega\in\bigcup A_n}p_\omega=\sum_n\sum_{\omega\in A_n}p_\omega</span>. Casos particulares: el <b>equiprobable</b> (<i>uniform</i>) en <span class="math">\Omega</span> finito, <span class="math">p_\omega=1/|\Omega|</span>, que es la regla de Laplace; la <b>delta de Dirac</b> (<i>Dirac measure</i>) <span class="math">\delta_{\omega_0}</span>, con todo el peso en un punto. Y al revés: toda probabilidad sobre un <span class="math">\Omega</span> numerable con <span class="math">\mathcal F=2^\Omega</span> es de esta forma, con <span class="math">p_\omega=P(\{\omega\})</span>, por (A3).</p></div><div class="enunciado enunciado-observacion" id="prob02-cartera"><p class="enunciado-t"><b>Observación 2.12</b> <span class="nombre">(La cartera)</span></p><p>En el espacio <span class="math">\Omega=\{0,1\}^{200}</span> del <a href="01-naturaleza-de-la-probabilidad.html">cap. 1</a>, con <span class="math">N(\omega)</span> el número de pólizas con siniestro, el modelo del curso le da a cada lista el peso <span class="math">p_\omega=p^{N(\omega)}(1-p)^{200-N(\omega)}</span>, con <span class="math">p=0{,}02</span>. Los pesos suman 1 por el binomio de Newton: hay <span class="math">\binom{200}{k}</span> listas con <span class="math">N=k</span>, y <span class="math">\sum_k\binom{200}kp^k(1-p)^{200-k}=(p+1-p)^{200}=1</span>. Por el ejemplo anterior, eso define una probabilidad, y en ella <span class="math">P(A_i)=p</span> para cada póliza (<a class="ref" href="#prob02-ejr-cartera">Ejercicio 2.4</a>). Que esos pesos expresen la independencia entre pólizas es tema del <a href="04-probabilidad-condicional.html">cap. 4</a>.</p></div><div class="prose"><p>¿Por qué aditividad numerable, y no finita, ni arbitraria? <b>Arbitraria</b>, para familias no numerables, no puede ser: en la probabilidad uniforme de <span class="math">[0,1]</span>, cada punto tiene probabilidad 0, y <span class="math">[0,1]</span> es la unión de sus puntos; una suma no numerable de ceros daría <span class="math">P([0,1])=0</span>. <b>Solo finita</b> es demasiado débil. Existen funciones finitamente aditivas sobre las partes de <span class="math">\mathbb N</span> que le dan 0 a cada número y 1 a <span class="math">\mathbb N</span>, algo así como «elegir un entero al azar, todos con la misma probabilidad». De Finetti las aceptaba, pero con ellas no se puede pasar al límite, y la continuidad de la última sección se pierde. La aditividad numerable es el punto medio que permite límites sin caer en contradicciones.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los tres axiomas en los 64 sucesos de un dado</h3></div><p>Vas a definir funciones sobre los <span class="math">2^6=64</span> subconjuntos de las caras de un dado y a comprobar, uno por uno, si cumplen los axiomas. Trabaja en la carpeta <code>probabilidad</code> del <a href="01-naturaleza-de-la-probabilidad.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\probabilidad</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/probabilidad</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>axiomas_dado.py</code> dentro de <code>probabilidad</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Verifica los tres axiomas de Kolmogorov enumerando los 2^6 = 64 sucesos de un dado.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python axiomas_dado.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import combinations</span>
+<span class="ln">from fractions import Fraction as Fr</span>
+<span class="ln"></span>
+<span class="ln">caras = (1, 2, 3, 4, 5, 6)</span>
+<span class="ln"># todos los subconjuntos de {1, ..., 6}: la σ-álgebra de partes, con 64 sucesos</span>
+<span class="ln">sucesos = [frozenset(c) for k in range(7) for c in combinations(caras, k)]</span>
+<span class="ln">omega = frozenset(caras)</span>
+<span class="ln"></span>
+<span class="ln">def revisar(nombre, pesos=None, funcion=None):</span>
+<span class="ln">    """P(A) = suma de los pesos de las caras de A (o funcion(A)); cuenta cuántas veces falla cada axioma."""</span>
+<span class="ln">    if funcion is None:</span>
+<span class="ln">        P = {A: sum((pesos[c] for c in A), Fr(0)) for A in sucesos}</span>
+<span class="ln">    else:</span>
+<span class="ln">        P = {A: funcion(A) for A in sucesos}</span>
+<span class="ln">    a1 = [A for A in sucesos if P[A] &lt; 0]                     # axioma 1: P(A) &gt;= 0</span>
+<span class="ln">    a2 = P[omega] == 1                                          # axioma 2: P(Ω) = 1</span>
+<span class="ln">    pares = [(A, B) for A in sucesos for B in sucesos if not A &amp; B]</span>
+<span class="ln">    a3 = [(A, B) for A, B in pares if P[A | B] != P[A] + P[B]]  # axioma 3, finito: aditividad</span>
+<span class="ln">    print(f"\n{nombre}" + (f": pesos {[str(pesos[c]) for c in caras]}" if pesos else ""))</span>
+<span class="ln">    print(f"  axioma 1 (no negativa): {'cumple' if not a1 else f'falla en {len(a1)} de 64 sucesos, por ejemplo {sorted(min(a1, key=len))}'}")</span>
+<span class="ln">    print(f"  axioma 2 (P(Ω) = 1):    {'cumple' if a2 else f'falla: P(Ω) = {P[omega]}'}")</span>
+<span class="ln">    print(f"  axioma 3 (aditividad):  {'cumple' if not a3 else f'falla en {len(a3)} pares'} "</span>
+<span class="ln">          f"(revisados {len(pares)} pares disjuntos)")</span>
+<span class="ln">    return P</span>
+<span class="ln"></span>
+<span class="ln">revisar("Dado equilibrado", {c: Fr(1, 6) for c in caras})</span>
+<span class="ln">P = revisar("Dado cargado", dict(zip(caras, [Fr(1, 10)] * 5 + [Fr(1, 2)])))</span>
+<span class="ln">revisar("Pesos que suman 7/6", {c: Fr(7, 36) for c in caras})</span>
+<span class="ln">revisar("Un peso negativo", dict(zip(caras, [Fr(3, 10), Fr(3, 10), Fr(1, 5), Fr(1, 5), Fr(1, 10), Fr(-1, 10)])))</span>
+<span class="ln"></span>
+<span class="ln"># una función que no sale de pesos: P(A) = (|A|/6)², no negativa y con P(Ω) = 1</span>
+<span class="ln">revisar("P(A) = (|A|/6)²", funcion=lambda A: Fr(len(A), 6) ** 2)</span>
+<span class="ln"></span>
+<span class="ln"># una consecuencia de los axiomas, comprobada en los 64 sucesos del dado cargado</span>
+<span class="ln">ok = all(P[omega - A] == 1 - P[A] for A in sucesos)</span>
+<span class="ln">print("\nDado cargado: P(Aᶜ) = 1 − P(A) en los 64 sucesos:", ok)</span>
+<span class="ln">print("Dado cargado: P(par) =", P[frozenset({2, 4, 6})], " P(mayor que 4) =", P[frozenset({5, 6})],</span>
+<span class="ln">      " P(par ∪ mayor que 4) =", P[frozenset({2, 4, 5, 6})])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 42 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python axiomas_dado.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el programa revisa 729 pares de sucesos disjuntos (<span class="math">3^6</span>: cada cara va a <span class="math">A</span>, a <span class="math">B</span> o a ninguno). El dado equilibrado y el cargado cumplen los tres axiomas. Con pesos que suman <span class="math">7/6</span> falla solo el axioma 2, y con un peso negativo falla solo el 1, en el suceso <span class="math">\{6\}</span>: una función definida sumando pesos es siempre aditiva. La función <span class="math">(|A|/6)^2</span> es no negativa y vale 1 en <span class="math">\Omega</span>, pero falla la aditividad en 602 de los 729 pares, todos los que tienen los dos sucesos no vacíos. Al final, en el dado cargado, <span class="math">P(\text{par}\cup\text{mayor que 4})=4/5</span>, que es <span class="math">7/10+3/5-1/2</span>: la fórmula de la unión de la sección siguiente.</p></div></section>
+<section><h2>Las primeras consecuencias, demostradas: complemento, monotonía, unión de dos sucesos</h2><div class="prose"><p>De aquí en adelante, <span class="math">(\Omega,\mathcal F,P)</span> es un espacio probabilizado y todos los conjuntos son sucesos.</p></div><div class="enunciado enunciado-teorema" id="prob02-consecuencias"><p class="enunciado-t"><b>Teorema 2.13</b> <span class="nombre">(consecuencias de los axiomas)</span></p><p>Para sucesos <span class="math">A</span>, <span class="math">B</span> y <span class="math">A_1,\dots,A_n</span>:</p><p>(a) <span class="math">P(\varnothing)=0</span>;</p><p>(b) si <span class="math">A_1,\dots,A_n</span> son incompatibles dos a dos, <span class="math">P(A_1\cup\dots\cup A_n)=P(A_1)+\dots+P(A_n)</span> (<b>aditividad finita</b>);</p><p>(c) <span class="math">P(A^c)=1-P(A)</span>;</p><p>(d) si <span class="math">A\subseteq B</span>, entonces <span class="math">P(B\setminus A)=P(B)-P(A)</span> y <span class="math">P(A)\le P(B)</span> (<b>monotonía</b>);</p><p>(e) <span class="math">0\le P(A)\le1</span>;</p><p>(f) <span class="math">P(A\cup B)=P(A)+P(B)-P(A\cap B)</span>.</p></div><div class="prose"><p>La idea de todas: partir el suceso en pedazos incompatibles y sumar.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-consecuencias">Teorema 2.13</a></summary><p>(a) La sucesión <span class="math">\varnothing,\varnothing,\dots</span> es de sucesos incompatibles con unión <span class="math">\varnothing</span>. Por (A3), <span class="math">P(\varnothing)=\sum_nP(\varnothing)</span>. Una serie de términos iguales a <span class="math">c\ge0</span> converge a un número finito solo si <span class="math">c=0</span>; como <span class="math">P(\varnothing)</span> es un número real, <span class="math">P(\varnothing)=0</span>.</p><p>(b) Completa con <span class="math">A_{n+1}=A_{n+2}=\dots=\varnothing</span>. La sucesión es de incompatibles, su unión es <span class="math">A_1\cup\dots\cup A_n</span>, y por (A3) y (a), <span class="math">P(A_1\cup\dots\cup A_n)=\sum_{k\le n}P(A_k)+0</span>.</p><p>(c) <span class="math">A</span> y <span class="math">A^c</span> son incompatibles con unión <span class="math">\Omega</span>: por (b) y (A2), <span class="math">P(A)+P(A^c)=1</span>.</p><p>(d) Si <span class="math">A\subseteq B</span>, entonces <span class="math">B=A\cup(B\setminus A)</span>, unión de incompatibles. Por (b), <span class="math">P(B)=P(A)+P(B\setminus A)</span>, y como <span class="math">P(B\setminus A)\ge0</span> por (A1), <span class="math">P(A)\le P(B)</span>.</p><p>(e) Por (A1) y por (d) con <span class="math">B=\Omega</span>, <span class="math">0\le P(A)\le P(\Omega)=1</span>.</p><p>(f) <span class="math">A\cup B=A\cup(B\setminus A)</span>, con <span class="math">A</span> y <span class="math">B\setminus A</span> incompatibles; y <span class="math">B=(A\cap B)\cup(B\setminus A)</span>, también incompatibles. Por (b), <span class="math">P(A\cup B)=P(A)+P(B\setminus A)</span> y <span class="math">P(B)=P(A\cap B)+P(B\setminus A)</span>. Resta: <span class="math">P(A\cup B)-P(B)=P(A)-P(A\cap B)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Esquema de demostración de arriba abajo. Arriba, los axiomas A1, A2 y A3. De A3 sale P del vacío igual a 0; de A3 y eso, la aditividad finita. De la aditividad finita y A2, el complemento. De la aditividad finita y A1, la monotonía; de la monotonía y A2, P menor o igual que 1. De la aditividad finita aplicada dos veces, la fórmula de la unión. Cada flecha lleva la partición que usa.">
+<defs><marker id="p02d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="40.0" y="20.0" width="180.0" height="46.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="130.0" y="47.0" class="t t-b" text-anchor="middle">(A1) P(A) ≥ 0</text>
+<rect x="290.0" y="20.0" width="180.0" height="46.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="47.0" class="t t-b" text-anchor="middle">(A2) P(Ω) = 1</text>
+<rect x="540.0" y="20.0" width="180.0" height="46.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="630.0" y="47.0" class="t t-b" text-anchor="middle">(A3) σ-aditividad</text>
+<rect x="540.0" y="120.0" width="180.0" height="46.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="630.0" y="147.0" class="t t-b" text-anchor="middle">(a) P(∅) = 0</text>
+<rect x="400.0" y="210.0" width="200.0" height="46.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="500.0" y="237.0" class="t t-b" text-anchor="middle">(b) aditividad finita</text>
+<rect x="40.0" y="300.0" width="180.0" height="46.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="130.0" y="327.0" class="t t-b" text-anchor="middle">(d) monotonía</text>
+<rect x="290.0" y="300.0" width="180.0" height="46.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="327.0" class="t t-b" text-anchor="middle">(c) P(Aᶜ) = 1 − P(A)</text>
+<rect x="540.0" y="300.0" width="190.0" height="46.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="635.0" y="327.0" class="t t-b" text-anchor="middle">(f) P(A ∪ B)</text>
+<rect x="40.0" y="380.0" width="180.0" height="46.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="130.0" y="407.0" class="t t-b" text-anchor="middle">(e) P(A) ≤ 1</text>
+<path d="M630.0 66.0 L630.0 116.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d5-muted)"/>
+<text x="638.0" y="96.0" class="t t-xs" text-anchor="start">∅, ∅, ∅, …</text>
+<path d="M600.0 166.0 L540.0 206.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d5-muted)"/>
+<text x="580.0" y="196.0" class="t t-xs" text-anchor="start">completar con ∅</text>
+<path d="M690.0 66.0 L690.0 100.0 L730.0 100.0 L730.0 233.0 L604.0 233.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;fill:none" marker-end="url(#p02d5-muted)"/>
+<path d="M400.0 245.0 L180.0 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d5-muted)"/>
+<text x="240.0" y="262.0" class="t t-xs" text-anchor="start">B = A ∪ (B ∖ A)</text>
+<path d="M130.0 66.0 L130.0 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;fill:none" marker-end="url(#p02d5-muted)"/>
+<text x="136.0" y="180.0" class="t t-xs" text-anchor="start">P(B ∖ A) ≥ 0</text>
+<path d="M470.0 256.0 L400.0 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d5-muted)"/>
+<text x="360.0" y="283.0" class="t t-xs" text-anchor="end">Ω = A ∪ Aᶜ</text>
+<path d="M380.0 66.0 L380.0 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;fill:none" marker-end="url(#p02d5-muted)"/>
+<path d="M560.0 256.0 L620.0 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d5-muted)"/>
+<text x="600.0" y="272.0" class="t t-xs" text-anchor="start">A, B ∖ A, A ∩ B</text>
+<path d="M130.0 346.0 L130.0 376.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p02d5-muted)"/>
+<text x="138.0" y="366.0" class="t t-xs" text-anchor="start">B = Ω</text>
+</svg></div><figcaption><b>De tres axiomas a seis reglas.</b> Un esquema de demostración de arriba abajo. Arriba, (A1), (A2) y (A3). De (A3) sale <span class="math">P(\varnothing)=0</span>; de (A3) y eso, la aditividad finita. De la aditividad finita y (A2), el complemento. De la aditividad finita y (A1), la monotonía; de la monotonía y (A2), <span class="math">P\le1</span>. De la aditividad finita, aplicada dos veces a las piezas <span class="math">A</span>, <span class="math">B\setminus A</span> y <span class="math">A\cap B</span>, la fórmula de la unión. Cada flecha lleva la partición que usa la demostración.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="prob02-ej-union"><p class="enunciado-t"><b>Ejemplo 2.14</b> <span class="nombre">(la unión de dos sucesos)</span></p><p>En el dado cargado de la práctica, con peso <span class="math">1/2</span> en el 6 y <span class="math">1/10</span> en las otras caras, <span class="math">P(\text{par})=7/10</span>, <span class="math">P(\text{mayor que }4)=P(\{5,6\})=3/5</span>, y la intersección es <span class="math">\{6\}</span>, con probabilidad <span class="math">1/2</span>. Por (f), <span class="math">P(\text{par}\cup\text{mayor que 4})=7/10+3/5-1/2=4/5</span>, que coincide con sumar los pesos de <span class="math">\{2,4,5,6\}</span>. En la cartera, la probabilidad de que la póliza 1 o la 2 tenga siniestro en el mes es <span class="math">0{,}02+0{,}02-P(A_1\cap A_2)</span>, y con los pesos del modelo <span class="math">P(A_1\cap A_2)=0{,}02^2=0{,}0004</span>: el resultado es <span class="math">0{,}0396</span>.</p></div></section>
+<section><h2>Inclusión y exclusión para n sucesos y las desigualdades de Boole y Bonferroni</h2><div class="prose"><p>La regla (f) se generaliza a <span class="math">n</span> sucesos. Contar con inclusión y exclusión es tema de <a href="https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html" target="_blank" rel="noopener">Matemáticas discretas</a>; aquí se demuestra para una probabilidad cualquiera, junto con lo que pasa cuando la suma se corta antes. Para <span class="math">A_1,\dots,A_n</span>, sea</p><div class="math-display" id="eq:prob02-sk">S_k=\sum_{1\le i_1&lt;\dots&lt;i_k\le n}P(A_{i_1}\cap\dots\cap A_{i_k}),\qquad k=1,\dots,n,\tag{2.2}</div><p>la suma de las probabilidades de todas las intersecciones de <span class="math">k</span> de los sucesos, y <span class="math">T_m=S_1-S_2+\dots+(-1)^{m+1}S_m</span> la suma cortada en el término <span class="math">m</span>.</p></div><div class="enunciado enunciado-teorema" id="prob02-inclusion"><p class="enunciado-t"><b>Teorema 2.15</b> <span class="nombre">(inclusión y exclusión, y Bonferroni)</span></p><p>Para sucesos <span class="math">A_1,\dots,A_n</span> y <span class="math">U=A_1\cup\dots\cup A_n</span>:</p><p>(a) <span class="math">P(U)=T_n=\sum_{k=1}^n(-1)^{k+1}S_k</span> (<b>inclusión y exclusión</b>, <i>inclusion–exclusion</i>);</p><p>(b) <span class="math">T_m\ge P(U)</span> si <span class="math">m</span> es impar y <span class="math">T_m\le P(U)</span> si <span class="math">m</span> es par (<b>desigualdades de Bonferroni</b>, <i>Bonferroni inequalities</i>). En particular, <span class="math">P(U)\le S_1</span> y <span class="math">P(U)\ge S_1-S_2</span>.</p></div><div class="prose"><p>La idea: se parte <span class="math">\Omega</span> en los átomos de los <span class="math">n</span> sucesos y se mira cuántas veces cuenta cada átomo la suma cortada. Un átomo que está en <span class="math">r</span> de los sucesos aparece <span class="math">\binom rk</span> veces en <span class="math">S_k</span>, y todo se reduce a una identidad de números combinatorios.</p></div><div class="enunciado enunciado-lema" id="prob02-lema-binom"><p class="enunciado-t"><b>Lema 2.16</b> <span class="nombre">(sumas alternadas de binomiales)</span></p><p>Para enteros <span class="math">r\ge1</span> y <span class="math">m\ge0</span>, <span class="math">\displaystyle\sum_{k=0}^m(-1)^k\binom rk=(-1)^m\binom{r-1}m</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-lema-binom">Lema 2.16</a></summary><p>Por inducción en <span class="math">m</span>. Para <span class="math">m=0</span> los dos lados valen 1. Si vale para <span class="math">m</span>, la regla de Pascal <span class="math">\binom r{m+1}=\binom{r-1}{m+1}+\binom{r-1}m</span> da</p><div class="math-display">\sum_{k=0}^{m+1}(-1)^k\binom rk=(-1)^m\binom{r-1}m+(-1)^{m+1}\Bigl[\binom{r-1}{m+1}+\binom{r-1}m\Bigr]=(-1)^{m+1}\binom{r-1}{m+1}.\ \blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-inclusion">Teorema 2.15</a></summary><p>Para cada conjunto de índices <span class="math">J\subseteq\{1,\dots,n\}</span>, sea el átomo <span class="math">E_J=\bigcap_{i\in J}A_i\cap\bigcap_{i\notin J}A_i^c</span>: los resultados que están exactamente en los sucesos de <span class="math">J</span>. Los <span class="math">2^n</span> átomos son sucesos (por la <a class="ref" href="#prob02-cerrada">Proposición 2.2</a>), incompatibles dos a dos y de unión <span class="math">\Omega</span>. Una intersección <span class="math">A_{i_1}\cap\dots\cap A_{i_k}</span> es la unión de los átomos con <span class="math">J\supseteq\{i_1,\dots,i_k\}</span>, y <span class="math">U</span> es la unión de los átomos con <span class="math">J\ne\varnothing</span>. Por la aditividad finita,</p><div class="math-display">S_k=\sum_{J}\binom{|J|}{k}P(E_J),\qquad P(U)=\sum_{J\ne\varnothing}P(E_J),</div><p>porque un átomo con <span class="math">|J|=r</span> está en exactamente <span class="math">\binom rk</span> de las intersecciones de <span class="math">k</span> sucesos (y en ninguna si <span class="math">r=0</span>). Entonces</p><div class="math-display">T_m-P(U)=\sum_{J\ne\varnothing}P(E_J)\Bigl[\sum_{k=1}^m(-1)^{k+1}\binom{|J|}k-1\Bigr]=-\sum_{J\ne\varnothing}P(E_J)\sum_{k=0}^m(-1)^k\binom{|J|}k.</div><p>Por el <a class="ref" href="#prob02-lema-binom">Lema 2.16</a>, la suma interior vale <span class="math">(-1)^m\binom{|J|-1}m</span>, y queda</p><div class="math-display" id="eq:prob02-resto">T_m-P(U)=(-1)^{m+1}\sum_{J\ne\varnothing}\binom{|J|-1}{m}P(E_J).\tag{2.3}</div><p>La suma es no negativa: si <span class="math">m</span> es impar, <span class="math">T_m\ge P(U)</span>, y si es par, <span class="math">T_m\le P(U)</span>. Para <span class="math">m=n</span>, cada <span class="math">\binom{|J|-1}n</span> vale 0 porque <span class="math">|J|-1&lt;n</span>, y <span class="math">T_n=P(U)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Tres diagramas de Venn de A, B y C, uno por paso de la inclusión y exclusión, con un número en cada región. Tras S1: 1 en las regiones de un solo suceso, 2 en las de dos, 3 en el centro. Tras S1 menos S2: 1, 1 y 0. Tras S1 menos S2 más S3: 1 en todas. Debajo, la cuenta para una región que está en r sucesos, que siempre termina en 1.">
+<rect x="20.0" y="30.0" width="230.0" height="230.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="135.0" y="22.0" class="t t-b" text-anchor="middle">tras S₁</text>
+<circle cx="107.0" cy="122.0" r="52.0" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.4;opacity:0.12"/>
+<circle cx="163.0" cy="122.0" r="52.0" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.4;opacity:0.12"/>
+<circle cx="135.0" cy="168.0" r="52.0" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.4;opacity:0.12"/>
+<text x="67.0" y="82.0" class="t t-b" text-anchor="middle">A</text>
+<text x="203.0" y="82.0" class="t t-b" text-anchor="middle">B</text>
+<text x="135.0" y="230.0" class="t t-b" text-anchor="middle">C</text>
+<text x="80.0" y="115.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="190.0" y="115.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="135.0" y="203.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="135.0" y="103.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="103.0" y="163.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="167.0" y="163.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="135.0" y="142.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<rect x="270.0" y="30.0" width="230.0" height="230.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="385.0" y="22.0" class="t t-b" text-anchor="middle">tras S₁ − S₂</text>
+<circle cx="357.0" cy="122.0" r="52.0" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.4;opacity:0.12"/>
+<circle cx="413.0" cy="122.0" r="52.0" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.4;opacity:0.12"/>
+<circle cx="385.0" cy="168.0" r="52.0" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.4;opacity:0.12"/>
+<text x="317.0" y="82.0" class="t t-b" text-anchor="middle">A</text>
+<text x="453.0" y="82.0" class="t t-b" text-anchor="middle">B</text>
+<text x="385.0" y="230.0" class="t t-b" text-anchor="middle">C</text>
+<text x="330.0" y="115.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="440.0" y="115.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="385.0" y="203.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="385.0" y="103.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="353.0" y="163.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="417.0" y="163.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="385.0" y="142.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">0</text>
+<rect x="520.0" y="30.0" width="230.0" height="230.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="635.0" y="22.0" class="t t-b" text-anchor="middle">tras S₁ − S₂ + S₃</text>
+<circle cx="607.0" cy="122.0" r="52.0" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.4;opacity:0.12"/>
+<circle cx="663.0" cy="122.0" r="52.0" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.4;opacity:0.12"/>
+<circle cx="635.0" cy="168.0" r="52.0" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.4;opacity:0.12"/>
+<text x="567.0" y="82.0" class="t t-b" text-anchor="middle">A</text>
+<text x="703.0" y="82.0" class="t t-b" text-anchor="middle">B</text>
+<text x="635.0" y="230.0" class="t t-b" text-anchor="middle">C</text>
+<text x="580.0" y="115.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="690.0" y="115.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="635.0" y="203.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="635.0" y="103.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="603.0" y="163.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="667.0" y="163.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="635.0" y="142.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="380.0" y="296.0" class="t t-s" text-anchor="middle">una región que está en r sucesos se cuenta</text>
+<text x="380.0" y="318.0" class="t t-s t-mono" text-anchor="middle">C(r,1) − C(r,2) + C(r,3) − … ± C(r,r) = 1 − (1 − 1)ʳ = 1 veces</text>
+<text x="380.0" y="342.0" class="t t-s t-mono" text-anchor="middle">r = 3:  3 − 3 + 1 = 1</text>
+</svg></div><figcaption><b>Cuántas veces cuenta cada región.</b> Tres diagramas de Venn de <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span>, uno por paso de la inclusión y exclusión, con un número en cada una de las siete regiones. Tras <span class="math">S_1</span>: 1 en las regiones de un solo suceso, 2 en las de dos, 3 en el centro. Tras <span class="math">S_1-S_2</span>: 1, 1 y 0. Tras <span class="math">S_1-S_2+S_3</span>: 1 en todas. Debajo, la fila de la cuenta para una región que está en <span class="math">r</span> sucesos: <span class="math">\binom r1-\binom r2+\binom r3-\cdots</span>, que siempre termina en 1.</figcaption></figure><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inclusión y exclusión: mueve las áreas de tres sucesos y mira cada término de la fórmula sumar y restar</h3></div><p class="hint">Tres círculos <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span> dentro de un cuadrado de área 1, donde la probabilidad de cada suceso es su área. Arrástralos o cambia sus radios con los deslizadores. Elige el paso: tras <span class="math">S_1</span>, tras <span class="math">S_1-S_2</span> o tras <span class="math">S_1-S_2+S_3</span>, y cada región se colorea según cuántas veces la contó la suma hasta ese paso. La lectura da <span class="math">S_1</span>, <span class="math">S_2</span>, <span class="math">S_3</span>, cada suma parcial y el área de la unión.</p><style>
+[id="02-lab-2"] canvas{max-width:440px;margin:0 auto;touch-action:none;cursor:grab}
+</style>
+<div class="ctls">
+  <label class="ctl">Radio de A = <output id="p2b-ra-o"></output>
+    <input id="p2b-ra" type="range" min="10" max="40" step="1" value="26"></label>
+  <label class="ctl">Radio de B = <output id="p2b-rb-o"></output>
+    <input id="p2b-rb" type="range" min="10" max="40" step="1" value="24"></label>
+  <label class="ctl">Radio de C = <output id="p2b-rc-o"></output>
+    <input id="p2b-rc" type="range" min="10" max="40" step="1" value="22"></label>
+</div>
+<div class="opciones">
+  <label>Paso de la fórmula
+    <select id="p2b-paso">
+      <option value="1">tras S₁ = P(A) + P(B) + P(C)</option>
+      <option value="2">tras S₁ − S₂ (se restan las intersecciones de a dos)</option>
+      <option value="3" selected>tras S₁ − S₂ + S₃ (se suma la triple)</option>
+    </select></label>
+</div>
+<canvas id="p2b-cv" role="img" aria-label="Un cuadrado de área 1 con tres círculos A, B y C que se pueden arrastrar. Cada región está coloreada según cuántas veces la contó la suma hasta el paso elegido: una vez, dos veces, tres veces o ninguna."></canvas>
+<p class="hint">Arrastra los círculos. La probabilidad de cada suceso es el área de su parte dentro del cuadrado, que mide 1 × 1. Colores: verde, contada una vez; anaranjado, dos veces; rojo, tres veces; gris, cero veces aunque esté en la unión.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>contada 1 vez</span><span><i style="background:var(--warm-soft);border:1px solid var(--warm)"></i>2 veces</span><span><i style="background:var(--warm)"></i>3 veces</span><span><i style="background:var(--muted)"></i>0 veces</span></div>
+<div class="readout texto" id="p2b-out" aria-live="polite"></div></div><div class="prose"><p>El caso <span class="math">m=1</span> de Bonferroni vale también para infinitos sucesos, y es la desigualdad más usada de la probabilidad.</p></div><div class="enunciado enunciado-teorema" id="prob02-boole"><p class="enunciado-t"><b>Teorema 2.17</b> <span class="nombre">(desigualdad de Boole)</span></p><p>Para cualquier sucesión de sucesos <span class="math">A_1,A_2,\dots</span>, <span class="math">\displaystyle P\Bigl(\bigcup_{n=1}^\infty A_n\Bigr)\le\sum_{n=1}^\infty P(A_n)</span>.</p></div><div class="prose"><p>La idea: se reemplaza cada <span class="math">A_n</span> por la parte que no estaba en los anteriores; los pedazos son incompatibles, tienen la misma unión y son más chicos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-boole">Teorema 2.17</a></summary><p>Sea <span class="math">B_1=A_1</span> y <span class="math">B_n=A_n\setminus(A_1\cup\dots\cup A_{n-1})</span> para <span class="math">n\ge2</span>. Cada <span class="math">B_n</span> es un suceso, <span class="math">B_n\subseteq A_n</span>, y los <span class="math">B_n</span> son incompatibles dos a dos: si <span class="math">m&lt;n</span>, <span class="math">B_m\subseteq A_m</span> y <span class="math">B_n</span> no corta a <span class="math">A_m</span>. Además <span class="math">\bigcup_nB_n=\bigcup_nA_n</span>: si <span class="math">\omega</span> está en algún <span class="math">A_n</span>, y <span class="math">n</span> es el primero, entonces <span class="math">\omega\in B_n</span>. Por (A3) y la monotonía, <span class="math">P\bigl(\bigcup_nA_n\bigr)=\sum_nP(B_n)\le\sum_nP(A_n)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 820 330" role="img" aria-label="A la izquierda, tres sucesos A1, A2 y A3 que se solapan. A la derecha, los mismos convertidos en B1 igual a A1, B2 igual a A2 menos A1 y B3 igual a A3 menos la unión de A1 y A2, cada uno con su color y sin solaparse, con la misma unión. Debajo, las dos consecuencias.">
+<defs><marker id="p02d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><clipPath id="p02d7-no1"><path d="M360.0 40.0 h300.0 v240.0 h-300.0 ZM415.0 120.0 a55.0 55.0 0 1 0 110.0 0 a55.0 55.0 0 1 0 -110.0 0 Z" clip-rule="evenodd"/></clipPath><clipPath id="p02d7-no2"><path d="M360.0 40.0 h300.0 v240.0 h-300.0 ZM475.0 120.0 a55.0 55.0 0 1 0 110.0 0 a55.0 55.0 0 1 0 -110.0 0 Z" clip-rule="evenodd"/></clipPath></defs>
+<circle cx="110.0" cy="120.0" r="55.0" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.6;opacity:0.25"/>
+<circle cx="170.0" cy="120.0" r="55.0" style="fill:var(--good);stroke:var(--good);stroke-width:1.6;opacity:0.25"/>
+<circle cx="140.0" cy="170.0" r="55.0" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.6;opacity:0.25"/>
+<text x="70.0" y="80.0" class="t t-b" text-anchor="middle">A₁</text>
+<text x="215.0" y="80.0" class="t t-b" text-anchor="middle">A₂</text>
+<text x="140.0" y="245.0" class="t t-b" text-anchor="middle">A₃</text>
+<text x="140.0" y="270.0" class="t t-s t-m" text-anchor="middle">se solapan</text>
+<path d="M270.0 140.0 L350.0 140.0" class="ln" style="stroke:var(--muted);stroke-width:1.8;fill:none" marker-end="url(#p02d7-muted)"/>
+<path d="M415.0 120.0 a55.0 55.0 0 1 0 110.0 0 a55.0 55.0 0 1 0 -110.0 0 Z" style="fill:var(--accent);opacity:.55;stroke:var(--accent);stroke-width:1.6"/>
+<path d="M475.0 120.0 a55.0 55.0 0 1 0 110.0 0 a55.0 55.0 0 1 0 -110.0 0 Z" style="fill:var(--good);opacity:.55" clip-path="url(#p02d7-no1)"/>
+<g clip-path="url(#p02d7-no1)"><path d="M445.0 170.0 a55.0 55.0 0 1 0 110.0 0 a55.0 55.0 0 1 0 -110.0 0 Z" style="fill:var(--warm);opacity:.55" clip-path="url(#p02d7-no2)"/></g>
+<text x="430.0" y="80.0" class="t t-s t-b" text-anchor="middle">B₁ = A₁</text>
+<text x="585.0" y="80.0" class="t t-s t-b" text-anchor="middle">B₂ = A₂ ∖ A₁</text>
+<text x="500.0" y="245.0" class="t t-s t-b" text-anchor="middle">B₃ = A₃ ∖ (A₁ ∪ A₂)</text>
+<text x="500.0" y="270.0" class="t t-s t-m" text-anchor="middle">disjuntos, misma unión</text>
+<rect x="620.0" y="90.0" width="190.0" height="100.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="715.0" y="116.0" class="t t-s t-mono" text-anchor="middle">P(⋃ Aₙ) = Σ P(Bₙ)</text>
+<text x="715.0" y="132.0" class="t t-xs t-m" text-anchor="middle">por (A3)</text>
+<text x="715.0" y="158.0" class="t t-s t-mono" text-anchor="middle">P(Bₙ) ≤ P(Aₙ)</text>
+<text x="715.0" y="174.0" class="t t-xs t-m" text-anchor="middle">por monotonía</text>
+<text x="410.0" y="310.0" class="t t-s" text-anchor="middle">el mismo truco demuestra la continuidad de la probabilidad</text>
+</svg></div><figcaption><b>Hacer disjuntos los sucesos.</b> A la izquierda, tres sucesos <span class="math">A_1</span>, <span class="math">A_2</span> y <span class="math">A_3</span> que se solapan. A la derecha, los mismos convertidos en <span class="math">B_1=A_1</span>, <span class="math">B_2=A_2\setminus A_1</span> y <span class="math">B_3=A_3\setminus(A_1\cup A_2)</span>, cada uno con su color y sin solaparse, con la misma unión. Debajo, las dos consecuencias: <span class="math">P(\bigcup A_n)=\sum P(B_n)</span> por el axioma 3 y <span class="math">P(B_n)\le P(A_n)</span> por monotonía. El mismo truco demuestra la continuidad.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="prob02-ej-bonferroni"><p class="enunciado-t"><b>Ejemplo 2.18</b> <span class="nombre">(la cartera, con diez pólizas y con doscientas)</span></p><p>En la cartera, sea <span class="math">U</span> el suceso «alguna de las pólizas <span class="math">1,\dots,10</span> tiene siniestro en el mes». Con los pesos del modelo, la intersección de <span class="math">k</span> sucesos <span class="math">A_i</span> tiene probabilidad <span class="math">0{,}02^k</span>, así que <span class="math">S_k=\binom{10}k0{,}02^k</span>, y la probabilidad exacta es <span class="math">1-0{,}98^{10}=0{,}182927</span>. Las sumas cortadas son</p><div class="math-display">T_1=0{,}2,\qquad T_2=0{,}182,\qquad T_3=0{,}18296,\qquad T_4=0{,}182926,\qquad T_5=0{,}182927,</div><p>alternando por encima y por debajo, con un error que se divide por más de diez en cada paso. Boole ya da una buena cota: <span class="math">P(U)\le0{,}2</span>. Con las 200 pólizas la historia cambia: la probabilidad exacta de que alguna tenga siniestro es <span class="math">1-0{,}98^{200}=0{,}9824</span>, pero <span class="math">S_1=4</span>, <span class="math">S_2=7{,}96</span> y <span class="math">S_3=10{,}51</span>, y las cotas <span class="math">T_1=4</span>, <span class="math">T_2=-3{,}96</span> y <span class="math">T_3=6{,}55</span> son ciertas e inútiles. Bonferroni sirve cuando <span class="math">S_1</span> es chico.</p></div><figure class="fig fig-grafica" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Gráfica con el número de términos m de 1 a 5 en el eje horizontal y la suma cortada en el vertical, entre 0,180 y 0,202. Los puntos 0,2; 0,182; 0,18296; 0,182926 y 0,182927 unidos en zigzag, los impares marcados cota superior y los pares cota inferior, y una recta horizontal en el valor exacto 0,182927. Un recuadro: con 200 pólizas, T1 igual a 4, T2 igual a menos 3,96 y T3 igual a 6,55.">
+<rect x="80.0" y="30.0" width="440.0" height="300.0" rx="0" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<path d="M80.0 330.0 L520.0 330.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="334.0" class="t t-s t-m t-mono" text-anchor="end">0,180</text>
+<path d="M80.0 261.8 L520.0 261.8" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="265.8" class="t t-s t-m t-mono" text-anchor="end">0,185</text>
+<path d="M80.0 193.6 L520.0 193.6" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="197.6" class="t t-s t-m t-mono" text-anchor="end">0,190</text>
+<path d="M80.0 125.5 L520.0 125.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="129.5" class="t t-s t-m t-mono" text-anchor="end">0,195</text>
+<path d="M80.0 57.3 L520.0 57.3" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="61.3" class="t t-s t-m t-mono" text-anchor="end">0,200</text>
+<text x="124.0" y="348.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="212.0" y="348.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="300.0" y="348.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="388.0" y="348.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="476.0" y="348.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="300.0" y="368.0" class="t t-s t-m" text-anchor="middle">términos agregados m</text>
+<path d="M80.0 290.1 L520.0 290.1" class="ln" style="stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 4;fill:none"/>
+<text x="516.0" y="308.1" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">exacto: 1 − 0,98¹⁰ = 0,182927</text>
+<path d="M124.0 57.3 L212.0 302.7 L300.0 289.6 L388.0 290.1 L476.0 290.1" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<circle cx="124.0" cy="57.3" r="5.5" style="fill:var(--accent)"/>
+<circle cx="212.0" cy="302.7" r="5.5" style="fill:var(--accent)"/>
+<circle cx="300.0" cy="289.6" r="5.5" style="fill:var(--accent)"/>
+<circle cx="388.0" cy="290.1" r="5.5" style="fill:var(--accent)"/>
+<circle cx="476.0" cy="290.1" r="5.5" style="fill:var(--accent)"/>
+<text x="134.0" y="61.3" class="t t-s" text-anchor="start">T₁ = 0,2 (superior)</text>
+<text x="216.0" y="324.7" class="t t-s" text-anchor="start">T₂ = 0,182 (inferior)</text>
+<text x="300.0" y="260.1" class="t t-s" text-anchor="middle">T₃, T₄, T₅ casi sobre la recta</text>
+<rect x="560.0" y="60.0" width="185.0" height="150.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="652.0" y="86.0" class="t t-b" text-anchor="middle">con 200 pólizas</text>
+<text x="652.0" y="112.0" class="t t-s t-mono" text-anchor="middle">T₁ = 4</text>
+<text x="652.0" y="134.0" class="t t-s t-mono" text-anchor="middle">T₂ = −3,96</text>
+<text x="652.0" y="156.0" class="t t-s t-mono" text-anchor="middle">T₃ = 6,55</text>
+<text x="652.0" y="178.0" class="t t-s t-mono" text-anchor="middle">exacto: 0,9824</text>
+<text x="652.0" y="240.0" class="t t-s" text-anchor="middle">ciertas e inútiles:</text>
+<text x="652.0" y="258.0" class="t t-s" text-anchor="middle">S₁ = 4 no es chico</text>
+</svg></div><figcaption><b>Bonferroni en escalera, con diez pólizas.</b> Una gráfica con el número de términos <span class="math">m=1,\dots,5</span> en el eje horizontal y la suma cortada <span class="math">T_m</span> en el vertical, entre 0,180 y 0,202. Los puntos <span class="math">T_1=0{,}2</span>, <span class="math">T_2=0{,}182</span>, <span class="math">T_3=0{,}18296</span>, <span class="math">T_4=0{,}182926</span> y <span class="math">T_5=0{,}182927</span> unidos por una línea en zigzag, con los impares marcados «cota superior» y los pares «cota inferior», y una recta horizontal en el valor exacto <span class="math">1-0{,}98^{10}=0{,}182927</span>. Un recuadro aparte: con 200 pólizas, <span class="math">T_1=4</span>, <span class="math">T_2=-3{,}96</span> y <span class="math">T_3=6{,}55</span>, fuera de escala.</figcaption></figure><div class="lab" id="02-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Bonferroni en escalera: agrega términos de la inclusión y exclusión uno a uno y mira las cotas alternar por encima y por debajo de la probabilidad verdadera</h3></div><p class="hint">Elige el escenario. En «Sucesos al azar», <span class="math">n</span> sucesos se sortean, con semilla, entre los 60 puntos equiprobables de una cuadrícula; en «La cartera», son las primeras <span class="math">n</span> pólizas con <span class="math">p=0{,}02</span>. Mueve el número de términos <span class="math">m</span> y mira la escalera de las sumas cortadas <span class="math">T_m</span> alrededor de la probabilidad de la unión. La lectura da cada <span class="math">S_k</span>, la suma cortada, si es cota superior o inferior y su error. «Otra semilla» sortea otros sucesos.</p><style>
+[id="02-lab-5"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Escenario
+    <select id="p2e-esc">
+      <option value="azar" selected>Sucesos al azar en 60 puntos equiprobables</option>
+      <option value="cartera">La cartera: n pólizas, p = 0,02</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Número de sucesos n = <output id="p2e-n-o"></output>
+    <input id="p2e-n" type="range" min="2" max="8" step="1" value="5"></label>
+  <label class="ctl">Términos agregados m = <output id="p2e-m-o"></output>
+    <input id="p2e-m" type="range" min="1" max="8" step="1" value="2"></label>
+  <label class="ctl">Tamaño de cada suceso (al azar) = <output id="p2e-q-o"></output>
+    <input id="p2e-q" type="range" min="5" max="50" step="5" value="25"></label>
+</div>
+<div class="btns"><button type="button" id="p2e-sem">Otra semilla</button></div>
+<canvas id="p2e-cv" role="img" aria-label="A la izquierda, en el escenario al azar, una cuadrícula de 60 puntos coloreados según en cuántos sucesos están. A la derecha, la escalera de las sumas cortadas T uno, T dos y siguientes, que suben y bajan alrededor de una recta punteada con la probabilidad de la unión."></canvas>
+<p class="hint">Tₘ = S₁ − S₂ + … ± Sₘ. Con m impar es cota superior de la probabilidad de la unión; con m par, cota inferior. Los puntos claros son los términos que todavía no agregaste.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>sumas cortadas Tₘ</span><span><i style="background:var(--warm)"></i>P(A₁ ∪ … ∪ Aₙ)</span></div>
+<div class="readout texto" id="p2e-out" aria-live="polite"></div></div></section>
+<section><h2>Continuidad de la probabilidad en sucesiones monótonas de sucesos</h2><div class="enunciado enunciado-definicion" id="prob02-monotonas"><p class="enunciado-t"><b>Definición 2.19</b> <span class="nombre">(sucesiones monótonas de sucesos)</span></p><p>Una sucesión de sucesos es <b>creciente</b> si <span class="math">A_1\subseteq A_2\subseteq\cdots</span>, y entonces se escribe <span class="math">A_n\uparrow A</span> con <span class="math">A=\bigcup_nA_n</span>. Es <b>decreciente</b> si <span class="math">A_1\supseteq A_2\supseteq\cdots</span>, y se escribe <span class="math">A_n\downarrow A</span> con <span class="math">A=\bigcap_nA_n</span>.</p></div><div class="enunciado enunciado-teorema" id="prob02-continuidad"><p class="enunciado-t"><b>Teorema 2.20</b> <span class="nombre">(continuidad de la probabilidad)</span></p><p>Si <span class="math">A_n\uparrow A</span>, entonces <span class="math">P(A_n)\uparrow P(A)</span>. Si <span class="math">A_n\downarrow A</span>, entonces <span class="math">P(A_n)\downarrow P(A)</span>.</p></div><div class="prose"><p>La idea para la creciente: <span class="math">A</span> es la unión de los anillos <span class="math">A_n\setminus A_{n-1}</span>, incompatibles, y <span class="math">P(A_n)</span> es la suma parcial de sus probabilidades. La decreciente sale de la creciente con complementos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-continuidad">Teorema 2.20</a></summary><p><b>Creciente.</b> Sea <span class="math">A_0=\varnothing</span> y <span class="math">B_n=A_n\setminus A_{n-1}</span>. Los <span class="math">B_n</span> son incompatibles, <span class="math">A_n=B_1\cup\dots\cup B_n</span> y <span class="math">A=\bigcup_nB_n</span>. Por la aditividad finita y por (A3),</p><div class="math-display">P(A_n)=\sum_{k=1}^nP(B_k)\ \longrightarrow\ \sum_{k=1}^\infty P(B_k)=P(A).</div><p>La sucesión <span class="math">P(A_n)</span> crece por la monotonía.</p><p><b>Decreciente.</b> Si <span class="math">A_n\downarrow A</span>, entonces <span class="math">A_n^c\uparrow A^c</span>, porque <span class="math">\bigl(\bigcap_nA_n\bigr)^c=\bigcup_nA_n^c</span> por De Morgan. Por la parte anterior, <span class="math">1-P(A_n)=P(A_n^c)\to P(A^c)=1-P(A)</span>, y <span class="math">P(A_n)\to P(A)</span>, decreciendo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La continuidad no es una propiedad extra: equivale a la aditividad numerable, si ya se tiene la finita.</p></div><div class="enunciado enunciado-proposicion" id="prob02-equivalencia"><p class="enunciado-t"><b>Proposición 2.21</b> <span class="nombre">(aditividad numerable y continuidad)</span></p><p>Sea <span class="math">P:\mathcal F\to[0,1]</span> finitamente aditiva con <span class="math">P(\Omega)=1</span>. Si <span class="math">P(C_n)\to0</span> para toda sucesión <span class="math">C_n\downarrow\varnothing</span>, entonces <span class="math">P</span> cumple (A3).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob02-equivalencia">Proposición 2.21</a></summary><p>Sean <span class="math">A_1,A_2,\dots</span> incompatibles, <span class="math">A=\bigcup_kA_k</span> y <span class="math">C_n=A\setminus(A_1\cup\dots\cup A_n)=\bigcup_{k&gt;n}A_k</span>. Los <span class="math">C_n</span> decrecen, y su intersección es vacía, porque cada punto de <span class="math">A</span> está en algún <span class="math">A_k</span> y deja de estar en <span class="math">C_n</span> desde <span class="math">n=k</span>. Por la aditividad finita, <span class="math">P(A)=\sum_{k=1}^nP(A_k)+P(C_n)</span>, y como <span class="math">P(C_n)\to0</span>, <span class="math">P(A)=\sum_{k=1}^\infty P(A_k)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="prob02-ej-continuidad"><p class="enunciado-t"><b>Ejemplo 2.22</b> <span class="nombre">(intervalos que se encogen y crecen)</span></p><p>Con la probabilidad uniforme en <span class="math">[0,1]</span>, que le da a cada intervalo su longitud:</p><p>(a) <span class="math">(0,1/n]\downarrow\varnothing</span>, y <span class="math">P((0,1/n])=1/n\to0=P(\varnothing)</span>.</p><p>(b) <span class="math">[0,1-1/n]\uparrow[0,1)</span>, y <span class="math">P([0,1-1/n])=1-1/n\to1=P([0,1))</span>. El límite no es <span class="math">[0,1]</span>: el punto 1 no está en ningún <span class="math">A_n</span>.</p><p>(c) <span class="math">[0,1/n]\downarrow\{0\}</span>, y <span class="math">P([0,1/n])\to0=P(\{0\})</span>: de aquí sale que cada punto tiene probabilidad 0.</p><p>(d) Cambia la probabilidad: mitad uniforme en <span class="math">[0,1]</span> y mitad concentrada en el 0, <span class="math">P=\tfrac12\,\text{longitud}+\tfrac12\delta_0</span>. Ahora <span class="math">P([0,1/n])=\tfrac1{2n}+\tfrac12\to\tfrac12=P(\{0\})</span>, mientras que <span class="math">P((0,1/n])=\tfrac1{2n}\to0</span>. El límite de las probabilidades es la probabilidad del suceso límite, sea cual sea.</p><p>(e) Lanzar una moneda justa hasta la primera cara: el suceso <span class="math">C_n</span>, «no salió cara en los primeros <span class="math">n</span> lanzamientos», tiene probabilidad <span class="math">2^{-n}</span> (lo cuenta el <a href="03-espacios-probabilizados.html">cap. 3</a>), y <span class="math">C_n\downarrow\{\text{nunca sale cara}\}</span>. Por la continuidad, ese suceso tiene probabilidad <span class="math">\lim2^{-n}=0</span>, como anunció el cap. 1.</p></div><figure class="fig fig-esquema" id="02-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Dos columnas. A la izquierda, los intervalos de 0 a 1 sobre n abiertos a la izquierda, para n igual a 1, 2, 3, 4 y 8, cada vez más cortos, que decrecen al vacío, con sus longitudes. A la derecha, los intervalos de 0 a 1 menos 1 sobre n para n igual a 2, 3, 4 y 8, cada vez más largos, que crecen hacia el intervalo de 0 a 1 abierto en 1, con el 1 marcado con un círculo vacío.">
+<text x="185.0" y="30.0" class="t t-b t-mono" text-anchor="middle">(0, 1/n]  ↓  ∅</text>
+<path d="M40.0 70.0 L290.0 70.0" class="ln" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<path d="M40.0 70.0 L290.0 70.0" class="ln" style="stroke:var(--accent);stroke-width:6;fill:none"/>
+<circle cx="40.0" cy="70.0" r="4.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="290.0" cy="70.0" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<text x="30.0" y="74.0" class="t t-s t-mono" text-anchor="end">1</text>
+<text x="310.0" y="74.0" class="t t-s t-mono" text-anchor="start">1</text>
+<path d="M40.0 120.0 L290.0 120.0" class="ln" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<path d="M40.0 120.0 L165.0 120.0" class="ln" style="stroke:var(--accent);stroke-width:6;fill:none"/>
+<circle cx="40.0" cy="120.0" r="4.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="165.0" cy="120.0" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<text x="30.0" y="124.0" class="t t-s t-mono" text-anchor="end">2</text>
+<text x="310.0" y="124.0" class="t t-s t-mono" text-anchor="start">0,5</text>
+<path d="M40.0 170.0 L290.0 170.0" class="ln" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<path d="M40.0 170.0 L123.3 170.0" class="ln" style="stroke:var(--accent);stroke-width:6;fill:none"/>
+<circle cx="40.0" cy="170.0" r="4.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="123.3" cy="170.0" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<text x="30.0" y="174.0" class="t t-s t-mono" text-anchor="end">3</text>
+<text x="310.0" y="174.0" class="t t-s t-mono" text-anchor="start">0,333</text>
+<path d="M40.0 220.0 L290.0 220.0" class="ln" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<path d="M40.0 220.0 L102.5 220.0" class="ln" style="stroke:var(--accent);stroke-width:6;fill:none"/>
+<circle cx="40.0" cy="220.0" r="4.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="102.5" cy="220.0" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<text x="30.0" y="224.0" class="t t-s t-mono" text-anchor="end">4</text>
+<text x="310.0" y="224.0" class="t t-s t-mono" text-anchor="start">0,25</text>
+<path d="M40.0 270.0 L290.0 270.0" class="ln" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<path d="M40.0 270.0 L71.2 270.0" class="ln" style="stroke:var(--accent);stroke-width:6;fill:none"/>
+<circle cx="40.0" cy="270.0" r="4.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="71.2" cy="270.0" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<text x="30.0" y="274.0" class="t t-s t-mono" text-anchor="end">8</text>
+<text x="310.0" y="274.0" class="t t-s t-mono" text-anchor="start">0,125</text>
+<text x="310.0" y="46.0" class="t t-xs t-m" text-anchor="start">longitud</text>
+<text x="185.0" y="335.0" class="t t-s t-b" text-anchor="middle">P → 0 = P(∅)</text>
+<text x="565.0" y="30.0" class="t t-b t-mono" text-anchor="middle">[0, 1 − 1/n]  ↑  [0, 1)</text>
+<path d="M420.0 70.0 L670.0 70.0" class="ln" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<path d="M420.0 70.0 L545.0 70.0" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<circle cx="420.0" cy="70.0" r="4.5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="545.0" cy="70.0" r="4.5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<text x="410.0" y="74.0" class="t t-s t-mono" text-anchor="end">2</text>
+<text x="690.0" y="74.0" class="t t-s t-mono" text-anchor="start">0,5</text>
+<path d="M420.0 120.0 L670.0 120.0" class="ln" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<path d="M420.0 120.0 L586.7 120.0" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<circle cx="420.0" cy="120.0" r="4.5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="586.7" cy="120.0" r="4.5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<text x="410.0" y="124.0" class="t t-s t-mono" text-anchor="end">3</text>
+<text x="690.0" y="124.0" class="t t-s t-mono" text-anchor="start">0,667</text>
+<path d="M420.0 170.0 L670.0 170.0" class="ln" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<path d="M420.0 170.0 L607.5 170.0" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<circle cx="420.0" cy="170.0" r="4.5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="607.5" cy="170.0" r="4.5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<text x="410.0" y="174.0" class="t t-s t-mono" text-anchor="end">4</text>
+<text x="690.0" y="174.0" class="t t-s t-mono" text-anchor="start">0,75</text>
+<path d="M420.0 220.0 L670.0 220.0" class="ln" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<path d="M420.0 220.0 L638.8 220.0" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<circle cx="420.0" cy="220.0" r="4.5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="638.8" cy="220.0" r="4.5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<text x="410.0" y="224.0" class="t t-s t-mono" text-anchor="end">8</text>
+<text x="690.0" y="224.0" class="t t-s t-mono" text-anchor="start">0,875</text>
+<path d="M420.0 270.0 L670.0 270.0" class="ln" style="stroke:var(--good);stroke-width:6;stroke-dasharray:2 3;fill:none"/>
+<circle cx="420.0" cy="270.0" r="4.5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="670.0" cy="270.0" r="5.0" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<text x="410.0" y="274.0" class="t t-s t-mono" text-anchor="end">∞</text>
+<text x="690.0" y="274.0" class="t t-s t-mono" text-anchor="start">→ 1</text>
+<text x="690.0" y="46.0" class="t t-xs t-m" text-anchor="start">longitud</text>
+<text x="565.0" y="335.0" class="t t-s t-b" text-anchor="middle">P → 1 = P([0, 1)); el 1 no está en ningún Aₙ</text>
+</svg></div><figcaption><b>Sucesiones monótonas en el intervalo.</b> Dos columnas. A la izquierda, los intervalos <span class="math">(0,1/n]</span> para <span class="math">n=1,2,3,4,8</span>, cada uno en su renglón y cada vez más cortos, con la flecha <span class="math">\downarrow\varnothing</span> y la columna de longitudes <span class="math">1;\ 0{,}5;\ 0{,}33;\ 0{,}25;\ 0{,}125\to0</span>. A la derecha, los intervalos <span class="math">[0,1-1/n]</span> para <span class="math">n=2,3,4,8</span>, cada vez más largos, con la flecha <span class="math">\uparrow[0,1)</span>, el 1 marcado con un círculo vacío y las longitudes <span class="math">0{,}5;\ 0{,}67;\ 0{,}75;\ 0{,}875\to1</span>.</figcaption></figure><div class="lab" id="02-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Continuidad: encoge los intervalos (0, 1/n] y agranda los [0, 1 − 1/n] y mira la probabilidad de cada suceso tender a la del límite</h3></div><p class="hint">Elige la sucesión (<span class="math">(0,1/n]</span>, <span class="math">[0,1/n]</span> o <span class="math">[0,1-1/n]</span>) y la probabilidad (la longitud en <span class="math">[0,1]</span>, o la mitad de la longitud más un átomo de <span class="math">1/2</span> en el 0). Mueve <span class="math">n</span>: arriba se dibuja el suceso <span class="math">A_n</span> sobre el intervalo y abajo la sucesión <span class="math">P(A_1),\dots,P(A_n)</span> con la recta de la probabilidad del límite. La lectura da <span class="math">A_n</span>, <span class="math">P(A_n)</span>, el suceso límite y su probabilidad.</p><style>
+[id="02-lab-6"] canvas{max-width:680px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Sucesión
+    <select id="p2f-suc">
+      <option value="dec" selected>(0, 1/n] ↓ ∅</option>
+      <option value="dec0">[0, 1/n] ↓ {0}</option>
+      <option value="cre">[0, 1 − 1/n] ↑ [0, 1)</option>
+    </select></label>
+  <label>Probabilidad en [0, 1]
+    <select id="p2f-p">
+      <option value="lon" selected>la longitud (uniforme)</option>
+      <option value="mix">½ longitud + átomo de ½ en el 0</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">n = <output id="p2f-n-o"></output>
+    <input id="p2f-n" type="range" min="1" max="60" step="1" value="4"></label>
+</div>
+<canvas id="p2f-cv" role="img" aria-label="Arriba, el intervalo de 0 a 1 con el suceso A n dibujado como un tramo grueso, con sus extremos abiertos o cerrados, y un triángulo sobre el 0 cuando hay un átomo. Abajo, los valores P de A 1 hasta P de A n como puntos, con una recta punteada en la probabilidad del suceso límite."></canvas>
+<p class="hint">Círculo relleno: el extremo pertenece al intervalo; círculo vacío: no pertenece. El triángulo marca el átomo de probabilidad ½ en el 0.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>suceso Aₙ y P(Aₖ)</span><span><i style="background:var(--warm)"></i>P(suceso límite)</span></div>
+<div class="readout texto" id="p2f-out" aria-live="polite"></div></div><div class="prose"><p>La continuidad es la herramienta con la que se demuestran casi todos los resultados de límites del curso: que la función de distribución es continua por la derecha (<a href="05-variables-aleatorias.html">cap. 5</a>), el primer lema de Borel-Cantelli (<a class="ref" href="#prob02-ejr-borel-cantelli">Ejercicio 2.7</a>) y las leyes de los grandes números.</p></div></section>
+<section><h2>La construcción de la medida de Lebesgue y la integral general están en Teoría de la medida</h2><div class="prose"><p>Este capítulo usó dos veces una probabilidad que no construyó: la uniforme en <span class="math">[0,1]</span>, que le da a cada intervalo su longitud. Que exista, definida sobre todos los borelianos y numerablemente aditiva, no es obvio: es la <b>medida de Lebesgue</b> (<i>Lebesgue measure</i>), y su construcción, con la medida exterior y el criterio de Carathéodory, ocupa capítulos enteros de <a href="https://aaramirez.github.io/medida/04-medida-de-lebesgue.html" target="_blank" rel="noopener">Teoría de la medida</a>. El curso la usa con dos teoremas que se enuncian sin demostración.</p></div><div class="enunciado enunciado-teorema" id="prob02-caratheodory"><p class="enunciado-t"><b>Teorema 2.23</b> <span class="nombre">(extensión de Carathéodory)</span></p><p>Si <span class="math">P_0</span> es numerablemente aditiva sobre un álgebra <span class="math">\mathcal A</span> de subconjuntos de <span class="math">\Omega</span>, con <span class="math">P_0(\Omega)=1</span>, existe una única probabilidad <span class="math">P</span> sobre <span class="math">\sigma(\mathcal A)</span> que coincide con <span class="math">P_0</span> en <span class="math">\mathcal A</span>.</p></div><div class="enunciado enunciado-teorema" id="prob02-unicidad"><p class="enunciado-t"><b>Teorema 2.24</b> <span class="nombre">(unicidad por una clase cerrada bajo intersecciones)</span></p><p>Si dos probabilidades sobre <span class="math">\sigma(\mathcal C)</span> coinciden en una familia <span class="math">\mathcal C</span> cerrada bajo intersecciones finitas, coinciden en todo <span class="math">\sigma(\mathcal C)</span>.</p></div><div class="prose"><p>El segundo es el teorema π-λ de Dynkin, demostrado en <a href="https://aaramirez.github.io/medida/03-medidas.html" target="_blank" rel="noopener">Teoría de la medida</a>. Las semirrectas <span class="math">(-\infty,x]</span> son cerradas bajo intersecciones, <span class="math">(-\infty,x]\cap(-\infty,y]=(-\infty,\min(x,y)]</span>, y generan <span class="math">\mathcal B(\mathbb R)</span> por el <a class="ref" href="#prob02-generadores">Teorema 2.8</a>: dos probabilidades sobre la recta con la misma función de distribución son la misma. Es la frase con que termina el <a href="05-variables-aleatorias.html">cap. 5</a>.</p><p>La segunda herramienta que el curso toma de allí es la integral de Lebesgue (<a href="https://aaramirez.github.io/medida/06-integral-de-lebesgue.html" target="_blank" rel="noopener">Teoría de la medida, cap. 6</a>): la esperanza del <a href="07-esperanza-y-momentos.html">cap. 7</a> es una integral respecto de <span class="math">P</span>, y los teoremas de convergencia que permiten intercambiar límites y esperanzas son los de ese curso. La función característica a fondo, las convergencias y la ley fuerte, que usan toda esa maquinaria, están en <a href="https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html" target="_blank" rel="noopener">Probabilidades avanzadas</a>.</p></div><figure class="fig fig-comparacion" id="02-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Dos columnas. A la izquierda, lo que se demuestra en este curso: propiedades de las σ-álgebras, generadores de los borelianos, consecuencias de los axiomas, inclusión y exclusión, Boole, Bonferroni y la continuidad. A la derecha, lo que viene de Teoría de la medida: la medida de Lebesgue y el conjunto de Vitali, Carathéodory y el teorema pi lambda, la integral de Lebesgue y los teoremas de convergencia. En el centro, lo que el curso usa: la uniforme en 0 1, la unicidad por la función de distribución y la esperanza como integral.">
+<defs><marker id="p02d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="p02d10-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20.0" y="20.0" width="250.0" height="360.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="145.0" y="46.0" class="t t-b" text-anchor="middle">se demuestra aquí</text>
+<text x="36.0" y="84.0" class="t t-s" text-anchor="start">• propiedades de las σ-álgebras</text>
+<text x="36.0" y="120.0" class="t t-s" text-anchor="start">• σ-álgebra generada</text>
+<text x="36.0" y="156.0" class="t t-s" text-anchor="start">• generadores de B(ℝ)</text>
+<text x="36.0" y="192.0" class="t t-s" text-anchor="start">• consecuencias de los axiomas</text>
+<text x="36.0" y="228.0" class="t t-s" text-anchor="start">• inclusión y exclusión</text>
+<text x="36.0" y="264.0" class="t t-s" text-anchor="start">• Boole y Bonferroni</text>
+<text x="36.0" y="300.0" class="t t-s" text-anchor="start">• continuidad de P</text>
+<text x="36.0" y="336.0" class="t t-s" text-anchor="start">• σ-aditiva ⇔ finita + continua</text>
+<rect x="490.0" y="20.0" width="250.0" height="360.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="615.0" y="46.0" class="t t-b" text-anchor="middle">Teoría de la medida</text>
+<text x="506.0" y="84.0" class="t t-s" text-anchor="start">• medida de Lebesgue</text>
+<text x="724.0" y="84.0" class="t t-xs t-m" text-anchor="end">cap. 4</text>
+<text x="506.0" y="128.0" class="t t-s" text-anchor="start">• conjunto de Vitali</text>
+<text x="724.0" y="128.0" class="t t-xs t-m" text-anchor="end">cap. 4</text>
+<text x="506.0" y="172.0" class="t t-s" text-anchor="start">• Carathéodory</text>
+<text x="724.0" y="172.0" class="t t-xs t-m" text-anchor="end">cap. 3</text>
+<text x="506.0" y="216.0" class="t t-s" text-anchor="start">• teorema π-λ de Dynkin</text>
+<text x="724.0" y="216.0" class="t t-xs t-m" text-anchor="end">cap. 3</text>
+<text x="506.0" y="260.0" class="t t-s" text-anchor="start">• integral de Lebesgue</text>
+<text x="724.0" y="260.0" class="t t-xs t-m" text-anchor="end">cap. 6</text>
+<text x="506.0" y="304.0" class="t t-s" text-anchor="start">• teoremas de convergencia</text>
+<text x="724.0" y="304.0" class="t t-xs t-m" text-anchor="end">cap. 7</text>
+<rect x="290.0" y="90.0" width="180.0" height="40.0" rx="20" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="115.0" class="t t-xs t-b" text-anchor="middle">uniforme en [0, 1]</text>
+<path d="M486.0 110.0 L474.0 110.0" class="ln" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#p02d10-good)"/>
+<rect x="290.0" y="180.0" width="180.0" height="40.0" rx="20" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="205.0" class="t t-xs t-b" text-anchor="middle">F determina la ley (cap. 5)</text>
+<path d="M486.0 200.0 L474.0 200.0" class="ln" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#p02d10-good)"/>
+<rect x="290.0" y="270.0" width="180.0" height="40.0" rx="20" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="295.0" class="t t-xs t-b" text-anchor="middle">esperanza = integral (cap. 7)</text>
+<path d="M486.0 290.0 L474.0 290.0" class="ln" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#p02d10-good)"/>
+<path d="M270.0 200.0 L286.0 200.0" class="ln" style="stroke:var(--accent);stroke-width:1.4;fill:none" marker-end="url(#p02d10-accent)"/>
+<text x="380.0" y="60.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">lo que el curso usa</text>
+</svg></div><figcaption><b>Lo que demuestra este curso y lo que toma prestado.</b> Dos columnas. A la izquierda, lo que se demuestra aquí: las propiedades de las σ-álgebras, los generadores de los borelianos, las consecuencias de los axiomas, inclusión y exclusión, Boole, Bonferroni y la continuidad. A la derecha, lo que viene de Teoría de la medida, con su capítulo: la existencia de la medida de Lebesgue y el conjunto de Vitali (cap. 4), Carathéodory y el teorema π-λ (cap. 3), la integral de Lebesgue y los teoremas de convergencia (caps. 6 y 7). Entre las dos, flechas a lo que el curso usa de cada lado: la uniforme en <span class="math">[0,1]</span>, la unicidad por la función de distribución y la esperanza como integral.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Los axiomas en el software.</b> En SciPy, cada distribución de <code>scipy.stats</code> es una probabilidad sobre <span class="math">\mathcal B(\mathbb R)</span> descrita por su función de distribución, <code>cdf</code>, justamente porque las semirrectas generan los borelianos: <code>scipy.stats.norm.cdf(2) - scipy.stats.norm.cdf(-2)</code> es la probabilidad del intervalo <span class="math">(-2,2]</span>. En SymPy, <code>sympy.stats</code> define espacios de probabilidad y calcula <code>P(X &gt; 1)</code> con integrales exactas. Las desigualdades de Bonferroni dan la <b>corrección de Bonferroni</b> (<i>Bonferroni correction</i>) de la estadística: si se hacen <span class="math">m</span> pruebas a la vez, cada una con nivel <span class="math">\alpha/m</span>, la probabilidad de algún falso positivo es a lo sumo <span class="math">\alpha</span> por la desigualdad de Boole; <code>statsmodels</code> la trae en <code>multipletests</code>. Y en Lean, mathlib construye todo desde <code>MeasurableSpace</code> (la σ-álgebra) y <code>MeasureTheory.Measure</code>, con la continuidad en sucesiones crecientes como el teorema <code>tendsto_measure_iUnion_atTop</code>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="prob02-ejr-generada"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En <span class="math">\Omega=\{1,\dots,6\}</span>, escribe todos los sucesos de <span class="math">\sigma(\{\{1,2\}\})</span> y de <span class="math">\sigma(\{\{1,2\},\{3\},\{4,5,6\}\})</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la primera, la partición es <span class="math">\{1,2\}</span> y su complemento.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sigma(\{\{1,2\}\})=\{\varnothing,\{1,2\},\{3,4,5,6\},\Omega\}</span>. La segunda es la σ-álgebra de una partición en tres bloques, con <span class="math">2^3=8</span> sucesos: <span class="math">\varnothing</span>, <span class="math">\{1,2\}</span>, <span class="math">\{3\}</span>, <span class="math">\{4,5,6\}</span>, <span class="math">\{1,2,3\}</span>, <span class="math">\{1,2,4,5,6\}</span>, <span class="math">\{3,4,5,6\}</span> y <span class="math">\Omega</span>.</p></details><div class="ejercicio" id="prob02-ejr-calculo"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Si <span class="math">P(A)=0{,}5</span>, <span class="math">P(B)=0{,}4</span> y <span class="math">P(A\cap B)=0{,}1</span>, calcula <span class="math">P(A\cup B)</span>, <span class="math">P(A^c\cap B^c)</span>, <span class="math">P(A\setminus B)</span> y la probabilidad de que ocurra exactamente uno de los dos.</p></div><details class="pista"><summary>Pista</summary><p>Usa (f), De Morgan y <span class="math">A=(A\setminus B)\cup(A\cap B)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P(A\cup B)=0{,}5+0{,}4-0{,}1=0{,}8</span>; <span class="math">P(A^c\cap B^c)=1-0{,}8=0{,}2</span>; <span class="math">P(A\setminus B)=0{,}5-0{,}1=0{,}4</span>; exactamente uno: <span class="math">P(A\cup B)-P(A\cap B)=0{,}7</span>.</p></details><div class="ejercicio" id="prob02-ejr-conumerable"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en <span class="math">\mathbb R</span> la familia de los conjuntos numerables o de complemento numerable es una σ-álgebra, y que no contiene a <span class="math">[0,1]</span>.</p></div><details class="pista"><summary>Pista</summary><p>Una unión numerable de numerables es numerable. Si algún conjunto de la unión es conumerable, la unión también lo es.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\mathbb R</span> tiene complemento vacío. La familia es cerrada por complemento por su definición simétrica. Si todos los <span class="math">A_n</span> son numerables, su unión lo es; si algún <span class="math">A_m</span> es conumerable, <span class="math">\bigl(\bigcup A_n\bigr)^c\subseteq A_m^c</span> es numerable. <span class="math">[0,1]</span> no es numerable y su complemento tampoco, porque contiene a <span class="math">(1,2)</span>.</p></details><div class="ejercicio" id="prob02-ejr-cartera"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En la cartera, con los pesos <span class="math">p_\omega=p^{N(\omega)}(1-p)^{200-N(\omega)}</span>, demuestra que <span class="math">P(A_i)=p</span> y que <span class="math">P(A_i\cap A_j)=p^2</span> para <span class="math">i\ne j</span>. Calcula con eso <span class="math">P(A_1\cup A_2\cup A_3)</span> para <span class="math">p=0{,}02</span>.</p></div><details class="pista"><summary>Pista</summary><p>Agrupa las listas de <span class="math">A_i</span> según las otras 199 coordenadas y usa el binomio de Newton con 199 términos.</p></details><details class="solucion"><summary>Solución</summary><p>Cada <span class="math">\omega\in A_i</span> tiene <span class="math">\omega_i=1</span>, y su peso es <span class="math">p</span> por el peso de las otras 199 coordenadas, <span class="math">p^{N'}(1-p)^{199-N'}</span>. Al sumar sobre las <span class="math">2^{199}</span> listas de las otras coordenadas sale <span class="math">p\,(p+1-p)^{199}=p</span>. Igual con dos coordenadas fijas: <span class="math">p^2(p+1-p)^{198}=p^2</span>, y con tres, <span class="math">p^3</span>. Por inclusión y exclusión, <span class="math">P(A_1\cup A_2\cup A_3)=3(0{,}02)-3(0{,}0004)+0{,}000008=0{,}058808=1-0{,}98^3</span>.</p></details><div class="ejercicio" id="prob02-ejr-casi-seguro"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">P(A_n)=1</span> para todo <span class="math">n</span>, entonces <span class="math">P\bigl(\bigcap_nA_n\bigr)=1</span>, y que si <span class="math">P(A_n)=0</span> para todo <span class="math">n</span>, entonces <span class="math">P\bigl(\bigcup_nA_n\bigr)=0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Boole sobre los complementos.</p></details><details class="solucion"><summary>Solución</summary><p>La segunda: <span class="math">P\bigl(\bigcup A_n\bigr)\le\sum P(A_n)=0</span>. La primera: por De Morgan, <span class="math">P\bigl(\bigcap A_n\bigr)=1-P\bigl(\bigcup A_n^c\bigr)</span>, y cada <span class="math">A_n^c</span> tiene probabilidad 0, así que su unión también.</p></details><div class="ejercicio" id="prob02-ejr-bonferroni2"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">P(A_1\cap\dots\cap A_n)\ge1-\sum_{i=1}^nP(A_i^c)</span>. ¿Qué cota da para la probabilidad de que ninguna de 10 pólizas tenga siniestro? ¿Y para las 200?</p></div><details class="pista"><summary>Pista</summary><p>Aplica Boole a los complementos y De Morgan.</p></details><details class="solucion"><summary>Solución</summary><p>Por De Morgan y Boole, <span class="math">P(\bigcap A_i)=1-P(\bigcup A_i^c)\ge1-\sum P(A_i^c)</span>. Aplicada a los sucesos <span class="math">A_i^c</span> («la póliza <span class="math">i</span> no tiene siniestro»), la cota dice <span class="math">P(\bigcap A_i^c)\ge1-\sum P(A_i)</span>. Para 10 pólizas da <span class="math">1-0{,}2=0{,}8</span>, frente al valor exacto <span class="math">0{,}98^{10}=0{,}8171</span>. Para 200 da <span class="math">1-4=-3</span>: verdadera e inútil, frente a <span class="math">0{,}98^{200}=0{,}0176</span>.</p></details><div class="ejercicio" id="prob02-ejr-borel-cantelli"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>(Primer lema de Borel-Cantelli.) Sea <span class="math">A=\bigcap_{n\ge1}\bigcup_{k\ge n}A_k</span>, el suceso «ocurren infinitos <span class="math">A_k</span>». Demuestra que si <span class="math">\sum_kP(A_k)&lt;\infty</span>, entonces <span class="math">P(A)=0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Los sucesos <span class="math">C_n=\bigcup_{k\ge n}A_k</span> decrecen a <span class="math">A</span>. Acota <span class="math">P(C_n)</span> con Boole.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">C_n\downarrow A</span>, así que por la continuidad <span class="math">P(A)=\lim_nP(C_n)</span>. Por Boole, <span class="math">P(C_n)\le\sum_{k\ge n}P(A_k)</span>, que es la cola de una serie convergente y tiende a 0. Luego <span class="math">P(A)=0</span>. Por ejemplo, si cada mes la probabilidad de un evento extremo es <span class="math">1/n^2</span> en el mes <span class="math">n</span>, con probabilidad 1 solo ocurren finitos.</p></details><div class="ejercicio" id="prob02-ejr-potencia"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que toda σ-álgebra sobre un conjunto finito <span class="math">\Omega</span> tiene <span class="math">2^k</span> elementos, donde <span class="math">k</span> es el número de sus átomos: los sucesos no vacíos que no contienen a otro suceso no vacío.</p></div><details class="pista"><summary>Pista</summary><p>Para cada <span class="math">\omega</span>, la intersección de todos los sucesos que contienen a <span class="math">\omega</span> es un suceso (son finitos). Muestra que esas intersecciones forman una partición de <span class="math">\Omega</span> y usa la <a class="ref" href="#prob02-particion">Proposición 2.6</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">B(\omega)</span> la intersección de los sucesos que contienen a <span class="math">\omega</span>: es un suceso por ser intersección finita. Si <span class="math">\omega'\in B(\omega)</span>, entonces <span class="math">B(\omega')\subseteq B(\omega)</span>; y si <span class="math">\omega\notin B(\omega')</span>, el suceso <span class="math">B(\omega)\setminus B(\omega')</span> contiene a <span class="math">\omega</span> y es más chico que <span class="math">B(\omega)</span>, una contradicción. Así que dos de estos conjuntos son iguales o disjuntos: forman una partición, y son exactamente los átomos. Todo suceso <span class="math">A</span> es la unión de los <span class="math">B(\omega)</span> con <span class="math">\omega\in A</span>. Por la <a class="ref" href="#prob02-particion">Proposición 2.6</a>, <span class="math">\mathcal F</span> es la σ-álgebra de esa partición y tiene <span class="math">2^k</span> sucesos.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Es σ-álgebra?</h3></div><div class="code-copia"><pre><code>Dame seis familias de subconjuntos de un conjunto (finito o infinito) sin decirme cuáles son σ-álgebras. Para cada una diré si lo es y, si no, qué axioma falla con un suceso concreto. Corrígeme cuando diga que falla (S3) con una unión finita que sí está, o cuando no note que una familia es un álgebra pero no una σ-álgebra.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración desde los axiomas</h3></div><div class="code-copia"><pre><code>Te voy a pasar una demostración de una propiedad de la probabilidad (por ejemplo, la desigualdad de Boole o la continuidad). Revisa que cada paso use solo los tres axiomas o resultados ya demostrados a partir de ellos, que los sucesos que sumo sean de verdad incompatibles y que no use aditividad para familias no numerables. Señala el primer paso que no se justifica.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los sucesos forman una σ-álgebra: una familia cerrada bajo complementos y uniones numerables, y por eso bajo todas las operaciones del cap. 1 hechas una cantidad numerable de veces. La σ-álgebra generada es la menor que contiene a los sucesos que interesan; en la recta, los intervalos generan los borelianos. Una probabilidad es una función sobre la σ-álgebra, no negativa, con <span class="math">P(\Omega)=1</span> y numerablemente aditiva. De ahí salen el complemento, la monotonía, la unión de dos sucesos, la inclusión y exclusión, las cotas de Boole y Bonferroni y la continuidad en sucesiones monótonas. <b>Tres axiomas sobre una σ-álgebra bastan: toda regla de cálculo de probabilidades es un teorema.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres condiciones definen una σ-álgebra?</summary><p>Contiene a <span class="math">\Omega</span>, es cerrada bajo complementos y es cerrada bajo uniones numerables.</p></details><details><summary>¿Por qué los finitos o cofinitos de <span class="math">\mathbb N</span> no forman una σ-álgebra?</summary><p>Porque los pares son unión numerable de conjuntos finitos y no son ni finitos ni cofinitos.</p></details><details><summary>¿Cuántos sucesos tiene la σ-álgebra generada por una partición en <span class="math">k</span> bloques?</summary><p><span class="math">2^k</span>: las uniones de bloques.</p></details><details><summary>¿Por qué <span class="math">\{x\}</span> es boreliano?</summary><p>Porque es la intersección numerable de los intervalos <span class="math">(x-1/n,\,x]</span>.</p></details><details><summary>¿Cómo se demuestra <span class="math">P(\varnothing)=0</span> desde los axiomas?</summary><p>Con (A3) aplicado a la sucesión <span class="math">\varnothing,\varnothing,\dots</span>: una serie de términos iguales converge solo si el término es 0.</p></details><details><summary>¿Qué dice Bonferroni sobre <span class="math">S_1-S_2</span>?</summary><p>Que es una cota inferior de la probabilidad de la unión.</p></details><details><summary>¿Cuánto vale <span class="math">\lim P([0,1/n])</span> si <span class="math">P</span> tiene un átomo de <span class="math">1/2</span> en el 0?</summary><p><span class="math">1/2</span>, la probabilidad de <span class="math">\{0\}</span>, que es el suceso límite.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se construye el conjunto de Vitali y qué axioma de la teoría de conjuntos necesita?<small>Pista: busca «Vitali set construction axiom of choice».</small></li><li>¿Qué es una medida finitamente aditiva sobre los enteros, como la densidad natural, y por qué no es numerablemente aditiva?<small>Pista: busca «natural density finitely additive not countably additive».</small></li><li>¿Qué dice el segundo lema de Borel-Cantelli y qué hipótesis agrega al primero?<small>Pista: busca «second Borel–Cantelli lemma independence».</small></li><li>¿Qué es la jerarquía de Borel y cuántos niveles tiene?<small>Pista: busca «Borel hierarchy sigma pi classes countable ordinals».</small></li><li>¿Qué método de comparaciones múltiples controla la tasa de falsos descubrimientos en lugar de la probabilidad de algún falso positivo?<small>Pista: busca «Benjamini Hochberg false discovery rate vs Bonferroni».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Probability_axioms" target="_blank" rel="noopener">Probability axioms <small>los tres axiomas y sus primeras consecuencias, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Borel_set" target="_blank" rel="noopener">Borel set <small>los borelianos, sus generadores y la jerarquía de Borel, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Boole%27s_inequality" target="_blank" rel="noopener">Boole's inequality <small>la desigualdad de Boole y las de Bonferroni, con demostraciones, en inglés</small></a><a class="vid" href="https://archive.org/details/foundationsofthe00kolm" target="_blank" rel="noopener">Foundations of the Theory of Probability <small>la traducción al inglés del libro de Kolmogorov de 1933, en Internet Archive</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/MeasureSpace.html" target="_blank" rel="noopener">MeasureTheory.Measure en mathlib <small>las medidas y sus propiedades formalizadas en Lean, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const L=['a','b','c','d'],OM=15;
+  const nom=m=>m===0?'∅':m===OM?'Ω':'{'+L.filter((_,i)=>m>>i&1).join(',')+'}';
+  const bits=m=>(m&1)+(m>>1&1)+(m>>2&1)+(m>>3&1);
+  const PRE={triv:[0,15],a:[0,1,14,15],ab:[0,1,2,15],cad:[0,1,3,15],part:[0,3,4,8,7,11,12,15],todo:[...Array(16).keys()],nada:[]};
+  let sel=new Set(PRE.a);
+  function cierre(S){const T=new Set(S);T.add(OM);let cambio=true;while(cambio){cambio=false;const arr=[...T];
+    for(const m of arr){const c=OM^m;if(!T.has(c)){T.add(c);cambio=true;}}
+    for(const m of arr)for(const n of arr){if(!T.has(m|n)){T.add(m|n);cambio=true;}}}return T;}
+  // posiciones por nivel
+  const NIV=[[],[],[],[],[]];for(let m=0;m<16;m++)NIV[bits(m)].push(m);
+  let pos={};
+  const dibujar=canvasWidget($('#p2c-cv'),w=>w<520?0.95:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const falt=[...cierre(sel)].filter(m=>!sel.has(m));
+    const rr=Math.max(15,Math.min(24,w/26));pos={};
+    NIV.forEach((fila,k)=>fila.forEach((m,j)=>{pos[m]={x:w*(j+1)/(fila.length+1),y:h-rr-8-(h-2*rr-16)*k/4};}));
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1.2;
+    for(let m=0;m<16;m++)for(let i=0;i<4;i++)if(!(m>>i&1)){const n=m|1<<i;ctx.beginPath();ctx.moveTo(pos[m].x,pos[m].y);ctx.lineTo(pos[n].x,pos[n].y);ctx.stroke();}
+    const fs=Math.max(10,Math.min(13,rr*0.55));
+    for(let m=0;m<16;m++){const p=pos[m],on=sel.has(m),f=falt.includes(m);
+      ctx.beginPath();ctx.ellipse(p.x,p.y,rr*1.45,rr*0.78,0,0,Math.PI*2);ctx.fillStyle=on?tok('--accent'):tok('--card');ctx.fill();
+      ctx.lineWidth=f?3:1.4;ctx.strokeStyle=f?tok('--warm'):(on?tok('--accent'):tok('--line'));ctx.setLineDash(f?[5,3]:[]);ctx.stroke();ctx.setLineDash([]);
+      ctx.font='600 '+fs+'px '+tok('--f-mono');ctx.fillStyle=on?tok('--card'):(f?tok('--warm'):tok('--ink'));ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(nom(m),p.x,p.y);}
+  });
+  function leer(){
+    const arr=[...sel].sort((a,b)=>bits(a)-bits(b)||a-b);let msg='',ok=false;
+    if(!sel.has(OM))msg='Falla (S1): Ω no está en la colección.';
+    else{const c=arr.find(m=>!sel.has(OM^m));
+      if(c!==undefined)msg='Falla (S2): está '+nom(c)+' y falta su complemento '+nom(OM^c)+'.';
+      else{let par=null;for(const m of arr){for(const n of arr)if(!sel.has(m|n)){par=[m,n];break;}if(par)break;}
+        if(par)msg='Falla (S3): están '+nom(par[0])+' y '+nom(par[1])+', y falta su unión '+nom(par[0]|par[1])+'.';else ok=true;}}
+    const cl=cierre(sel),falt=[...cl].filter(m=>!sel.has(m)).sort((a,b)=>bits(a)-bits(b)||a-b);
+    let h='<span class="big">Tu colección tiene '+sel.size+' de los 16 subconjuntos: '+(ok?'es una σ-álgebra':'no es una σ-álgebra')+'</span>';
+    h+='<span>'+(arr.length?arr.map(nom).join(', '):'(vacía)')+'</span>';
+    if(ok){const atom=arr.filter(m=>m&&!arr.some(n=>n&&n!==m&&(n&m)===n));h+='<span class="ok">Cumple (S1), (S2) y (S3). Sus átomos son '+atom.map(nom).join(', ')+': '+atom.length+' bloques y 2'+'⁰¹²³⁴'[atom.length]+' = '+sel.size+' sucesos.</span>';}
+    else h+='<span class="warn">'+msg+'</span><span>Para completarla hay que agregar '+falt.length+': '+falt.map(nom).join(', ')+'. Con eso queda la σ-álgebra generada, con '+cl.size+' sucesos.</span>';
+    $('#p2c-out').innerHTML=h;dibujar();
+  }
+  $('#p2c-pre').addEventListener('change',()=>{sel=new Set(PRE[$('#p2c-pre').value]);leer();});
+  $('#p2c-comp').addEventListener('click',()=>{sel=cierre(sel);leer();});
+  $('#p2c-limpiar').addEventListener('click',()=>{sel=new Set();leer();});
+  $('#p2c-cv').addEventListener('click',ev=>{const b=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;let mejor=-1,d0=1e9;
+    for(const m in pos){const d=Math.hypot((x-pos[m].x)/1.5,y-pos[m].y);if(d<d0){d0=d;mejor=+m;}}if(mejor>=0&&d0<30){sel.has(mejor)?sel.delete(mejor):sel.add(mejor);leer();}});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  let bloque=[1,1,2,3,3,3],A=[1,1,1,0,0,0],B=[0,1,0,1,0,1];
+  const modo=()=>$('#p2a-modo').value;
+  const conj=a=>a.length===0?'∅':a.length===6?'Ω':'{'+a.join(', ')+'}';
+  function botones(){
+    $('#p2a-caras').innerHTML=[0,1,2,3,4,5].map(i=>'<button type="button" data-i="'+i+'">'+(i+1)+' · B'+bloque[i]+'</button>').join(' ');
+    $('#p2a-a').innerHTML=[0,1,2,3,4,5].map(i=>'<button type="button" class="'+(A[i]?'on':'')+'" data-i="'+i+'">'+(i+1)+'</button>').join(' ');
+    $('#p2a-b').innerHTML=[0,1,2,3,4,5].map(i=>'<button type="button" class="'+(B[i]?'on':'')+'" data-i="'+i+'">'+(i+1)+'</button>').join(' ');
+  }
+  function atomos(){const g={};for(let i=0;i<6;i++){const k=modo()==='bloques'?'b'+bloque[i]:'k'+(A[i]*2+B[i]);(g[k]=g[k]||[]).push(i+1);}
+    return Object.keys(g).sort().map(k=>({k,caras:g[k]}));}
+  const PAL=['--accent','--good','--warm','--muted','--ink','--accent'];
+  const dibujar=canvasWidget($('#p2a-cv'),w=>w<520?0.5:0.3,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const at=atomos();const idx={};at.forEach((a,j)=>a.caras.forEach(c=>idx[c]=j));
+    const paso=w/7,r=Math.min(paso*0.32,h*0.22),y=h*0.5;
+    for(let c=1;c<=6;c++){const x=paso*c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=tok(PAL[idx[c]%PAL.length]);ctx.globalAlpha=0.35+0.12*(idx[c]%3);ctx.fill();ctx.globalAlpha=1;
+      ctx.lineWidth=1.5;ctx.strokeStyle=tok('--ink');ctx.stroke();ctx.font='600 '+Math.round(r*0.8)+'px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(c),x,y);}
+    // contornos de los bloques: un arco bajo cada grupo de caras vecinas
+    if(modo()==='ab'){
+      const marco=(S,dy,col,nom)=>{ctx.strokeStyle=tok(col);ctx.lineWidth=2.4;ctx.setLineDash([]);for(let c=1;c<=6;c++)if(S[c-1]){const x=paso*c;ctx.beginPath();ctx.moveTo(x-r,y+dy);ctx.lineTo(x+r,y+dy);ctx.stroke();}
+        ctx.font='600 13px '+tok('--f-body');ctx.fillStyle=tok(col);ctx.textAlign='left';ctx.fillText(nom,6,y+dy);};
+      marco(A,-r-10,'--accent','A');marco(B,r+10,'--good','B');}
+    else{ctx.font='12px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';for(let c=1;c<=6;c++)ctx.fillText('B'+bloque[c-1],paso*c,y+r+14);}
+  });
+  function leer(){
+    const at=atomos(),k=at.length,evs=[];
+    for(let m=0;m<(1<<k);m++){let u=[];for(let j=0;j<k;j++)if(m>>j&1)u=u.concat(at[j].caras);u.sort((a,b)=>a-b);evs.push(u);}
+    evs.sort((a,b)=>a.length-b.length||a.join().localeCompare(b.join()));
+    const dados=modo()==='bloques'?at.map(a=>a.caras.join()):[A,B].map(S=>S.map((v,i)=>v?i+1:0).filter(Boolean).join());
+    $('#p2a-lista').innerHTML=evs.map(u=>'<span class="p2a-ch'+(dados.includes(u.join())?' dado':'')+'">'+conj(u)+'</span>').join('');
+    let h='<span class="big">'+k+(k===1?' bloque':' bloques')+' → 2'+'⁰¹²³⁴⁵⁶'[k]+' = '+(1<<k)+' sucesos</span>';
+    h+='<span>Bloques (átomos): '+at.map(a=>conj(a.caras)).join(', ')+'.</span>';
+    if(modo()==='ab'){const a=A.map((v,i)=>v?i+1:0).filter(Boolean),b=B.map((v,i)=>v?i+1:0).filter(Boolean);
+      h+='<span>Con A = '+conj(a)+' y B = '+conj(b)+', los átomos son A ∩ B, A ∩ Bᶜ, Aᶜ ∩ B y Aᶜ ∩ Bᶜ que no son vacíos. La σ-álgebra tiene '+(1<<k)+' de los 64 subconjuntos.</span>';}
+    else h+='<span>Toca una cara para pasarla al bloque siguiente. Con 6 bloques de una cara se obtienen las 64 partes del dado.</span>';
+    $('#p2a-out').innerHTML=h;dibujar();
+  }
+  $('#p2a-caras').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;bloque[i]=bloque[i]%6+1;botones();leer();});
+  $('#p2a-a').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;A[i]=1-A[i];botones();leer();});
+  $('#p2a-b').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;B[i]=1-B[i];botones();leer();});
+  $('#p2a-modo').addEventListener('change',()=>{const ab=modo()==='ab';$('#p2a-ab').hidden=!ab;$('#p2a-bl').hidden=ab;leer();});
+  botones();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const sup=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+  const fx=(v,d)=>v.toFixed(d).replace('.',',');
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const RAC=[];for(let q=1;RAC.length<200;q++)for(let p=0;p<=q;p++)if(gcd(p,q)===1)RAC.push([p,q]);
+  const modo=()=>$('#p2d-modo').value;
+  const RANGO={punto:[1,40,3,'n'],rac:[1,60,10,'racionales agregados'],cantor:[0,8,2,'pasos']};
+  function ajustar(){const r=RANGO[modo()],el=$('#p2d-n');el.min=r[0];el.max=r[1];el.value=r[2];$('#p2d-n-t').textContent=r[3]+' =';}
+  const N=()=>+$('#p2d-n').value,E=()=>+$('#p2d-e').value/100;
+  function cantor(k){let I=[[0,1]];for(let i=0;i<k;i++){const J=[];I.forEach(([a,b])=>{const t=(b-a)/3;J.push([a,a+t],[b-t,b]);});I=J;}return I;}
+  const dibujar=canvasWidget($('#p2d-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const m=modo(),n=N();
+    const x0=m==='punto'?-0.6:-0.05,x1=m==='punto'?1.1:1.05,X=t=>20+(t-x0)/(x1-x0)*(w-40);
+    const eje=y=>{ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(X(x0),y);ctx.lineTo(X(x1),y);ctx.stroke();
+      ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+      (m==='punto'?[-0.5,0,0.5,1]:[0,0.25,0.5,0.75,1]).forEach(t=>{ctx.fillRect(X(t)-0.5,y-4,1,8);ctx.fillText(fx(t,t%0.5?2:1).replace(',0',''),X(t),y+6);});};
+    const seg=(a,b,y,col,lw,abI,abD)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(X(a),y);ctx.lineTo(X(b),y);ctx.stroke();
+      const punta=(x,cerr)=>{ctx.beginPath();ctx.arc(X(x),y,4.5,0,Math.PI*2);ctx.fillStyle=cerr?col:tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=col;ctx.stroke();};
+      if(abI!==undefined)punta(a,abI);if(abD!==undefined)punta(b,abD);};
+    if(m==='punto'){const ks=[];for(let k=Math.max(1,n-6);k<=n;k++)ks.push(k);const fila=(h-50)/(ks.length+1);
+      ks.forEach((k,i)=>{const y=20+fila*(i+0.5),act=k===n;seg(0.5-1/k,0.5,y,act?tok('--accent'):tok('--muted'),act?6:3,false,true);
+        ctx.font='12px '+tok('--f-mono');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('n='+k,X(0.5)+10,y);});
+      eje(h-28);ctx.beginPath();ctx.arc(X(0.5),h-28,5,0,Math.PI*2);ctx.fillStyle=tok('--warm');ctx.fill();}
+    else if(m==='rac'){const e=E(),y=h*0.45;
+      for(let k=1;k<=n;k++){const [p,q]=RAC[k-1],c=p/q,l=e/Math.pow(2,k);ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.28;ctx.fillRect(X(c-l/2),y-14,Math.max(1,X(c+l/2)-X(c-l/2)),28);ctx.globalAlpha=1;
+        ctx.fillStyle=tok('--warm');ctx.fillRect(X(c)-1,y-18,2,36);}
+      eje(y+40);
+      ctx.font='12px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('rojo: los racionales agregados; azul: su cubierta, de longitud total < ε',20,8);}
+    else{const fila=(h-50)/(n+1);
+      for(let k=0;k<=n;k++){const y=18+fila*(k+0.5);cantor(k).forEach(([a,b])=>seg(a,b,y,k===n?tok('--accent'):tok('--muted'),k===n?7:4));
+        ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(String(k),16,y);}
+      eje(h-28);}
+  });
+  function leer(){
+    const m=modo(),n=N();$('#p2d-n-o').textContent=n;$('#p2d-e-o').textContent=fx(E(),2);let h='';
+    if(m==='punto'){h='<span class="big">Aₙ = ('+fx(0.5-1/n,4).replace('-','−')+'; 0,5], de longitud 1/'+n+' = '+fx(1/n,4)+'</span>';
+      h+='<span>Los intervalos decrecen y su intersección numerable es {1/2}: cualquier x &lt; 1/2 queda fuera de Aₙ cuando 1/n &lt; 1/2 − x.</span><span class="ok">Operación: intersección numerable de intervalos (a, b]. Un punto es boreliano, y su longitud es lím 1/n = 0.</span>';}
+    else if(m==='rac'){const e=E();const ult=RAC.slice(0,Math.min(n,8)).map(([p,q])=>q===1?String(p):p+'/'+q).join(', ');const tot=e*(1-Math.pow(2,-n));
+      h='<span class="big">'+n+' racionales agregados: '+ult+(n>8?', …':'')+'</span>';
+      h+='<span>Cada uno, el k-ésimo, se cubre con un intervalo de longitud ε/2ᵏ. Longitud total de la cubierta: ε(1 − 2⁻ⁿ) = '+fx(tot,4)+' &lt; ε = '+fx(e,2)+'.</span>';
+      h+='<span class="ok">Operación: unión numerable de puntos. ℚ ∩ [0, 1] es boreliano; como cabe en cubiertas tan cortas como se quiera, su longitud es 0.</span>';}
+    else{const k=n;h='<span class="big">Paso '+k+': quedan 2'+sup(k)+' = '+Math.pow(2,k)+' intervalos de longitud 3⁻'+sup(k)+'</span>';
+      h+='<span>Longitud que queda: (2/3)'+sup(k)+' = '+fx(Math.pow(2/3,k),4)+'. Longitud quitada: '+fx(1-Math.pow(2/3,k),4)+'.</span>';
+      h+='<span class="ok">Operación: complemento de una unión numerable de intervalos abiertos. El conjunto de Cantor es cerrado, boreliano, de longitud lím (2/3)ⁿ = 0 y no numerable.</span>';}
+    $('#p2d-out').innerHTML=h;dibujar();
+  }
+  $('#p2d-modo').addEventListener('change',()=>{ajustar();leer();});
+  ['#p2d-n','#p2d-e'].forEach(id=>$(id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const C=[{x:0.38,y:0.40},{x:0.62,y:0.40},{x:0.50,y:0.62}];
+  const R=()=>[+$('#p2b-ra').value/100,+$('#p2b-rb').value/100,+$('#p2b-rc').value/100];
+  const N=160;let M=null,est=null;
+  function calcular(){const r=R();M=new Uint8Array(N*N);const area=new Array(8).fill(0);
+    for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=(i+.5)/N,y=(j+.5)/N;let k=0;for(let c=0;c<3;c++)if((x-C[c].x)**2+(y-C[c].y)**2<r[c]*r[c])k|=1<<c;M[j*N+i]=k;area[k]++;}
+    for(let k=0;k<8;k++)area[k]/=N*N;
+    const P=b=>{let s=0;for(let k=0;k<8;k++)if((k&b)===b)s+=area[k];return s;};
+    const pa=P(1),pb=P(2),pc=P(4),pab=P(3),pac=P(5),pbc=P(6),pabc=P(7);
+    est={pa,pb,pc,pab,pac,pbc,pabc,S1:pa+pb+pc,S2:pab+pac+pbc,S3:pabc,U:1-area[0]};}
+  const bits=k=>(k&1)+(k>>1&1)+(k>>2&1);
+  const cuenta=(m,p)=>p===1?m:p===2?m-m*(m-1)/2:m-m*(m-1)/2+m*(m-1)*(m-2)/6;
+  const dibujar=canvasWidget($('#p2b-cv'),1,(ctx,w,h)=>{
+    if(!M)calcular();ctx.clearRect(0,0,w,h);const p=+$('#p2b-paso').value,s=w/N;
+    const col={1:tok('--good'),2:tok('--warm-soft'),3:tok('--warm'),0:tok('--muted')};
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=M[j*N+i];if(!k)continue;const c=cuenta(bits(k),p);ctx.fillStyle=col[Math.max(0,Math.min(3,c))];ctx.globalAlpha=c===0?0.45:(c===1?0.55:0.9);ctx.fillRect(i*s,j*s,s+0.6,s+0.6);}
+    ctx.globalAlpha=1;ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.5;ctx.strokeRect(0.75,0.75,w-1.5,h-1.5);
+    const r=R(),nom=['A','B','C'];
+    C.forEach((q,c)=>{ctx.beginPath();ctx.arc(q.x*w,q.y*h,r[c]*w,0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();
+      ctx.font='700 15px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='middle';
+      const dx=c===0?-0.6:c===1?0.6:0,dy=c===2?0.65:-0.6;ctx.fillText(nom[c],(q.x+dx*r[c])*w,(q.y+dy*r[c])*h);});
+  });
+  function leer(){
+    const r=R();$('#p2b-ra-o').textContent=fx(r[0],2);$('#p2b-rb-o').textContent=fx(r[1],2);$('#p2b-rc-o').textContent=fx(r[2],2);
+    calcular();const e=est,p=+$('#p2b-paso').value;
+    const T=[e.S1,e.S1-e.S2,e.S1-e.S2+e.S3];
+    let h='<span class="big">Tras el paso '+p+': '+fx(T[p-1],4)+' frente a P(A ∪ B ∪ C) = '+fx(e.U,4)+'</span>';
+    h+='<span>P(A) = '+fx(e.pa,4)+', P(B) = '+fx(e.pb,4)+', P(C) = '+fx(e.pc,4)+'; S₁ = '+fx(e.S1,4)+'.</span>';
+    h+='<span>P(A ∩ B) = '+fx(e.pab,4)+', P(A ∩ C) = '+fx(e.pac,4)+', P(B ∩ C) = '+fx(e.pbc,4)+'; S₂ = '+fx(e.S2,4)+'. P(A ∩ B ∩ C) = S₃ = '+fx(e.S3,4)+'.</span>';
+    h+='<span>Sumas cortadas: T₁ = '+fx(T[0],4)+' (≥ unión), T₂ = '+fx(T[1],4)+' (≤ unión), T₃ = '+fx(T[2],4)+' (= unión).</span>';
+    h+=p===3?'<span class="ok">Con los tres términos cada región queda contada exactamente una vez: es la inclusión y exclusión.</span>':'<span class="warn">Todavía hay regiones contadas '+(p===1?'dos o tres veces':'cero veces (el centro)')+': la suma cortada es una cota, no la probabilidad.</span>';
+    $('#p2b-out').innerHTML=h;dibujar();
+  }
+  const cv=$('#p2b-cv');let arr=-1;
+  const pos=ev=>{const b=cv.getBoundingClientRect();return {x:(ev.clientX-b.left)/b.width,y:(ev.clientY-b.top)/b.height};};
+  cv.addEventListener('pointerdown',ev=>{const q=pos(ev),r=R();let mejor=-1,d0=1e9;C.forEach((c,i)=>{const d=Math.hypot(q.x-c.x,q.y-c.y);if(d<r[i]&&d<d0){d0=d;mejor=i;}});arr=mejor;if(arr>=0)cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(arr<0)return;const q=pos(ev);C[arr].x=Math.max(0,Math.min(1,q.x));C[arr].y=Math.max(0,Math.min(1,q.y));leer();});
+  const soltar=()=>{arr=-1;};cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',soltar);
+  ['#p2b-ra','#p2b-rb','#p2b-rc'].forEach(id=>$(id).addEventListener('input',leer));$('#p2b-paso').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const sub=d=>String(d).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join(''),sup=t=>t.split('').map(c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]||c).join('');
+  const fx=(v,d)=>{const s=Math.abs(v)>=1e5?v.toExponential(2):v.toFixed(d);return s.replace('.',',').replace('-','−');};
+  let semilla=2026,cuenta=[];
+  const esc=()=>$('#p2e-esc').value,N=()=>+$('#p2e-n').value,Mt=()=>+$('#p2e-m').value,Q=()=>+$('#p2e-q').value/100;
+  function lcomb(n,k){let s=0;for(let i=1;i<=k;i++)s+=Math.log(n-k+i)-Math.log(i);return s;}
+  function datos(){const n=N(),K=Math.min(n,8);let S=[],U;
+    if(esc()==='azar'){const r=mulberry32(semilla),q=Q();cuenta=new Array(60).fill(0);
+      for(let i=0;i<n;i++)for(let j=0;j<60;j++)if(r()<q)cuenta[j]++;
+      for(let k=1;k<=K;k++){let s=0;cuenta.forEach(m=>{if(m>=k)s+=Math.exp(lcomb(m,k));});S.push(s/60);}
+      U=cuenta.filter(m=>m>0).length/60;}
+    else{const p=0.02;for(let k=1;k<=K;k++)S.push(Math.exp(lcomb(n,k)+k*Math.log(p)));U=1-Math.pow(1-p,n);}
+    const T=[];S.reduce((a,s,i)=>{const t=a+(i%2?-s:s);T.push(t);return t;},0);return {S,T,U,K};}
+  function ajustar(){const el=$('#p2e-n');if(esc()==='azar'){el.max=8;if(+el.value>8)el.value=5;}else{el.max=200;el.value=10;}
+    const m=$('#p2e-m');m.max=Math.min(N(),8);if(+m.value>+m.max)m.value=m.max;}
+  const dibujar=canvasWidget($('#p2e-cv'),w=>w<520?1.05:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const D=datos(),m=Mt(),az=esc()==='azar';const angosto=w<520;
+    let ox=0,oy=0,w2=w,h2=h;
+    if(az){const gw=angosto?w:Math.round(w*0.36),gh=angosto?Math.round(h*0.4):h,cx=gw/10,cy=Math.min(gh/6,cx);
+      for(let j=0;j<60;j++){const x=cx*(j%10+0.5),y=cy*(Math.floor(j/10)+0.5)+(gh-6*cy)/2,c=cuenta[j];
+        ctx.beginPath();ctx.arc(x,y,Math.min(cx,cy)*0.36,0,Math.PI*2);ctx.fillStyle=c?tok('--accent'):tok('--muted');ctx.globalAlpha=c?Math.min(1,0.25+0.22*c):0.3;ctx.fill();ctx.globalAlpha=1;
+        if(c){ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=c>2?tok('--card'):tok('--ink');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(c),x,y);}}
+      if(angosto){oy=gh+8;h2=h-gh-8;}else{ox=gw+12;w2=w-gw-12;}}
+    ctx.save();ctx.translate(ox+18,oy);
+    const vals=D.T.slice(0,D.K).concat([D.U]);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*0.12||0.05;lo-=pad;hi+=pad;
+    const r0=(hi-lo)/4,m0=Math.pow(10,Math.floor(Math.log10(r0))),sy=(r0/m0<1.5?1:r0/m0<3?2:r0/m0<7?5:10)*m0,dec=Math.max(0,-Math.floor(Math.log10(sy)+1e-9));
+    const F=frame(ctx,w2-18,h2,{x0:0.5,x1:D.K+0.5,y0:lo,y1:hi,sx:1,sy:sy,etiqueta:v=>Math.abs(v-Math.round(v))<1e-9&&v>0.6?String(Math.round(v)):(Math.abs(v)>=1e5?v.toExponential(1):v.toFixed(dec)).replace('.',',').replace('-','−')});
+    F.clip();ctx.setLineDash([6,4]);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(F.X(0.5),F.Y(D.U));ctx.lineTo(F.X(D.K+0.5),F.Y(D.U));ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.2;ctx.beginPath();for(let k=1;k<=m;k++){const X=F.X(k),Y=F.Y(D.T[k-1]);k>1?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();
+    for(let k=1;k<=D.K;k++){ctx.beginPath();ctx.arc(F.X(k),F.Y(D.T[k-1]),k===m?7:5,0,Math.PI*2);ctx.fillStyle=tok('--accent');ctx.globalAlpha=k<=m?1:0.25;ctx.fill();ctx.globalAlpha=1;}
+    ctx.restore();ctx.restore();
+  });
+  function leer(){
+    const D=datos(),n=N(),m=Mt();$('#p2e-n-o').textContent=n;$('#p2e-m-o').textContent=m;$('#p2e-q-o').textContent=fx(Q(),2);
+    const T=D.T[m-1],err=T-D.U;
+    let h='<span class="big">T'+sub(m)+' = '+fx(T,6)+' frente a P(unión) = '+fx(D.U,6)+'</span>';
+    h+='<span>'+D.S.slice(0,m).map((s,i)=>'S'+'₁₂₃₄₅₆₇₈'[i]+' = '+fx(s,6)).join(', ')+'.</span>';
+    h+='<span class="'+(Math.abs(err)<1e-12?'ok':(m%2?'warn':'ok'))+'">'+(Math.abs(err)<1e-12?'Con todos los términos, la suma es exacta: inclusión y exclusión.':(m%2?'m impar: cota superior, ':'m par: cota inferior, ')+'error '+(Math.abs(err)<5e-7?err.toExponential(1).replace('.',',').replace('-','−').replace(/e(.*)$/,(_,x)=>' × 10'+sup(x.replace('+','').replace('−','-'))):fx(err,6))+'.')+'</span>';
+    if(esc()==='azar')h+='<span>'+n+' sucesos sorteados con semilla '+semilla+': cada punto entra en cada suceso con probabilidad '+fx(Q(),2)+'. El número en cada punto dice en cuántos sucesos está.</span>';
+    else h+='<span>'+(D.S[0]>1?'S₁ = '+fx(D.S[0],2)+' es mayor que 1: las cotas son ciertas pero inútiles. Bonferroni sirve cuando S₁ es chico.':'Con S₁ = '+fx(D.S[0],3)+' chico, cada término corrige al anterior en mucho menos: las cotas se pegan enseguida al valor 1 − 0,98ⁿ.')+'</span>';
+    $('#p2e-out').innerHTML=h;dibujar();
+  }
+  $('#p2e-esc').addEventListener('change',()=>{ajustar();leer();});
+  $('#p2e-n').addEventListener('input',()=>{ajustar();leer();});
+  ['#p2e-m','#p2e-q'].forEach(id=>$(id).addEventListener('input',leer));
+  $('#p2e-sem').addEventListener('click',()=>{semilla=1+(semilla*48271)%99991;leer();});
+  ajustar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',');
+  const S=()=>$('#p2f-suc').value,MIX=()=>$('#p2f-p').value==='mix',N=()=>+$('#p2f-n').value;
+  // cada suceso: [a, b, a cerrado, b cerrado]
+  const A=(s,n)=>s==='dec'?[0,1/n,false,true]:s==='dec0'?[0,1/n,true,true]:[0,1-1/n,true,true];
+  const prob=(I,mix)=>{const l=Math.max(0,I[1]-I[0]),cero=I[0]===0&&I[2];return mix?0.5*l+(cero?0.5:0):l;};
+  const LIM={dec:['∅',(m)=>0],dec0:['{0}',(m)=>m?0.5:0],cre:['[0, 1)',(m)=>1]};
+  const nomI=I=>(I[2]?'[':'(')+fx(I[0],0)+'; '+fx(I[1],4)+(I[3]?']':')');
+  const dibujar=canvasWidget($('#p2f-cv'),w=>w<520?0.95:0.55,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const s=S(),n=N(),mix=MIX(),I=A(s,n),h1=Math.round(h*0.3);
+    const X=t=>30+t*(w-60),y=h1*0.55;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(X(0),y);ctx.lineTo(X(1),y);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';[0,0.25,0.5,0.75,1].forEach(t=>{ctx.fillRect(X(t)-0.5,y-4,1,8);ctx.fillText(t===0?'0':t===1?'1':fx(t,2),X(t),y+10);});
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(X(I[0]),y);ctx.lineTo(Math.max(X(I[1]),X(I[0])+1),y);ctx.stroke();
+    const punta=(t,c)=>{ctx.beginPath();ctx.arc(X(t),y,6,0,Math.PI*2);ctx.fillStyle=c?tok('--accent'):tok('--card');ctx.fill();ctx.lineWidth=2.4;ctx.strokeStyle=tok('--accent');ctx.stroke();};
+    punta(I[0],I[2]);punta(I[1],I[3]);
+    if(mix){ctx.fillStyle=tok('--warm');ctx.beginPath();ctx.moveTo(X(0),y-12);ctx.lineTo(X(0)-7,y-26);ctx.lineTo(X(0)+7,y-26);ctx.closePath();ctx.fill();
+      ctx.font='600 11px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('átomo ½',X(0)+10,y-20);}
+    ctx.save();ctx.translate(0,h1);
+    const F=frame(ctx,w,h-h1,{x0:0,x1:Math.max(10,n)+1,y0:0,y1:1.05,sy:0.25,etiqueta:v=>Math.abs(v-Math.round(v))<1e-9?String(Math.round(v)):fx(v,2)});
+    F.clip();const L=LIM[s][1](mix);ctx.setLineDash([6,4]);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(F.X(0),F.Y(L));ctx.lineTo(F.X(F.x1),F.Y(L));ctx.stroke();ctx.setLineDash([]);
+    for(let k=1;k<=n;k++){ctx.beginPath();ctx.arc(F.X(k),F.Y(prob(A(s,k),mix)),k===n?6:3.5,0,Math.PI*2);ctx.fillStyle=tok('--accent');ctx.fill();}
+    ctx.restore();ctx.font='12px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('P(Aₖ) para k = 1, …, n',F.p.l+F.pw-4,F.p.t+4);
+    ctx.restore();
+  });
+  function leer(){
+    const s=S(),n=N(),mix=MIX(),I=A(s,n),p=prob(I,mix),L=LIM[s][1](mix);$('#p2f-n-o').textContent=n;
+    let h='<span class="big">A'+'ₙ = '+nomI(I)+',  P(Aₙ) = '+fx(p,4)+'</span>';
+    h+='<span>La sucesión '+(s==='cre'?'crece':'decrece')+' hacia '+LIM[s][0]+', que tiene probabilidad '+fx(L,2)+'. Distancia: |P(Aₙ) − P(límite)| = '+fx(Math.abs(p-L),4)+'.</span>';
+    if(s==='dec0'&&mix)h+='<span class="ok">Con el átomo, P([0, 1/n]) no tiende a 0 sino a ½ = P({0}): el límite de las probabilidades es la probabilidad del suceso límite, no la de ∅.</span>';
+    else if(s==='dec'&&mix)h+='<span class="ok">(0, 1/n] no contiene al 0, así que el átomo no cuenta: P(Aₙ) = 1/(2n) → 0 = P(∅).</span>';
+    else if(s==='cre')h+='<span class="ok">El 1 no está en ningún Aₙ: el límite es [0, 1), no [0, 1]; con estas dos probabilidades las dos tienen probabilidad 1.</span>';
+    else h+='<span class="ok">P(Aₙ) = 1/n → 0, la probabilidad del suceso límite, como dice la continuidad.</span>';
+    $('#p2f-out').innerHTML=h;dibujar();
+  }
+  ['#p2f-suc','#p2f-p'].forEach(id=>$(id).addEventListener('change',leer));$('#p2f-n').addEventListener('input',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

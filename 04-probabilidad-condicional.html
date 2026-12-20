@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probabilidad condicional · Probabilidad · Probabilidad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La teoría de la probabilidad de un curso universitario completo: axiomas y σ-álgebras, probabilidad condicional y Bayes, variables y vectores aleatorios, momentos y funciones generatrices, los modelos discretos y continuos, la normal multivariante, sus distribuciones derivadas y las formas cuadráticas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="probabilidad-condicional">
+<header class="topbar"><a class="brand" href="index.html"><b>Probabilidad</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 16</span><h1>Probabilidad condicional e independencia</h1><p class="lede">Una prueba detecta al 95 % de los enfermos y da negativo en el 90 % de los sanos. Te haces la prueba y sale positiva. ¿Qué tan probable es que estés enfermo? Si la enfermedad afecta a una persona de cada cien, la respuesta es 0,0876: menos de una entre once. La intuición falla porque confunde dos probabilidades distintas, la de dar positivo estando enfermo y la de estar enfermo dado que diste positivo. Este capítulo define la **probabilidad condicional**, que es la probabilidad después de recibir información, y deduce de ella el teorema del producto, la probabilidad total y el **teorema de Bayes**, que pasa de una a la otra. Después define la **independencia**, que es lo que pasa cuando la información no cambia nada, y la pone a prueba con tres casos: la prueba diagnóstica, el problema de Monty Hall y el fraude en los reclamos de la cartera.</p><p class="descargas"><a href="04-probabilidad-condicional.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="03-espacios-probabilizados.html">cap. 3</a> se construyeron espacios de probabilidad contando y midiendo. Pero la probabilidad de un suceso no es un número fijo del mundo: depende de lo que se sabe. Antes de lanzar dos dados, la suma <span class="math">7</span> tiene probabilidad <span class="math">1/6</span>; si ya se sabe que el primer dado salió <span class="math">6</span>, la suma <span class="math">12</span> pasa de <span class="math">1/36</span> a <span class="math">1/6</span>. Este capítulo dice cómo cambia la probabilidad cuando llega información, y lo hace sin axiomas nuevos: todo sale de una definición y de los tres axiomas del <a href="02-axiomas-y-sigma-algebras.html">cap. 2</a>.</p></div></section>
+<section><h2>La función de probabilidad condicional y por qué es otra probabilidad</h2><div class="analogia"><b>Imagínalo así</b><p>Un detective tiene veinte sospechosos y le asigna a cada uno una probabilidad de ser el culpable. Llega un dato: el culpable es zurdo. Los diestros quedan descartados y el detective reparte la probabilidad solo entre los zurdos, conservando las proporciones entre ellos: si un zurdo era el doble de sospechoso que otro, lo sigue siendo. Condicionar es eso: tachar lo que la información descarta y volver a repartir el total entre lo que queda.</p></div><div class="prose"><p>La definición sale de las frecuencias, como pide el <a href="01-naturaleza-de-la-probabilidad.html">cap. 1</a>. En <span class="math">n</span> repeticiones de un experimento, mira solo aquellas en que ocurrió <span class="math">B</span>. Entre ellas, la fracción en que también ocurrió <span class="math">A</span> es</p><div class="math-display">\frac{n_{A\cap B}}{n_B}=\frac{n_{A\cap B}/n}{n_B/n},</div><p>un cociente de frecuencias relativas. El modelo cambia las frecuencias por probabilidades.</p></div><div class="enunciado enunciado-definicion" id="prob04-condicional"><p class="enunciado-t"><b>Definición 4.1</b> <span class="nombre">(probabilidad condicional)</span></p><p>Sea <span class="math">(\Omega,\mathcal F,P)</span> un espacio de probabilidad y <span class="math">B\in\mathcal F</span> con <span class="math">P(B)&gt;0</span>. La <b>probabilidad condicional</b> (<i>conditional probability</i>) de <span class="math">A\in\mathcal F</span> dado <span class="math">B</span> es</p><div class="math-display" id="eq:prob04-cond">P(A\mid B)=\frac{P(A\cap B)}{P(B)}.\tag{4.1}</div></div><div class="enunciado enunciado-ejemplo" id="prob04-ej-dados"><p class="enunciado-t"><b>Ejemplo 4.2</b> <span class="nombre">(dos dados, con información)</span></p><p>Con dos dados, sea <span class="math">B=\{\text{suma}=8\}=\{(2,6),(3,5),(4,4),(5,3),(6,2)\}</span>. La probabilidad de dobles dado <span class="math">B</span> es <span class="math">P(\{(4,4)\})/P(B)=\frac{1/36}{5/36}=1/5</span>, mayor que la de dobles sin información, <span class="math">6/36=1/6</span>. Al revés, la probabilidad de que la suma sea <span class="math">8</span> dado que salieron dobles es <span class="math">\frac{1/36}{6/36}=1/6</span>. <span class="math">P(A\mid B)</span> y <span class="math">P(B\mid A)</span> son números distintos, y confundirlos es el error más común de este capítulo.</p></div><div class="enunciado enunciado-observacion" id="prob04-cartera"><p class="enunciado-t"><b>Observación 4.3</b> <span class="nombre">(La cartera)</span></p><p>De las <span class="math">200</span> pólizas de la cartera, <span class="math">30</span> tuvieron siniestro el año pasado (<a href="03-espacios-probabilizados.html">cap. 3</a>). El auditor saca dos, una después de otra, sin reemplazo. Si la primera tuvo siniestro, quedan <span class="math">199</span> pólizas, <span class="math">29</span> con siniestro: <span class="math">P(\text{la 2.ª tuvo siniestro}\mid\text{la 1.ª tuvo siniestro})=29/199=0{,}1457</span>, un poco menos que <span class="math">0{,}15</span>. Además, cada póliza tiene siniestro en un mes con probabilidad <span class="math">0{,}02</span>, y en este capítulo se verá qué quiere decir que las pólizas sean independientes.</p></div><div class="prose"><p>La propiedad más importante de <a class="ref" href="#eq:prob04-cond">(4.1)</a> es que, con <span class="math">B</span> fijo, define una probabilidad nueva.</p></div><div class="enunciado enunciado-teorema" id="prob04-es-probabilidad"><p class="enunciado-t"><b>Teorema 4.4</b> <span class="nombre">(condicionar da otra probabilidad)</span></p><p>Si <span class="math">P(B)&gt;0</span>, la función <span class="math">P_B(A)=P(A\mid B)</span>, definida para <span class="math">A\in\mathcal F</span>, es una probabilidad sobre <span class="math">(\Omega,\mathcal F)</span>. Además, <span class="math">P_B(B)=1</span> y <span class="math">P_B(A)=0</span> para todo <span class="math">A</span> disjunto de <span class="math">B</span>.</p></div><div class="prose"><p>La idea: el numerador <span class="math">P(A\cap B)</span> hereda de <span class="math">P</span> la positividad y la aditividad, y dividir por <span class="math">P(B)</span> solo cambia la escala para que el total sea uno.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob04-es-probabilidad">Teorema 4.4</a></summary><p>Primer axioma: <span class="math">P_B(A)=P(A\cap B)/P(B)\ge0</span>. Segundo: <span class="math">P_B(\Omega)=P(\Omega\cap B)/P(B)=1</span>. Tercero: si <span class="math">A_1,A_2,\dots</span> son disjuntos, también lo son <span class="math">A_1\cap B,A_2\cap B,\dots</span>, y <span class="math">\bigl(\bigcup_iA_i\bigr)\cap B=\bigcup_i(A_i\cap B)</span>. Por la aditividad numerable de <span class="math">P</span>,</p><div class="math-display">P_B\Bigl(\bigcup_iA_i\Bigr)=\frac{\sum_iP(A_i\cap B)}{P(B)}=\sum_iP_B(A_i).</div><p>Por último, <span class="math">P_B(B)=P(B)/P(B)=1</span>, y si <span class="math">A\cap B=\varnothing</span>, <span class="math">P_B(A)=P(\varnothing)/P(B)=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por ser una probabilidad, <span class="math">P_B</span> cumple todas las reglas que el <a href="02-axiomas-y-sigma-algebras.html">cap. 2</a> dedujo de los axiomas, sin volver a demostrarlas: <span class="math">P(A^c\mid B)=1-P(A\mid B)</span>, <span class="math">P(A_1\cup A_2\mid B)=P(A_1\mid B)+P(A_2\mid B)-P(A_1\cap A_2\mid B)</span>, la continuidad en sucesiones monótonas y las demás. Y se puede volver a condicionar: si <span class="math">P(B\cap C)&gt;0</span>, condicionar <span class="math">P_B</span> a <span class="math">C</span> da <span class="math">P_B(A\mid C)=\frac{P(A\cap B\cap C)/P(B)}{P(B\cap C)/P(B)}=P(A\mid B\cap C)</span>. Recibir dos datos uno tras otro es lo mismo que recibirlos juntos.</p><p>En un espacio finito equiprobable, <span class="math">P(A\mid B)=|A\cap B|/|B|</span>: dado <span class="math">B</span>, el nuevo espacio muestral es <span class="math">B</span>, con sus puntos otra vez equiprobables. Es el lema del capítulo: <b>condicionar es recortar y renormalizar</b>.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 310" role="img" aria-label="Tres paneles. A la izquierda, doce puntos con pesos distintos dibujados como círculos de área proporcional y un suceso B de cuatro puntos con borde, de probabilidad 0,40. En el centro, los puntos fuera de B apagados. A la derecha, solo los cuatro puntos de B, agrandados para que sumen 1: 0,10 pasa a 0,25, 0,08 a 0,20, 0,12 a 0,30 y 0,10 a 0,25.">
+<defs><marker id="p04d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="130.0" y="30.0" class="t t-b" text-anchor="middle">P sobre Ω</text>
+<circle cx="45.0" cy="95.0" r="14.8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="45.0" y="99.0" class="t t-xs t-mono" text-anchor="middle">0,05</text>
+<circle cx="100.0" cy="95.0" r="20.9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="100.0" y="99.0" class="t t-xs t-mono" text-anchor="middle">0,10</text>
+<circle cx="155.0" cy="95.0" r="18.7" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="155.0" y="99.0" class="t t-xs t-mono" text-anchor="middle">0,08</text>
+<circle cx="210.0" cy="95.0" r="19.8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="210.0" y="99.0" class="t t-xs t-mono" text-anchor="middle">0,09</text>
+<circle cx="45.0" cy="175.0" r="16.2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="45.0" y="179.0" class="t t-xs t-mono" text-anchor="middle">0,06</text>
+<circle cx="100.0" cy="175.0" r="22.9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="100.0" y="179.0" class="t t-xs t-mono" text-anchor="middle">0,12</text>
+<circle cx="155.0" cy="175.0" r="20.9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="155.0" y="179.0" class="t t-xs t-mono" text-anchor="middle">0,10</text>
+<circle cx="210.0" cy="175.0" r="17.5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="210.0" y="179.0" class="t t-xs t-mono" text-anchor="middle">0,07</text>
+<circle cx="45.0" cy="255.0" r="21.9" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="45.0" y="259.0" class="t t-xs t-mono" text-anchor="middle">0,11</text>
+<circle cx="100.0" cy="255.0" r="13.2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="100.0" y="259.0" class="t t-xs t-mono" text-anchor="middle">0,04</text>
+<circle cx="155.0" cy="255.0" r="20.9" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="155.0" y="259.0" class="t t-xs t-mono" text-anchor="middle">0,10</text>
+<circle cx="210.0" cy="255.0" r="18.7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="210.0" y="259.0" class="t t-xs t-mono" text-anchor="middle">0,08</text>
+<rect x="68.0" y="61.0" width="119.0" height="148.0" rx="10" style="fill:none;stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4"/>
+<text x="127.5" y="56.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">B</text>
+<text x="380.0" y="30.0" class="t t-b" text-anchor="middle">se apaga lo de fuera</text>
+<circle cx="295.0" cy="95.0" r="14.8" style="fill:var(--muted);stroke:none;stroke-width:1.2;opacity:.25"/>
+<circle cx="350.0" cy="95.0" r="20.9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="350.0" y="99.0" class="t t-xs t-mono" text-anchor="middle">0,10</text>
+<circle cx="405.0" cy="95.0" r="18.7" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="405.0" y="99.0" class="t t-xs t-mono" text-anchor="middle">0,08</text>
+<circle cx="460.0" cy="95.0" r="19.8" style="fill:var(--muted);stroke:none;stroke-width:1.2;opacity:.25"/>
+<circle cx="295.0" cy="175.0" r="16.2" style="fill:var(--muted);stroke:none;stroke-width:1.2;opacity:.25"/>
+<circle cx="350.0" cy="175.0" r="22.9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="350.0" y="179.0" class="t t-xs t-mono" text-anchor="middle">0,12</text>
+<circle cx="405.0" cy="175.0" r="20.9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="405.0" y="179.0" class="t t-xs t-mono" text-anchor="middle">0,10</text>
+<circle cx="460.0" cy="175.0" r="17.5" style="fill:var(--muted);stroke:none;stroke-width:1.2;opacity:.25"/>
+<circle cx="295.0" cy="255.0" r="21.9" style="fill:var(--muted);stroke:none;stroke-width:1.2;opacity:.25"/>
+<circle cx="350.0" cy="255.0" r="13.2" style="fill:var(--muted);stroke:none;stroke-width:1.2;opacity:.25"/>
+<circle cx="405.0" cy="255.0" r="20.9" style="fill:var(--muted);stroke:none;stroke-width:1.2;opacity:.25"/>
+<circle cx="460.0" cy="255.0" r="18.7" style="fill:var(--muted);stroke:none;stroke-width:1.2;opacity:.25"/>
+<rect x="318.0" y="61.0" width="119.0" height="148.0" rx="10" style="fill:none;stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4"/>
+<text x="377.5" y="56.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">B</text>
+<text x="630.0" y="30.0" class="t t-b" text-anchor="middle">P(· | B): dividir por 0,40</text>
+<circle cx="600.0" cy="95.0" r="27.5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="600.0" y="99.0" class="t t-xs t-mono" text-anchor="middle">0,25</text>
+<circle cx="655.0" cy="95.0" r="24.6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="655.0" y="99.0" class="t t-xs t-mono" text-anchor="middle">0,20</text>
+<circle cx="600.0" cy="175.0" r="30.1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="600.0" y="179.0" class="t t-xs t-mono" text-anchor="middle">0,30</text>
+<circle cx="655.0" cy="175.0" r="27.5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="655.0" y="179.0" class="t t-xs t-mono" text-anchor="middle">0,25</text>
+<rect x="568.0" y="61.0" width="119.0" height="148.0" rx="10" style="fill:none;stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4"/>
+<text x="627.5" y="56.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">B</text>
+<path d="M248.0 190.0 L268.0 190.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#p04d1-muted)"/>
+<path d="M498.0 190.0 L518.0 190.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#p04d1-muted)"/>
+<text x="380.0" y="292.0" class="t t-s" text-anchor="middle">P(B) = 0,10 + 0,08 + 0,12 + 0,10 = 0,40 · dentro de B los cocientes no cambian y la suma vuelve a ser 1</text>
+</svg></div><figcaption><b>Condicionar es recortar.</b> A la izquierda, un espacio de <span class="math">12</span> puntos con pesos distintos, dibujados como círculos de área proporcional, y un suceso <span class="math">B</span> marcado con un borde. En el centro, los puntos fuera de <span class="math">B</span> se apagan. A la derecha, solo quedan los puntos de <span class="math">B</span>, agrandados en la misma proporción para que sumen <span class="math">1</span>: un punto que pesaba <span class="math">0{,}10</span> en un <span class="math">B</span> de probabilidad <span class="math">0{,}40</span> pasa a pesar <span class="math">0{,}25</span>. Los cocientes entre los pesos de <span class="math">B</span> no cambian.</figcaption></figure><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Condicionar es recortar: elige un suceso B en un espacio de puntos y mira cómo las probabilidades de los demás se reescalan dentro de B y siguen sumando uno</h3></div><p class="hint">Toca los puntos de una cuadrícula para armar el suceso <span class="math">B</span>, o elige uno armado (dos dados con «suma 8», «primer dado par», «máximo 6»). Los puntos fuera de <span class="math">B</span> se apagan y los de dentro muestran su probabilidad nueva, <span class="math">P(\{\omega\})/P(B)</span>. Elige también un suceso <span class="math">A</span>: la lectura da <span class="math">P(A)</span>, <span class="math">P(A\cap B)</span>, <span class="math">P(B)</span> y <span class="math">P(A\mid B)</span>, y comprueba que las probabilidades dentro de <span class="math">B</span> suman <span class="math">1</span>.</p><style>
+[id="04-lab-3"] canvas{display:block;width:100%;max-width:520px;margin:0 auto;cursor:pointer;touch-action:manipulation}
+[id="04-lab-3"] select{font:inherit;padding:.25rem .4rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="04-lab-3"] .p4c-fila{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:.4rem 0}
+</style>
+<div class="p4c-fila">
+  <label>Suceso B: <select id="p4c-b">
+    <option value="s8">suma 8</option><option value="par">primer dado par</option><option value="max6">máximo 6</option><option value="mano">a mano (toca los puntos)</option>
+  </select></label>
+  <label>Suceso A: <select id="p4c-a">
+    <option value="dob">dobles</option><option value="s10">suma ≥ 10</option><option value="p6">primer dado 6</option><option value="s7">suma 7</option>
+  </select></label>
+</div>
+<div class="btns">
+  <button type="button" id="p4c-justo" aria-pressed="true">Dados justos</button>
+  <button type="button" id="p4c-carg" aria-pressed="false">Primer dado cargado</button>
+  <button type="button" id="p4c-vac">Vaciar B</button>
+</div>
+<canvas id="p4c-cv" role="img" aria-label="Los 36 resultados de dos dados como puntos; los de B resaltados con su probabilidad nueva escrita encima, los de fuera apagados, y los de A con un anillo."></canvas>
+<p class="hint">Toca un punto para meterlo en B o sacarlo. El dado rojo va en horizontal y el azul en vertical; el tamaño de cada punto es su probabilidad.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>puntos de B, con P(ω | B)</span><span><i style="background:var(--grid)"></i>fuera de B</span><span><i style="background:var(--warm)"></i>anillo: puntos de A</span></div>
+<div class="readout texto" id="p4c-out" aria-live="polite"></div></div><div class="prose"><p>Si <span class="math">P(B)=0</span>, la definición no sirve. Para variables continuas, condicionar a <span class="math">\{X=x\}</span>, que tiene probabilidad cero, es necesario y se resuelve con densidades en el <a href="10-vectores-aleatorios.html">cap. 10</a>; la teoría general, que condiciona a una σ-álgebra, es de <a href="https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html" target="_blank" rel="noopener">Probabilidades avanzadas</a>.</p></div></section>
+<section><h2>El teorema del producto y los diagramas de árbol</h2><div class="prose"><p>Despejando en <a class="ref" href="#eq:prob04-cond">(4.1)</a>, <span class="math">P(A\cap B)=P(B)\,P(A\mid B)</span>. Es la forma en que se usa casi siempre: muchas veces las probabilidades condicionales son los datos, y lo que se busca es la intersección.</p></div><div class="enunciado enunciado-teorema" id="prob04-producto"><p class="enunciado-t"><b>Teorema 4.5</b> <span class="nombre">(teorema del producto)</span></p><p>Si <span class="math">A_1,\dots,A_n</span> son sucesos con <span class="math">P(A_1\cap\dots\cap A_{n-1})&gt;0</span>, entonces</p><div class="math-display" id="eq:prob04-producto">P(A_1\cap\dots\cap A_n)=P(A_1)\,P(A_2\mid A_1)\cdots P(A_n\mid A_1\cap\dots\cap A_{n-1}).\tag{4.2}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob04-producto">Teorema 4.5</a></summary><p>Las intersecciones <span class="math">A_1\supseteq A_1\cap A_2\supseteq\dots\supseteq A_1\cap\dots\cap A_{n-1}</span> decrecen, así que todas tienen probabilidad positiva, por la monotonía, y todas las condicionales de <a class="ref" href="#eq:prob04-producto">(4.2)</a> están definidas. Al escribir cada una con <a class="ref" href="#eq:prob04-cond">(4.1)</a>, el producto es telescópico:</p><div class="math-display">P(A_1)\cdot\frac{P(A_1\cap A_2)}{P(A_1)}\cdot\frac{P(A_1\cap A_2\cap A_3)}{P(A_1\cap A_2)}\cdots\frac{P(A_1\cap\dots\cap A_n)}{P(A_1\cap\dots\cap A_{n-1})}=P(A_1\cap\dots\cap A_n).</div><p>Cada numerador se cancela con el denominador siguiente. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un <b>diagrama de árbol</b> (<i>tree diagram</i>) es el dibujo del teorema. Cada etapa del experimento es un nivel; de cada nodo salen ramas, una por resultado posible, rotuladas con la probabilidad condicional de ese resultado dado el camino recorrido. Las ramas que salen de un nodo suman <span class="math">1</span>, porque son una probabilidad condicional, y la probabilidad de cada hoja es el producto de las ramas del camino.</p></div><div class="enunciado enunciado-ejemplo" id="prob04-ej-arbol"><p class="enunciado-t"><b>Ejemplo 4.6</b> <span class="nombre">(La cartera: dos pólizas sin reemplazo)</span></p><p>Sea <span class="math">S_i</span> el suceso «la póliza <span class="math">i</span>-ésima tuvo siniestro». Por el teorema del producto,</p><div class="math-display">P(S_1\cap S_2)=\frac{30}{200}\cdot\frac{29}{199}=0{,}02186,\qquad P(S_1\cap S_2^c)=\frac{30}{200}\cdot\frac{170}{199}=0{,}1281,</div><p>y lo mismo con las otras dos hojas: <span class="math">P(S_1^c\cap S_2)=\frac{170}{200}\cdot\frac{30}{199}=0{,}1281</span> y <span class="math">P(S_1^c\cap S_2^c)=\frac{170}{200}\cdot\frac{169}{199}=0{,}7219</span>. Las cuatro hojas suman <span class="math">1</span>. Con diez pólizas, la probabilidad de que ninguna tenga siniestro es el producto de diez ramas, <span class="math">\prod_{i=0}^{9}\frac{170-i}{200-i}=0{,}1889</span>: el mismo número que la hipergeométrica del <a href="03-espacios-probabilizados.html">cap. 3</a>, ahora sin contar subconjuntos.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Árbol horizontal de dos niveles. De la raíz salen S1 con 30/200 y S1 complemento con 170/200. Después de S1, S2 con 29/199 y S2 complemento con 170/199; después de S1 complemento, S2 con 30/199 y S2 complemento con 169/199. Hojas: 0,0219, 0,1281, 0,1281 y 0,7219. Las dos hojas con S2 suman 0,15.">
+<circle cx="50.0" cy="200.0" r="6.0" style="fill:var(--ink);stroke:none;stroke-width:1.2"/>
+<path d="M50.0 200.0 L236.0 110.0" class="ln" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="150.0" y="147.0" class="t t-s t-mono" text-anchor="middle">30/200</text>
+<rect x="236.0" y="94.0" width="48.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="260.0" y="115.0" class="t t-b" text-anchor="middle">S₁</text>
+<path d="M50.0 200.0 L236.0 290.0" class="ln" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="150.0" y="263.0" class="t t-s t-mono" text-anchor="middle">170/200</text>
+<rect x="236.0" y="274.0" width="48.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="260.0" y="295.0" class="t t-b" text-anchor="middle">S₁ᶜ</text>
+<path d="M284.0 110.0 L456.0 60.0" class="ln" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="377.0" y="78.0" class="t t-s t-mono" text-anchor="middle">29/199</text>
+<rect x="456.0" y="44.0" width="48.0" height="32.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="480.0" y="65.0" class="t t-b" text-anchor="middle">S₂</text>
+<text x="520.0" y="58.0" class="t t-s" text-anchor="start">S₁∩S₂</text>
+<text x="520.0" y="74.0" class="t t-s t-mono t-b" text-anchor="start">0,0219</text>
+<path d="M284.0 110.0 L456.0 160.0" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<text x="377.0" y="151.0" class="t t-s t-mono" text-anchor="middle">170/199</text>
+<rect x="456.0" y="144.0" width="48.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="480.0" y="165.0" class="t t-b" text-anchor="middle">S₂ᶜ</text>
+<text x="520.0" y="158.0" class="t t-s" text-anchor="start">S₁∩S₂ᶜ</text>
+<text x="520.0" y="174.0" class="t t-s t-mono t-b" text-anchor="start">0,1281</text>
+<path d="M284.0 290.0 L456.0 240.0" class="ln" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="377.0" y="258.0" class="t t-s t-mono" text-anchor="middle">30/199</text>
+<rect x="456.0" y="224.0" width="48.0" height="32.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="480.0" y="245.0" class="t t-b" text-anchor="middle">S₂</text>
+<text x="520.0" y="238.0" class="t t-s" text-anchor="start">S₁ᶜ∩S₂</text>
+<text x="520.0" y="254.0" class="t t-s t-mono t-b" text-anchor="start">0,1281</text>
+<path d="M284.0 290.0 L456.0 340.0" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<text x="377.0" y="331.0" class="t t-s t-mono" text-anchor="middle">169/199</text>
+<rect x="456.0" y="324.0" width="48.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="480.0" y="345.0" class="t t-b" text-anchor="middle">S₂ᶜ</text>
+<text x="520.0" y="338.0" class="t t-s" text-anchor="start">S₁ᶜ∩S₂ᶜ</text>
+<text x="520.0" y="354.0" class="t t-s t-mono t-b" text-anchor="start">0,7219</text>
+<rect x="610.0" y="170.0" width="140.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="680.0" y="195.0" class="t t-s t-b" text-anchor="middle">P(S₂) =</text>
+<text x="680.0" y="213.0" class="t t-s t-mono" text-anchor="middle">0,0219 + 0,1281</text>
+<text x="680.0" y="230.0" class="t t-s t-mono t-b" text-anchor="middle">= 0,15</text>
+</svg></div><figcaption><b>El árbol de dos pólizas.</b> Un árbol horizontal con dos niveles. De la raíz salen las ramas <span class="math">S_1</span>, con <span class="math">30/200</span>, y <span class="math">S_1^c</span>, con <span class="math">170/200</span>. De cada una salen <span class="math">S_2</span> y <span class="math">S_2^c</span>, con las probabilidades que quedan: <span class="math">29/199</span> y <span class="math">170/199</span> después de <span class="math">S_1</span>; <span class="math">30/199</span> y <span class="math">169/199</span> después de <span class="math">S_1^c</span>. En cada hoja, el producto del camino: <span class="math">0{,}0219</span>, <span class="math">0{,}1281</span>, <span class="math">0{,}1281</span> y <span class="math">0{,}7219</span>. Una caja a la derecha suma las dos hojas con <span class="math">S_2</span>: <span class="math">0{,}15</span>, la probabilidad total.</figcaption></figure><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El árbol de dos etapas: mueve las probabilidades de cada rama y mira el producto en cada hoja y la probabilidad total al sumar las hojas</h3></div><p class="hint">Mueve <span class="math">P(B)</span> en la primera etapa y <span class="math">P(A\mid B)</span> y <span class="math">P(A\mid B^c)</span> en la segunda. El árbol redibuja el grosor de cada rama según su probabilidad y escribe el producto en cada hoja. Una barra apilada muestra las cuatro hojas sumando <span class="math">1</span>, y la lectura da <span class="math">P(A)</span> como suma de dos hojas y <span class="math">P(B\mid A)</span>, la probabilidad de la primera rama vista desde la hoja. El botón «La cartera» pone los valores de dos pólizas sin reemplazo.</p><style>
+[id="04-lab-4"] canvas{display:block;width:100%;max-width:640px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">P(B) = <output id="p4d-b-o"></output>
+    <input id="p4d-b" type="range" min="0.01" max="0.99" step="0.01" value="0.3"></label>
+  <label class="ctl">P(A | B) = <output id="p4d-ab-o"></output>
+    <input id="p4d-ab" type="range" min="0" max="1" step="0.0001" value="0.8"></label>
+  <label class="ctl">P(A | Bᶜ) = <output id="p4d-ac-o"></output>
+    <input id="p4d-ac" type="range" min="0" max="1" step="0.0001" value="0.2"></label>
+</div>
+<div class="btns">
+  <button type="button" id="p4d-cart">La cartera (dos pólizas sin reemplazo)</button>
+  <button type="button" id="p4d-diag">La prueba diagnóstica</button>
+</div>
+<canvas id="p4d-cv" role="img" aria-label="Un árbol de dos etapas con el grosor de cada rama proporcional a su probabilidad, el producto escrito en cada hoja y, abajo, una barra apilada con las cuatro hojas que suman uno."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>hojas con A</span><span><i style="background:var(--grid)"></i>hojas con Aᶜ</span></div>
+<div class="readout texto" id="p4d-out" aria-live="polite"></div></div></section>
+<section><h2>El teorema de la probabilidad total</h2><div class="prose"><p>En el árbol de la cartera, la probabilidad de que la segunda póliza tenga siniestro se obtuvo sumando dos hojas. Es un teorema general: una probabilidad se calcula partiendo el espacio en casos.</p></div><div class="enunciado enunciado-definicion" id="prob04-particion"><p class="enunciado-t"><b>Definición 4.7</b> <span class="nombre">(partición)</span></p><p>Una <b>partición</b> (<i>partition</i>) de <span class="math">\Omega</span> es una familia finita o numerable de sucesos <span class="math">B_1,B_2,\dots</span> disjuntos dos a dos, con <span class="math">\bigcup_iB_i=\Omega</span> y <span class="math">P(B_i)&gt;0</span> para cada <span class="math">i</span>.</p></div><div class="enunciado enunciado-teorema" id="prob04-total"><p class="enunciado-t"><b>Teorema 4.8</b> <span class="nombre">(teorema de la probabilidad total)</span></p><p>Si <span class="math">B_1,B_2,\dots</span> es una partición de <span class="math">\Omega</span>, para todo suceso <span class="math">A</span>,</p><div class="math-display" id="eq:prob04-total">P(A)=\sum_iP(A\mid B_i)\,P(B_i).\tag{4.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob04-total">Teorema 4.8</a></summary><p>Los sucesos <span class="math">A\cap B_i</span> son disjuntos, porque los <span class="math">B_i</span> lo son, y su unión es <span class="math">A\cap\bigcup_iB_i=A\cap\Omega=A</span>. Por la aditividad numerable y el teorema del producto,</p><div class="math-display">P(A)=\sum_iP(A\cap B_i)=\sum_iP(A\mid B_i)\,P(B_i).\qquad\blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La fórmula <a class="ref" href="#eq:prob04-total">(4.3)</a> dice que <span class="math">P(A)</span> es un <b>promedio ponderado</b> de las probabilidades condicionales <span class="math">P(A\mid B_i)</span>, con pesos <span class="math">P(B_i)</span>. En particular, <span class="math">P(A)</span> queda entre la menor y la mayor de las <span class="math">P(A\mid B_i)</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Un rectángulo omega cortado en cuatro franjas verticales B1 a B4 de anchos 0,1, 0,3, 0,4 y 0,2. Un suceso A dibujado como mancha cruza las cuatro franjas. Debajo, cada trozo con su cuenta: 0,5 por 0,1 igual 0,05; 0,2 por 0,3 igual 0,06; 0,3 por 0,4 igual 0,12; 0,6 por 0,2 igual 0,12. La suma es P de A igual 0,35.">
+<rect x="60.0" y="40.0" width="640.0" height="220.0" rx="0" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<path d="M124.0 40.0 L124.0 260.0" class="ln" style="stroke:var(--ink);stroke-width:1.2"/>
+<path d="M316.0 40.0 L316.0 260.0" class="ln" style="stroke:var(--ink);stroke-width:1.2"/>
+<path d="M572.0 40.0 L572.0 260.0" class="ln" style="stroke:var(--ink);stroke-width:1.2"/>
+<text x="92.0" y="62.0" class="t t-b" text-anchor="middle">B1</text>
+<text x="220.0" y="62.0" class="t t-b" text-anchor="middle">B2</text>
+<text x="444.0" y="62.0" class="t t-b" text-anchor="middle">B3</text>
+<text x="636.0" y="62.0" class="t t-b" text-anchor="middle">B4</text>
+<path d="M80 170 C120 80, 360 100, 480 130 S700 100, 680 190 S440 250, 260 230 S60 230, 80 170 Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;opacity:.85"/>
+<text x="390.0" y="180.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">A</text>
+<text x="48.0" y="150.0" class="t t-b" text-anchor="end">Ω</text>
+<text x="92.0" y="284.0" class="t t-s t-mono" text-anchor="middle">0,5 · 0,1</text>
+<text x="92.0" y="302.0" class="t t-s t-mono t-b" text-anchor="middle">= 0,05</text>
+<text x="220.0" y="284.0" class="t t-s t-mono" text-anchor="middle">0,2 · 0,3</text>
+<text x="220.0" y="302.0" class="t t-s t-mono t-b" text-anchor="middle">= 0,06</text>
+<text x="444.0" y="284.0" class="t t-s t-mono" text-anchor="middle">0,3 · 0,4</text>
+<text x="444.0" y="302.0" class="t t-s t-mono t-b" text-anchor="middle">= 0,12</text>
+<text x="636.0" y="284.0" class="t t-s t-mono" text-anchor="middle">0,6 · 0,2</text>
+<text x="636.0" y="302.0" class="t t-s t-mono t-b" text-anchor="middle">= 0,12</text>
+<text x="48.0" y="284.0" class="t t-xs" text-anchor="end">P(A|Bᵢ)·P(Bᵢ)</text>
+<rect x="220.0" y="320.0" width="320.0" height="40.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="346.0" class="t t-b t-mono" text-anchor="middle">P(A) = 0,05 + 0,06 + 0,12 + 0,12 = 0,35</text>
+</svg></div><figcaption><b>Una partición y la probabilidad total.</b> Un rectángulo <span class="math">\Omega</span> cortado en cuatro franjas verticales <span class="math">B_1,\dots,B_4</span> de anchos <span class="math">0{,}1</span>; <span class="math">0{,}3</span>; <span class="math">0{,}4</span> y <span class="math">0{,}2</span>. Un suceso <span class="math">A</span>, dibujado como una mancha, cruza las cuatro franjas y queda partido en cuatro trozos <span class="math">A\cap B_i</span>. Debajo, cada trozo con su cuenta <span class="math">P(A\mid B_i)P(B_i)</span>, y la suma de los cuatro, que es <span class="math">P(A)</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="prob04-ej-simetria"><p class="enunciado-t"><b>Ejemplo 4.9</b> <span class="nombre">(La cartera: la segunda póliza)</span></p><p>Con la partición <span class="math">\{S_1,S_1^c\}</span>,</p><div class="math-display">P(S_2)=P(S_2\mid S_1)P(S_1)+P(S_2\mid S_1^c)P(S_1^c)=\frac{29}{199}\cdot\frac{30}{200}+\frac{30}{199}\cdot\frac{170}{200}=\frac{30\,(29+170)}{199\cdot200}=0{,}15.</div><p>La segunda póliza tiene siniestro con la misma probabilidad que la primera, aunque no se sepa qué salió antes. Sin información, el orden de la extracción no importa: es la misma simetría de la proposición del orden del <a href="03-espacios-probabilizados.html">cap. 3</a>.</p></div></section>
+<section><h2>El teorema de Bayes: de la causa al efecto y de vuelta</h2><div class="prose"><p>Muchas veces la información viene en la dirección contraria a la pregunta. Se sabe con qué probabilidad cada causa produce un efecto, y lo que interesa, después de ver el efecto, es la probabilidad de cada causa.</p></div><div class="enunciado enunciado-teorema" id="prob04-bayes"><p class="enunciado-t"><b>Teorema 4.10</b> <span class="nombre">(teorema de Bayes)</span></p><p>Si <span class="math">B_1,B_2,\dots</span> es una partición de <span class="math">\Omega</span> y <span class="math">A</span> es un suceso con <span class="math">P(A)&gt;0</span>, para cada <span class="math">j</span>,</p><div class="math-display" id="eq:prob04-bayes">P(B_j\mid A)=\frac{P(A\mid B_j)\,P(B_j)}{\sum_iP(A\mid B_i)\,P(B_i)}.\tag{4.4}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob04-bayes">Teorema 4.10</a></summary><p>Por la definición, <span class="math">P(B_j\mid A)=P(A\cap B_j)/P(A)</span>. El numerador es <span class="math">P(A\mid B_j)P(B_j)</span>, por el teorema del producto, y el denominador es <span class="math">\sum_iP(A\mid B_i)P(B_i)</span>, por la probabilidad total. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración es corta, pero cada término tiene nombre. <span class="math">P(B_j)</span> es la <b>probabilidad a priori</b> (<i>prior</i>) de la causa <span class="math">B_j</span>, antes de ver nada. <span class="math">P(A\mid B_j)</span> es la <b>verosimilitud</b> (<i>likelihood</i>): qué tan esperable es el efecto observado si la causa es <span class="math">B_j</span>. <span class="math">P(B_j\mid A)</span> es la <b>probabilidad a posteriori</b> (<i>posterior</i>). El denominador no depende de <span class="math">j</span>: solo hace que las probabilidades a posteriori sumen <span class="math">1</span>. Por eso Bayes se resume así: <b>a posteriori es proporcional a verosimilitud por a priori</b>.</p><p>El resultado lleva el nombre de Thomas Bayes, cuyo ensayo se publicó en 1763, después de su muerte, gracias a Richard Price; Laplace lo enunció en general, y por su cuenta, en 1774.</p></div><figure class="fig fig-comparacion" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Dos árboles con las mismas cuatro hojas. El de la izquierda empieza por la causa: enfermo 0,01 y sano 0,99, y sigue con el resultado: positivo 0,95 y negativo 0,05 en los enfermos, positivo 0,10 y negativo 0,90 en los sanos. El de la derecha empieza por el resultado: positivo 0,1085 y negativo 0,8915, y sigue con la causa: enfermo 0,0876 dado positivo, enfermo 0,0006 dado negativo. Líneas punteadas unen las hojas iguales: 0,0095, 0,0005, 0,099 y 0,891.">
+<text x="170.0" y="24.0" class="t t-b" text-anchor="middle">causa → efecto (los datos)</text>
+<text x="590.0" y="24.0" class="t t-b" text-anchor="middle">efecto → causa (lo buscado)</text>
+<circle cx="30.0" cy="210.0" r="5.0" style="fill:var(--ink);stroke:none;stroke-width:1.2"/>
+<path d="M30.0 210.0 L108.0 120.0" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="66.0" y="157.0" class="t t-xs t-mono" text-anchor="middle">0,01</text>
+<rect x="108.0" y="106.0" width="44.0" height="28.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="130.0" y="125.0" class="t t-s t-b" text-anchor="middle">E</text>
+<path d="M30.0 210.0 L108.0 300.0" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="66.0" y="273.0" class="t t-xs t-mono" text-anchor="middle">0,99</text>
+<rect x="108.0" y="286.0" width="44.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="130.0" y="305.0" class="t t-s t-b" text-anchor="middle">Eᶜ</text>
+<path d="M152.0 120.0 L228.0 70.0" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="193.0" y="85.0" class="t t-xs t-mono" text-anchor="middle">0,95</text>
+<rect x="228.0" y="56.0" width="44.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="250.0" y="75.0" class="t t-s t-b" text-anchor="middle">+</text>
+<text x="278.0" y="74.0" class="t t-xs t-mono t-b" text-anchor="start">0,0095</text>
+<path d="M152.0 120.0 L228.0 160.0" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="193.0" y="160.0" class="t t-xs t-mono" text-anchor="middle">0,05</text>
+<rect x="228.0" y="146.0" width="44.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="250.0" y="165.0" class="t t-s t-b" text-anchor="middle">−</text>
+<text x="278.0" y="164.0" class="t t-xs t-mono t-b" text-anchor="start">0,0005</text>
+<path d="M152.0 300.0 L228.0 260.0" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="193.0" y="270.0" class="t t-xs t-mono" text-anchor="middle">0,10</text>
+<rect x="228.0" y="246.0" width="44.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="250.0" y="265.0" class="t t-s t-b" text-anchor="middle">+</text>
+<text x="278.0" y="264.0" class="t t-xs t-mono t-b" text-anchor="start">0,0990</text>
+<path d="M152.0 300.0 L228.0 350.0" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="193.0" y="345.0" class="t t-xs t-mono" text-anchor="middle">0,90</text>
+<rect x="228.0" y="336.0" width="44.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="250.0" y="355.0" class="t t-s t-b" text-anchor="middle">−</text>
+<text x="278.0" y="354.0" class="t t-xs t-mono t-b" text-anchor="start">0,8910</text>
+<circle cx="730.0" cy="210.0" r="5.0" style="fill:var(--ink);stroke:none;stroke-width:1.2"/>
+<path d="M730.0 210.0 L652.0 120.0" class="ln" style="stroke:var(--good);stroke-width:1.5"/>
+<text x="694.0" y="157.0" class="t t-xs t-mono" text-anchor="middle">0,1085</text>
+<rect x="608.0" y="106.0" width="44.0" height="28.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="630.0" y="125.0" class="t t-s t-b" text-anchor="middle">+</text>
+<path d="M730.0 210.0 L652.0 300.0" class="ln" style="stroke:var(--good);stroke-width:1.5"/>
+<text x="694.0" y="273.0" class="t t-xs t-mono" text-anchor="middle">0,8915</text>
+<rect x="608.0" y="286.0" width="44.0" height="28.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="630.0" y="305.0" class="t t-s t-b" text-anchor="middle">−</text>
+<path d="M608.0 120.0 L532.0 70.0" class="ln" style="stroke:var(--good);stroke-width:1.5"/>
+<text x="569.0" y="85.0" class="t t-xs t-mono t-b" text-anchor="middle" style="fill:var(--warm)">0,0876</text>
+<rect x="488.0" y="56.0" width="44.0" height="28.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="510.0" y="75.0" class="t t-s t-b" text-anchor="middle">E</text>
+<text x="482.0" y="74.0" class="t t-xs t-mono t-b" text-anchor="end">0,0095</text>
+<path d="M608.0 120.0 L532.0 160.0" class="ln" style="stroke:var(--good);stroke-width:1.5"/>
+<text x="569.0" y="160.0" class="t t-xs t-mono" text-anchor="middle">0,9124</text>
+<rect x="488.0" y="146.0" width="44.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="510.0" y="165.0" class="t t-s t-b" text-anchor="middle">Eᶜ</text>
+<text x="482.0" y="164.0" class="t t-xs t-mono t-b" text-anchor="end">0,0990</text>
+<path d="M608.0 300.0 L532.0 260.0" class="ln" style="stroke:var(--good);stroke-width:1.5"/>
+<text x="569.0" y="270.0" class="t t-xs t-mono" text-anchor="middle">0,0006</text>
+<rect x="488.0" y="246.0" width="44.0" height="28.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="510.0" y="265.0" class="t t-s t-b" text-anchor="middle">E</text>
+<text x="482.0" y="264.0" class="t t-xs t-mono t-b" text-anchor="end">0,0005</text>
+<path d="M608.0 300.0 L532.0 350.0" class="ln" style="stroke:var(--good);stroke-width:1.5"/>
+<text x="569.0" y="345.0" class="t t-xs t-mono" text-anchor="middle">0,9994</text>
+<rect x="488.0" y="336.0" width="44.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="510.0" y="355.0" class="t t-s t-b" text-anchor="middle">Eᶜ</text>
+<text x="482.0" y="354.0" class="t t-xs t-mono t-b" text-anchor="end">0,8910</text>
+<path d="M318.0 70.0 L440.0 70.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M318.0 160.0 L440.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M318.0 260.0 L440.0 160.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M318.0 350.0 L440.0 350.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<text x="380.0" y="400.0" class="t t-s" text-anchor="middle">cada hoja pesa lo mismo en los dos árboles: Bayes es leer el árbol al revés</text>
+</svg></div><figcaption><b>De la causa al efecto y de vuelta.</b> Dos árboles con las mismas cuatro hojas. El de la izquierda empieza por la causa (enfermo o sano) y sigue con el efecto (positivo o negativo): sus ramas son la prevalencia, la sensibilidad y la especificidad, los datos que se conocen. El de la derecha empieza por el efecto y sigue con la causa: sus ramas son <span class="math">P(+)</span> y las probabilidades a posteriori, lo que se quiere saber. Las líneas punteadas entre las hojas muestran que cada hoja tiene la misma probabilidad en los dos árboles: Bayes es leer el árbol al revés.</figcaption></figure><div class="prose"><p>Con dos causas, <span class="math">B</span> y <span class="math">B^c</span>, hay una forma de Bayes más fácil de usar. La <b>chance</b> (<i>odds</i>) de <span class="math">B</span> es el cociente <span class="math">P(B)/P(B^c)</span>: una chance de <span class="math">1/99</span> quiere decir «uno a noventa y nueve».</p></div><div class="enunciado enunciado-proposicion" id="prob04-chances"><p class="enunciado-t"><b>Proposición 4.11</b> <span class="nombre">(Bayes con chances)</span></p><p>Si <span class="math">0&lt;P(B)&lt;1</span> y <span class="math">P(A\mid B^c)&gt;0</span>, entonces</p><div class="math-display" id="eq:prob04-chances">\frac{P(B\mid A)}{P(B^c\mid A)}=\frac{P(A\mid B)}{P(A\mid B^c)}\cdot\frac{P(B)}{P(B^c)}.\tag{4.5}</div><p>La chance a posteriori es la chance a priori multiplicada por la <b>razón de verosimilitudes</b> (<i>likelihood ratio</i>).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob04-chances">Proposición 4.11</a></summary><p>Escribe <a class="ref" href="#eq:prob04-bayes">(4.4)</a> para <span class="math">B</span> y para <span class="math">B^c</span> y divide: el denominador común se cancela. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La ventaja de <a class="ref" href="#eq:prob04-chances">(4.5)</a> es que se encadena: si llega otra observación, la chance a posteriori de la primera es la chance a priori de la segunda, y se vuelve a multiplicar por su razón de verosimilitudes, siempre que las observaciones sean independientes dada cada causa (una noción que aparece en los casos del final).</p></div><div class="enunciado enunciado-ejemplo" id="prob04-ej-monedas"><p class="enunciado-t"><b>Ejemplo 4.12</b> <span class="nombre">(la moneda de dos caras)</span></p><p>Una caja tiene dos monedas: una normal y una con cara de los dos lados. Se saca una al azar y se lanza: sale cara. La razón de verosimilitudes es <span class="math">P(\text{cara}\mid\text{doble})/P(\text{cara}\mid\text{normal})=1/(1/2)=2</span>, y la chance a priori es <span class="math">1</span>. La chance a posteriori es <span class="math">2</span>: la probabilidad de tener la moneda doble es <span class="math">2/3</span>. Si se lanza otra vez y sale cara de nuevo, la chance se multiplica otra vez por <span class="math">2</span>: <span class="math">4</span>, es decir, probabilidad <span class="math">4/5</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Esquema de qué implica qué. De la definición de probabilidad condicional salen dos flechas: a P sub B es una probabilidad, que hereda las reglas del capítulo 2, y al teorema del producto. Del producto y la aditividad numerable sale la probabilidad total. De la definición, el producto y la probabilidad total sale Bayes, y de Bayes, por cociente, la forma con chances. Aparte, la independencia: P de A intersección B igual al producto equivale a P de A dado B igual a P de A si P de B es positiva.">
+<defs><marker id="p04d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="p04d5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="270.0" y="20.0" width="220.0" height="50.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="42.0" class="t t-s t-b" text-anchor="middle">definición</text>
+<text x="380.0" y="58.0" class="t t-xs t-mono" text-anchor="middle">P(A|B) = P(A∩B)/P(B)</text>
+<rect x="30.0" y="120.0" width="220.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="140.0" y="142.0" class="t t-s t-b" text-anchor="middle">P(· | B) es una probabilidad</text>
+<text x="140.0" y="158.0" class="t t-xs t-mono" text-anchor="middle">hereda las reglas del cap. 2</text>
+<rect x="400.0" y="120.0" width="220.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="510.0" y="142.0" class="t t-s t-b" text-anchor="middle">teorema del producto</text>
+<text x="510.0" y="158.0" class="t t-xs t-mono" text-anchor="middle">P(A∩B) = P(B)P(A|B)</text>
+<rect x="400.0" y="215.0" width="220.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="510.0" y="237.0" class="t t-s t-b" text-anchor="middle">probabilidad total</text>
+<text x="510.0" y="253.0" class="t t-xs t-mono" text-anchor="middle">P(A) = Σ P(A|Bᵢ)P(Bᵢ)</text>
+<rect x="400.0" y="310.0" width="220.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="510.0" y="332.0" class="t t-s t-b" text-anchor="middle">teorema de Bayes</text>
+<text x="510.0" y="348.0" class="t t-xs t-mono" text-anchor="middle">P(Bⱼ|A) ∝ P(A|Bⱼ)P(Bⱼ)</text>
+<rect x="84.0" y="310.0" width="230.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="199.0" y="332.0" class="t t-s t-b" text-anchor="middle">Bayes con chances</text>
+<text x="199.0" y="348.0" class="t t-xs t-mono" text-anchor="middle">posterior = RV · a priori</text>
+<path d="M330.0 70.0 L190.0 118.0" class="ln" style="stroke:var(--accent);stroke-width:1.5" marker-end="url(#p04d5-accent)"/>
+<path d="M430.0 70.0 L505.0 118.0" class="ln" style="stroke:var(--accent);stroke-width:1.5" marker-end="url(#p04d5-accent)"/>
+<path d="M510.0 170.0 L510.0 213.0" class="ln" style="stroke:var(--accent);stroke-width:1.5" marker-end="url(#p04d5-accent)"/>
+<text x="518.0" y="197.0" class="t t-xs" text-anchor="start">+ aditividad numerable</text>
+<path d="M510.0 265.0 L510.0 308.0" class="ln" style="stroke:var(--accent);stroke-width:1.5" marker-end="url(#p04d5-accent)"/>
+<path d="M490 45 L690 45 L690 335 L624 335" style="fill:none;stroke:var(--accent);stroke-width:1.5" marker-end="url(#p04d5-accent)"/>
+<path d="M400.0 335.0 L314.0 335.0" class="ln" style="stroke:var(--good);stroke-width:1.5" marker-end="url(#p04d5-good)"/>
+<text x="357.0" y="327.0" class="t t-xs" text-anchor="middle">cociente</text>
+<rect x="30.0" y="215.0" width="330.0" height="60.0" rx="8" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4"/>
+<text x="195.0" y="238.0" class="t t-s t-b" text-anchor="middle">independencia: P(A∩B) = P(A)P(B)</text>
+<text x="195.0" y="258.0" class="t t-xs t-mono" text-anchor="middle">⇔ P(A|B) = P(A), si P(B) &gt; 0</text>
+</svg></div><figcaption><b>Qué implica qué en este capítulo.</b> Un esquema de demostración con cajas y flechas. De la definición <span class="math">P(A\mid B)=P(A\cap B)/P(B)</span> salen dos flechas: una a «<span class="math">P_B</span> es una probabilidad», que hereda todas las reglas del cap. 2, y otra al teorema del producto. Del producto y de la aditividad numerable sale la probabilidad total; de la definición, el producto y la probabilidad total sale Bayes, y de Bayes, por cociente, la forma con chances. Aparte, la independencia: «<span class="math">P(A\cap B)=P(A)P(B)</span>» equivale a «<span class="math">P(A\mid B)=P(A)</span>» si <span class="math">P(B)&gt;0</span>.</figcaption></figure></section>
+<section><h2>Independencia de dos sucesos</h2><div class="analogia"><b>Imagínalo así</b><p>Si te dicen que hoy es martes, ¿cambia la probabilidad de que el dado que vas a lanzar salga <span class="math">6</span>? No. Hay información que no informa: saber que ocurrió un suceso no mueve la probabilidad del otro. Eso es la independencia, y no es lo mismo que «no tener nada en común»: dos sucesos que no pueden ocurrir juntos se informan muchísimo, porque saber que pasó uno asegura que el otro no.</p></div><div class="enunciado enunciado-definicion" id="prob04-indep"><p class="enunciado-t"><b>Definición 4.13</b> <span class="nombre">(sucesos independientes)</span></p><p>Dos sucesos <span class="math">A</span> y <span class="math">B</span> son <b>independientes</b> (<i>independent</i>) si</p><div class="math-display" id="eq:prob04-indep">P(A\cap B)=P(A)\,P(B).\tag{4.6}</div><p>Si <span class="math">P(B)&gt;0</span>, equivale a <span class="math">P(A\mid B)=P(A)</span>: saber que ocurrió <span class="math">B</span> no cambia la probabilidad de <span class="math">A</span>.</p></div><div class="prose"><p>La definición con el producto es simétrica en <span class="math">A</span> y <span class="math">B</span> y no pide <span class="math">P(B)&gt;0</span>; por eso se prefiere a la de la condicional.</p></div><div class="enunciado enunciado-proposicion" id="prob04-indep-complementos"><p class="enunciado-t"><b>Proposición 4.14</b> <span class="nombre">(la independencia pasa a los complementos)</span></p><p>Si <span class="math">A</span> y <span class="math">B</span> son independientes, también lo son <span class="math">A</span> y <span class="math">B^c</span>, <span class="math">A^c</span> y <span class="math">B</span>, y <span class="math">A^c</span> y <span class="math">B^c</span>. Un suceso con <span class="math">P(A)=0</span> o <span class="math">P(A)=1</span> es independiente de cualquier otro.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob04-indep-complementos">Proposición 4.14</a></summary><p><span class="math">A</span> es la unión disjunta de <span class="math">A\cap B</span> y <span class="math">A\cap B^c</span>, así que <span class="math">P(A\cap B^c)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(B^c)</span>. Con los papeles cambiados sale el segundo par, y aplicando lo mismo a <span class="math">A^c</span> y <span class="math">B</span>, el tercero. Si <span class="math">P(A)=0</span>, entonces <span class="math">0\le P(A\cap B)\le P(A)=0</span> por la monotonía, y <span class="math">P(A\cap B)=0=P(A)P(B)</span>. Si <span class="math">P(A)=1</span>, <span class="math">A^c</span> tiene probabilidad <span class="math">0</span> y es independiente de <span class="math">B</span>; por la primera parte, también lo es <span class="math">A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="prob04-ej-dado"><p class="enunciado-t"><b>Ejemplo 4.15</b> <span class="nombre">(independientes y no independientes con un dado)</span></p><p>Con un dado, sea <span class="math">A=\{2,4,6\}</span>, «sale par». Si <span class="math">B=\{1,2\}</span>, entonces <span class="math">P(A\cap B)=P(\{2\})=1/6=\frac12\cdot\frac13=P(A)P(B)</span>: son independientes, aunque se tocan. Si <span class="math">B'=\{1,2,3\}</span>, <span class="math">P(A\cap B')=1/6\ne\frac12\cdot\frac12</span>: no lo son, porque saber que salió algo de <span class="math">B'</span> baja la probabilidad de par de <span class="math">1/2</span> a <span class="math">1/3</span>. Y si <span class="math">C=\{1,3,5\}</span>, disjunto de <span class="math">A</span>, <span class="math">P(A\cap C)=0\ne\frac14</span>: los sucesos disjuntos con probabilidad positiva nunca son independientes.</p></div><figure class="fig fig-comparacion" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Dos cuadrados unitarios. A la izquierda, A y B son dos rectángulos que no se tocan: P de A intersección B es 0, mientras P de A por P de B es 0,3 por 0,4 igual 0,12. A la derecha, A es una franja vertical de ancho 0,3 y B una franja horizontal de alto 0,4; se cruzan en un rectángulo de área 0,12, el producto.">
+<rect x="60.0" y="40.0" width="260.0" height="260.0" rx="0" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<rect x="68.0" y="61.7" width="93.6" height="216.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="114.8" y="174.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">A: 0,3</text>
+<rect x="182.0" y="66.0" width="130.0" height="208.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="247.0" y="174.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">B: 0,4</text>
+<text x="190.0" y="328.0" class="t t-s t-b" text-anchor="middle">disjuntos: P(A∩B) = 0 ≠ 0,12</text>
+<text x="190.0" y="348.0" class="t t-s t-m" text-anchor="middle">saber B hace imposible a A</text>
+<rect x="440.0" y="40.0" width="260.0" height="260.0" rx="0" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<rect x="544.0" y="40.0" width="78.0" height="260.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;opacity:.9"/>
+<rect x="440.0" y="131.0" width="260.0" height="104.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;opacity:.75"/>
+<rect x="544.0" y="131.0" width="78.0" height="104.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="583.0" y="187.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">0,12</text>
+<text x="583.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">A: 0,3</text>
+<text x="479.0" y="187.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">B: 0,4</text>
+<text x="570.0" y="328.0" class="t t-s t-b" text-anchor="middle">independientes: 0,3 · 0,4 = 0,12</text>
+<text x="570.0" y="348.0" class="t t-s t-m" text-anchor="middle">A ocupa el 30 % de B, igual que de Ω</text>
+</svg></div><figcaption><b>Disjuntos no es independientes.</b> Dos cuadrados unitarios. En el de la izquierda, <span class="math">A</span> y <span class="math">B</span> son dos rectángulos que no se tocan: <span class="math">P(A\cap B)=0</span>, mientras <span class="math">P(A)P(B)=0{,}3\cdot0{,}4=0{,}12</span>; saber que pasó <span class="math">B</span> hace imposible a <span class="math">A</span>. En el de la derecha, <span class="math">A</span> es una franja vertical de ancho <span class="math">0{,}3</span> y <span class="math">B</span> una franja horizontal de alto <span class="math">0{,}4</span>: se cruzan en un rectángulo de área <span class="math">0{,}12</span>, que es exactamente el producto. La independencia es una franja que corta a la otra en la misma proporción en todas partes.</figcaption></figure><div class="lab" id="04-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Independientes? Predice si dos sucesos sobre un dado lo son y compruébalo con la tabla P(A ∩ B) frente a P(A)·P(B)</h3></div><p class="hint">Marca las caras que forman <span class="math">A</span> y las que forman <span class="math">B</span>, o pide un par al azar. Antes de ver la respuesta, elige «independientes» o «no independientes». La lectura muestra la tabla de dos por dos con <span class="math">P(A\cap B)</span>, <span class="math">P(A\cap B^c)</span>, <span class="math">P(A^c\cap B)</span> y <span class="math">P(A^c\cap B^c)</span> frente a los productos, y un rectángulo dibuja <span class="math">P(A\mid B)</span> junto a <span class="math">P(A)</span>. El marcador cuenta tus aciertos. Cambia el dado por uno cargado y mira cómo un par independiente deja de serlo.</p><style>
+[id="04-lab-5"] canvas{display:block;width:100%;max-width:560px;margin:0 auto}
+[id="04-lab-5"] .p4e-caras{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.35rem 0}
+[id="04-lab-5"] .p4e-caras b{min-width:1.6rem}
+[id="04-lab-5"] .p4e-caras button{width:2.3rem;height:2.3rem;border-radius:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 1rem var(--f-mono);cursor:pointer}
+[id="04-lab-5"] .p4e-a button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+[id="04-lab-5"] .p4e-b button[aria-pressed="true"]{background:var(--warm-soft);border-color:var(--warm)}
+[id="04-lab-5"] table{border-collapse:collapse;margin:.3rem auto;font-family:var(--f-mono);font-size:.85rem}
+[id="04-lab-5"] td,[id="04-lab-5"] th{border:1px solid var(--line);padding:.2rem .45rem;text-align:center}
+</style>
+<div class="p4e-caras p4e-a" role="group" aria-label="Caras del suceso A"><b>A:</b></div>
+<div class="p4e-caras p4e-b" role="group" aria-label="Caras del suceso B"><b>B:</b></div>
+<div class="btns">
+  <button type="button" id="p4e-azar">Par al azar</button>
+  <button type="button" id="p4e-sem">Otra semilla</button>
+  <button type="button" id="p4e-carg" aria-pressed="false">Dado cargado</button>
+</div>
+<div class="btns" role="group" aria-label="Tu predicción">
+  <button type="button" class="primary" id="p4e-si">Predigo: independientes</button>
+  <button type="button" id="p4e-no">Predigo: no independientes</button>
+</div>
+<canvas id="p4e-cv" role="img" aria-label="Un cuadrado de mosaico: el ancho de la franja izquierda es P(B) y dentro de ella la altura sombreada es P(A | B); en la franja derecha, P(A | B complemento). Una línea punteada marca P(A)."></canvas>
+<div id="p4e-tabla"></div>
+<div class="readout texto" id="p4e-out" aria-live="polite"></div></div><div class="prose"><p>La independencia es una propiedad de la probabilidad <span class="math">P</span>, no de los conjuntos: en el laboratorio, el mismo par de sucesos es independiente con un dado y deja de serlo con otro cargado. Tampoco es causal. Dos sucesos con una causa común, como las ventas de helados y las insolaciones de un día, no son independientes aunque ninguno provoque al otro.</p><p>En la cartera, las dos versiones del muestreo se distinguen así. Con reemplazo, las extracciones son independientes: <span class="math">P(S_1\cap S_2)=0{,}15^2=0{,}0225</span>. Sin reemplazo no lo son: <span class="math">0{,}02186\ne0{,}0225</span>, porque la primera póliza cambia la composición de lo que queda. La diferencia es pequeña porque la muestra es chica frente a la población.</p></div></section>
+<section><h2>Independencia de n sucesos: a pares no es lo mismo que mutua</h2><div class="prose"><p>Con tres sucesos o más, la independencia se puede pedir de dos maneras, y no son equivalentes.</p></div><div class="enunciado enunciado-definicion" id="prob04-indep-n"><p class="enunciado-t"><b>Definición 4.16</b> <span class="nombre">(independencia mutua y a pares)</span></p><p>Los sucesos <span class="math">A_1,\dots,A_n</span> son <b>mutuamente independientes</b> (<i>mutually independent</i>) si para toda subfamilia de índices <span class="math">i_1&lt;i_2&lt;\dots&lt;i_k</span>, con <span class="math">2\le k\le n</span>,</p><div class="math-display" id="eq:prob04-mutua">P(A_{i_1}\cap A_{i_2}\cap\dots\cap A_{i_k})=P(A_{i_1})\,P(A_{i_2})\cdots P(A_{i_k}).\tag{4.7}</div><p>Son <b>independientes a pares</b> (<i>pairwise independent</i>) si <a class="ref" href="#eq:prob04-mutua">(4.7)</a> vale solo para <span class="math">k=2</span>. Una familia infinita de sucesos es independiente si lo es cada subfamilia finita.</p></div><div class="prose"><p>La independencia mutua pide una ecuación por cada subconjunto de al menos dos índices: <span class="math">2^n-n-1</span> en total. Con <span class="math">n=3</span> son cuatro, las tres parejas y la terna; con <span class="math">n=10</span>, son <span class="math">1013</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Retículo de los subconjuntos de A, B, C. Arriba la terna A B C, en el medio las parejas A B, A C y B C, abajo A, B, C y el vacío en gris. Las tres parejas forman la independencia a pares; la terna es la condición que falta para la mutua. Con n sucesos hay 2 a la n menos n menos 1 condiciones.">
+<path d="M380.0 78.0 L200.0 152.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M380.0 78.0 L380.0 152.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M380.0 78.0 L560.0 152.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M200.0 188.0 L200.0 262.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M380.0 188.0 L200.0 262.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M200.0 298.0 L380.0 342.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M200.0 188.0 L380.0 262.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M560.0 188.0 L380.0 262.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M380.0 298.0 L380.0 342.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M380.0 188.0 L560.0 262.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M560.0 188.0 L560.0 262.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<path d="M560.0 298.0 L380.0 342.0" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>
+<rect x="310.0" y="42.0" width="140.0" height="36.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="380.0" y="65.0" class="t t-b" text-anchor="middle">{A, B, C}</text>
+<text x="462.0" y="65.0" class="t t-xs t-mono" text-anchor="start" style="fill:var(--warm)">P(A∩B∩C) = P(A)P(B)P(C)</text>
+<rect x="145.0" y="152.0" width="110.0" height="36.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="200.0" y="175.0" class="t t-b" text-anchor="middle">{A, B}</text>
+<rect x="325.0" y="152.0" width="110.0" height="36.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="380.0" y="175.0" class="t t-b" text-anchor="middle">{A, C}</text>
+<rect x="505.0" y="152.0" width="110.0" height="36.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="560.0" y="175.0" class="t t-b" text-anchor="middle">{B, C}</text>
+<rect x="160.0" y="264.0" width="80.0" height="32.0" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1;opacity:.7"/>
+<text x="200.0" y="285.0" class="t t-s t-m" text-anchor="middle">{A}</text>
+<rect x="340.0" y="264.0" width="80.0" height="32.0" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1;opacity:.7"/>
+<text x="380.0" y="285.0" class="t t-s t-m" text-anchor="middle">{B}</text>
+<rect x="520.0" y="264.0" width="80.0" height="32.0" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1;opacity:.7"/>
+<text x="560.0" y="285.0" class="t t-s t-m" text-anchor="middle">{C}</text>
+<rect x="345.0" y="328.0" width="70.0" height="28.0" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1;opacity:.7"/>
+<text x="380.0" y="347.0" class="t t-s t-m" text-anchor="middle">∅</text>
+<text x="640.0" y="175.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">a pares: 3</text>
+<text x="70.0" y="60.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">mutua: 3 + 1 = 4</text>
+<text x="70.0" y="82.0" class="t t-xs t-mono" text-anchor="start">en general 2ⁿ − n − 1</text>
+<text x="640.0" y="285.0" class="t t-s t-m" text-anchor="start">sin condición</text>
+</svg></div><figcaption><b>Las cuatro condiciones de la independencia de tres sucesos.</b> El retículo de los subconjuntos de <span class="math">\{A,B,C\}</span>: arriba la terna, en el medio las tres parejas, abajo los tres sucesos solos y el vacío. Los de un solo elemento y el vacío están en gris, porque no imponen nada. Las tres parejas, en un color, son la independencia a pares; la terna, en otro, es la condición que falta para la mutua. Al pie: con <span class="math">n</span> sucesos hay <span class="math">2^n-n-1</span> condiciones.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="prob04-ej-bernstein"><p class="enunciado-t"><b>Ejemplo 4.17</b> <span class="nombre">(a pares no es mutua)</span></p><p>Se lanzan dos monedas. Sean <span class="math">A</span> = «la primera sale cara», <span class="math">B</span> = «la segunda sale cara» y <span class="math">C</span> = «las dos coinciden». En los cuatro resultados equiprobables, <span class="math">A=\{CC,CS\}</span>, <span class="math">B=\{CC,SC\}</span> y <span class="math">C=\{CC,SS\}</span>, cada uno de probabilidad <span class="math">1/2</span>. Cada pareja se corta solo en <span class="math">CC</span>: <span class="math">P(A\cap B)=P(A\cap C)=P(B\cap C)=1/4</span>, el producto. Pero <span class="math">P(A\cap B\cap C)=P(\{CC\})=1/4\ne1/8</span>. Son independientes a pares y no mutuamente: <span class="math">A</span> y <span class="math">B</span> juntos determinan <span class="math">C</span>, aunque ninguno de los dos por separado diga nada de él. El ejemplo, con otro disfraz, se atribuye a Serguéi Bernstein.</p></div><figure class="fig fig-comparacion" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Tabla con los cuatro resultados CC, CS, SC y SS en las filas y los sucesos A, primera cara, B, segunda cara, y C, coinciden, en las columnas, con una marca donde ocurre cada suceso. Debajo, las comprobaciones: las tres parejas dan un cuarto igual a un medio por un medio, y la terna da un cuarto distinto de un octavo.">
+<rect x="30.0" y="20.0" width="620.0" height="36.0" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="120.0" y="44.0" class="t t-s t-b" text-anchor="middle">resultado</text>
+<text x="290.0" y="44.0" class="t t-s t-b" text-anchor="middle">A: 1.ª cara</text>
+<text x="430.0" y="44.0" class="t t-s t-b" text-anchor="middle">B: 2.ª cara</text>
+<text x="570.0" y="44.0" class="t t-s t-b" text-anchor="middle">C: coinciden</text>
+<rect x="30.0" y="56.0" width="620.0" height="40.0" rx="0" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="120.0" y="81.0" class="t t-b t-mono" text-anchor="middle">CC</text>
+<circle cx="290.0" cy="76.0" r="9.0" style="fill:var(--accent);stroke:none;stroke-width:1.2"/>
+<circle cx="430.0" cy="76.0" r="9.0" style="fill:var(--warm);stroke:none;stroke-width:1.2"/>
+<circle cx="570.0" cy="76.0" r="9.0" style="fill:var(--good);stroke:none;stroke-width:1.2"/>
+<rect x="30.0" y="96.0" width="620.0" height="40.0" rx="0" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="120.0" y="121.0" class="t t-b t-mono" text-anchor="middle">CS</text>
+<circle cx="290.0" cy="116.0" r="9.0" style="fill:var(--accent);stroke:none;stroke-width:1.2"/>
+<rect x="30.0" y="136.0" width="620.0" height="40.0" rx="0" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="120.0" y="161.0" class="t t-b t-mono" text-anchor="middle">SC</text>
+<circle cx="430.0" cy="156.0" r="9.0" style="fill:var(--warm);stroke:none;stroke-width:1.2"/>
+<rect x="30.0" y="176.0" width="620.0" height="40.0" rx="0" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="120.0" y="201.0" class="t t-b t-mono" text-anchor="middle">SS</text>
+<circle cx="570.0" cy="196.0" r="9.0" style="fill:var(--good);stroke:none;stroke-width:1.2"/>
+<text x="680.0" y="80.0" class="t t-xs" text-anchor="middle">cada</text>
+<text x="680.0" y="96.0" class="t t-xs" text-anchor="middle">resultado</text>
+<text x="680.0" y="112.0" class="t t-s t-b" text-anchor="middle">1/4</text>
+<rect x="60.0" y="228.0" width="300.0" height="34.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="80.0" y="250.0" class="t t-s t-mono" text-anchor="start">P(A∩B) = 1/4 = ½·½</text>
+<text x="340.0" y="251.0" class="t t-b" text-anchor="end" style="fill:var(--good)">✓</text>
+<rect x="390.0" y="228.0" width="300.0" height="34.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="410.0" y="250.0" class="t t-s t-mono" text-anchor="start">P(A∩C) = 1/4 = ½·½</text>
+<text x="670.0" y="251.0" class="t t-b" text-anchor="end" style="fill:var(--good)">✓</text>
+<rect x="60.0" y="272.0" width="300.0" height="34.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="80.0" y="294.0" class="t t-s t-mono" text-anchor="start">P(B∩C) = 1/4 = ½·½</text>
+<text x="340.0" y="295.0" class="t t-b" text-anchor="end" style="fill:var(--good)">✓</text>
+<rect x="390.0" y="272.0" width="300.0" height="34.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="410.0" y="294.0" class="t t-s t-mono" text-anchor="start">P(A∩B∩C) = 1/4 ≠ 1/8</text>
+<text x="670.0" y="295.0" class="t t-b" text-anchor="end" style="fill:var(--warm)">✗</text>
+<text x="380.0" y="350.0" class="t t-s t-b" text-anchor="middle">independientes a pares, no mutuamente: A y B juntos determinan C</text>
+</svg></div><figcaption><b>Tres sucesos sobre dos monedas.</b> Una tabla con los cuatro resultados <span class="math">CC</span>, <span class="math">CS</span>, <span class="math">SC</span> y <span class="math">SS</span> en las filas y los sucesos <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span> en las columnas, con una marca donde el suceso ocurre. Debajo, las cuatro comprobaciones: las tres parejas dan <span class="math">1/4=\frac12\cdot\frac12</span>, con una señal de visto, y la terna da <span class="math">1/4\ne1/8</span>, tachada.</figcaption></figure><div class="lab" id="04-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>A pares no es mutua: lanza dos monedas, define A, B y C = «coinciden», y mira las tres parejas independientes y la terna que no lo es</h3></div><p class="hint">Lanza las dos monedas de a 100 o de a 1000 veces, con semilla. La tabla cuenta las frecuencias de <span class="math">A</span>, <span class="math">B</span>, <span class="math">C</span>, de cada pareja y de la terna, y las pone junto a los productos de las frecuencias. Las barras muestran que las tres parejas rondan <span class="math">1/4</span>, como el producto, y que la terna también ronda <span class="math">1/4</span>, el doble de <span class="math">1/8</span>. Cambia <span class="math">C</span> por «la segunda sale sello» u otro suceso y mira qué condiciones se rompen.</p><style>
+[id="04-lab-6"] canvas{display:block;width:100%;max-width:640px;margin:0 auto}
+[id="04-lab-6"] select{font:inherit;padding:.25rem .4rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+</style>
+<p><label>Suceso C: <select id="p4f-c">
+  <option value="coin">las dos coinciden</option>
+  <option value="s2">la segunda sale sello</option>
+  <option value="una">al menos una cara</option>
+  <option value="dist">las dos son distintas</option>
+</select></label> · A = «la primera sale cara», B = «la segunda sale cara».</p>
+<div class="btns">
+  <button type="button" class="primary" id="p4f-100">Lanzar 100 veces</button>
+  <button type="button" id="p4f-1000">Lanzar 1000 veces</button>
+  <button type="button" id="p4f-rei">Reiniciar</button>
+  <button type="button" id="p4f-sem">Otra semilla</button>
+</div>
+<canvas id="p4f-cv" role="img" aria-label="Cuatro pares de barras, uno por condición de independencia (A y B, A y C, B y C, y la terna): la frecuencia de la intersección junto al producto de las frecuencias, con marcas en los valores exactos."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>frecuencia de la intersección</span><span><i style="background:var(--warm)"></i>producto de las frecuencias</span><span><i style="background:var(--ink)"></i>valor exacto de la intersección</span></div>
+<div class="readout texto" id="p4f-out" aria-live="polite"></div></div><div class="prose"><p>Lo que sí se conserva con la independencia mutua es el paso a los complementos.</p></div><div class="enunciado enunciado-teorema" id="prob04-mutua-complementos"><p class="enunciado-t"><b>Teorema 4.18</b> <span class="nombre">(complementos de sucesos mutuamente independientes)</span></p><p>Si <span class="math">A_1,\dots,A_n</span> son mutuamente independientes y se reemplaza cualquier subfamilia de ellos por sus complementos, la familia que resulta sigue siendo mutuamente independiente. En particular,</p><div class="math-display" id="eq:prob04-alguno">P\Bigl(\bigcup_{i=1}^nA_i\Bigr)=1-\prod_{i=1}^n\bigl(1-P(A_i)\bigr).\tag{4.8}</div></div><div class="prose"><p>La idea: basta cambiar un suceso por su complemento, una vez, y repetir; y para uno solo, la cuenta es la de dos sucesos, con <span class="math">D</span> la intersección de los demás.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob04-mutua-complementos">Teorema 4.18</a></summary><p>Basta ver que cambiar <b>un</b> suceso, digamos <span class="math">A_1</span>, por <span class="math">A_1^c</span> conserva la independencia mutua; cambiando uno a la vez se llega a cualquier subfamilia. Hay que comprobar <a class="ref" href="#eq:prob04-mutua">(4.7)</a> para cada subfamilia de la familia nueva. Las que no contienen a <span class="math">A_1^c</span> ya cumplían la ecuación. Si una la contiene, sea <span class="math">D=A_{i_2}\cap\dots\cap A_{i_k}</span> la intersección de los demás, con <span class="math">i_2,\dots,i_k\ne1</span>. Por la independencia mutua de la familia original, <span class="math">P(D)=\prod_{j\ge2}P(A_{i_j})</span> y <span class="math">P(A_1\cap D)=P(A_1)P(D)</span>. Entonces</p><div class="math-display">P(A_1^c\cap D)=P(D)-P(A_1\cap D)=P(D)\bigl(1-P(A_1)\bigr)=P(A_1^c)\prod_{j\ge2}P(A_{i_j}).</div><p>Para la fórmula del final: el complemento de <span class="math">\bigcup_iA_i</span> es <span class="math">\bigcap_iA_i^c</span>, y los <span class="math">A_i^c</span> son mutuamente independientes, así que <span class="math">P\bigl(\bigcap_iA_i^c\bigr)=\prod_i\bigl(1-P(A_i)\bigr)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="prob04-ej-cartera-mes"><p class="enunciado-t"><b>Ejemplo 4.19</b> <span class="nombre">(La cartera: al menos un siniestro en el mes)</span></p><p>Las <span class="math">200</span> pólizas tienen siniestro en un mes, cada una con probabilidad <span class="math">0{,}02</span>, y los sucesos «la póliza <span class="math">i</span> tiene siniestro» son mutuamente independientes. Para dos pólizas concretas, la probabilidad de que las dos tengan siniestro es <span class="math">0{,}02^2=0{,}0004</span>. Por <a class="ref" href="#eq:prob04-alguno">(4.8)</a>, la probabilidad de que ninguna de las <span class="math">200</span> tenga siniestro es <span class="math">0{,}98^{200}=0{,}0176</span>, y la de que haya al menos uno, <span class="math">1-0{,}0176=0{,}9824</span>. El número de siniestros del mes es la binomial <span class="math">\text{Bin}(200;\,0{,}02)</span> del <a href="08-modelos-discretos.html">cap. 8</a>, y <span class="math">0{,}0176</span> es su masa en <span class="math">0</span>.</p></div></section>
+<section><h2>Casos: pruebas diagnósticas, el problema de Monty Hall y el fraude en reclamos</h2><div class="prose"><h3>La prueba diagnóstica</h3><p>Una prueba para una enfermedad se describe con dos números. La <b>sensibilidad</b> (<i>sensitivity</i>) es <span class="math">P(+\mid E)</span>, la probabilidad de que dé positivo en un enfermo; la <b>especificidad</b> (<i>specificity</i>) es <span class="math">P(-\mid E^c)</span>, la de que dé negativo en un sano. La <b>prevalencia</b> (<i>prevalence</i>) es <span class="math">P(E)</span>, la proporción de enfermos en la población. Lo que le importa al paciente es otra cosa: el <b>valor predictivo positivo</b> (<i>positive predictive value</i>, VPP), <span class="math">P(E\mid +)</span>.</p></div><div class="enunciado enunciado-ejemplo" id="prob04-ej-diagnostico"><p class="enunciado-t"><b>Ejemplo 4.20</b> <span class="nombre">(sensibilidad 95 %, especificidad 90 %, prevalencia 1 %)</span></p><p>Por la probabilidad total, <span class="math">P(+)=0{,}95\cdot0{,}01+0{,}10\cdot0{,}99=0{,}0095+0{,}099=0{,}1085</span>. Por Bayes,</p><div class="math-display">P(E\mid +)=\frac{0{,}95\cdot0{,}01}{0{,}1085}=0{,}0876.</div><p>Con <b>frecuencias naturales</b> (<i>natural frequencies</i>) se ve mejor: de <span class="math">10\,000</span> personas, <span class="math">100</span> están enfermas y <span class="math">95</span> de ellas dan positivo; de las <span class="math">9900</span> sanas, <span class="math">990</span> dan positivo por error. Hay <span class="math">1085</span> positivos, y solo <span class="math">95</span> son enfermos. La prueba es buena, pero la enfermedad es tan rara que los falsos positivos de los muchos sanos superan a los verdaderos positivos de los pocos enfermos. Un negativo, en cambio, es muy confiable: <span class="math">P(E^c\mid -)=\frac{0{,}90\cdot0{,}99}{0{,}90\cdot0{,}99+0{,}05\cdot0{,}01}=0{,}9994</span>.</p></div><div class="prose"><p>Si la persona se repite la prueba y los dos resultados son independientes <b>dado</b> su estado (dado que está enferma, y dado que está sana), Bayes con chances da la respuesta: la razón de verosimilitudes de un positivo es <span class="math">0{,}95/0{,}10=9{,}5</span>, y la chance pasa de <span class="math">1/99</span> a <span class="math">9{,}5/99</span> y después a <span class="math">9{,}5^2/99</span>, es decir, a una probabilidad de <span class="math">0{,}4769</span>. Esa hipótesis tiene nombre: <span class="math">A</span> y <span class="math">B</span> son <b>condicionalmente independientes</b> (<i>conditionally independent</i>) dado <span class="math">C</span> si <span class="math">P(A\cap B\mid C)=P(A\mid C)\,P(B\mid C)</span>, es decir, si son independientes para la probabilidad <span class="math">P_C</span>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Dos árboles de conteos. A la izquierda, 10 000 personas: 100 enfermas, 95 positivas y 5 negativas; 9900 sanas, 990 positivas y 8910 negativas. Los 1085 positivos dan 95 sobre 1085 igual 0,0876. A la derecha, 10 000 reclamos: 500 fraudulentos con 450 alertas y 50 sin alerta; 9500 legítimos con 475 alertas y 9025 sin alerta. Las 925 alertas dan 450 sobre 925 igual 0,4865.">
+<text x="195.0" y="24.0" class="t t-b" text-anchor="middle">prueba diagnóstica</text>
+<rect x="140.0" y="40.0" width="110.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3"/>
+<text x="195.0" y="61.0" class="t t-s t-b" text-anchor="middle">10 000 personas</text>
+<path d="M195.0 72.0 L90.0 124.0" class="ln" style="stroke:var(--muted);stroke-width:1.3"/>
+<rect x="35.0" y="124.0" width="110.0" height="32.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="90.0" y="145.0" class="t t-s t-b" text-anchor="middle">100 enfermas</text>
+<text x="90.0" y="118.0" class="t t-xs" text-anchor="middle">prevalencia 1 %</text>
+<path d="M195.0 72.0 L300.0 124.0" class="ln" style="stroke:var(--muted);stroke-width:1.3"/>
+<rect x="245.0" y="124.0" width="110.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.3"/>
+<text x="300.0" y="145.0" class="t t-s t-b" text-anchor="middle">9900 sanas</text>
+<text x="300.0" y="118.0" class="t t-xs" text-anchor="middle">99 %</text>
+<path d="M90.0 156.0 L45.0 234.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="5.0" y="234.0" width="80.0" height="32.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="45.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">95</text>
+<text x="45.0" y="280.0" class="t t-xs" text-anchor="middle">positivo</text>
+<path d="M90.0 156.0 L135.0 234.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="95.0" y="234.0" width="80.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.3"/>
+<text x="135.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="135.0" y="280.0" class="t t-xs" text-anchor="middle">negativo</text>
+<path d="M300.0 156.0 L255.0 234.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="215.0" y="234.0" width="80.0" height="32.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="255.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">990</text>
+<text x="255.0" y="280.0" class="t t-xs" text-anchor="middle">positivo</text>
+<path d="M300.0 156.0 L345.0 234.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="305.0" y="234.0" width="80.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.3"/>
+<text x="345.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">8910</text>
+<text x="345.0" y="280.0" class="t t-xs" text-anchor="middle">negativo</text>
+<path d="M45 296 L45 312 L255 312 L255 296" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<rect x="90.0" y="326.0" width="210.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="195.0" y="347.0" class="t t-s t-mono" text-anchor="middle">95 / (95 + 990)</text>
+<text x="195.0" y="365.0" class="t t-b" text-anchor="middle">P(E | +) = 0,0876</text>
+<text x="565.0" y="24.0" class="t t-b" text-anchor="middle">detector de fraude</text>
+<rect x="510.0" y="40.0" width="110.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3"/>
+<text x="565.0" y="61.0" class="t t-s t-b" text-anchor="middle">10 000 reclamos</text>
+<path d="M565.0 72.0 L460.0 124.0" class="ln" style="stroke:var(--muted);stroke-width:1.3"/>
+<rect x="405.0" y="124.0" width="110.0" height="32.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="460.0" y="145.0" class="t t-s t-b" text-anchor="middle">500 fraudes</text>
+<text x="460.0" y="118.0" class="t t-xs" text-anchor="middle">5 %</text>
+<path d="M565.0 72.0 L670.0 124.0" class="ln" style="stroke:var(--muted);stroke-width:1.3"/>
+<rect x="615.0" y="124.0" width="110.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.3"/>
+<text x="670.0" y="145.0" class="t t-s t-b" text-anchor="middle">9500 legítimos</text>
+<text x="670.0" y="118.0" class="t t-xs" text-anchor="middle">95 %</text>
+<path d="M460.0 156.0 L415.0 234.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="375.0" y="234.0" width="80.0" height="32.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="415.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">450</text>
+<text x="415.0" y="280.0" class="t t-xs" text-anchor="middle">alerta</text>
+<path d="M460.0 156.0 L505.0 234.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="465.0" y="234.0" width="80.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.3"/>
+<text x="505.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">50</text>
+<text x="505.0" y="280.0" class="t t-xs" text-anchor="middle">sin alerta</text>
+<path d="M670.0 156.0 L625.0 234.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="585.0" y="234.0" width="80.0" height="32.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="625.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">475</text>
+<text x="625.0" y="280.0" class="t t-xs" text-anchor="middle">alerta</text>
+<path d="M670.0 156.0 L715.0 234.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="675.0" y="234.0" width="80.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.3"/>
+<text x="715.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">9025</text>
+<text x="715.0" y="280.0" class="t t-xs" text-anchor="middle">sin alerta</text>
+<path d="M415 296 L415 312 L625 312 L625 296" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<rect x="460.0" y="326.0" width="210.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="565.0" y="347.0" class="t t-s t-mono" text-anchor="middle">450 / (450 + 475)</text>
+<text x="565.0" y="365.0" class="t t-b" text-anchor="middle">P(fraude | alerta) = 0,4865</text>
+</svg></div><figcaption><b>Frecuencias naturales en dos casos.</b> Dos árboles de conteos lado a lado. A la izquierda, la prueba diagnóstica: <span class="math">10\,000</span> personas, <span class="math">100</span> enfermas (<span class="math">95</span> positivas, <span class="math">5</span> negativas) y <span class="math">9900</span> sanas (<span class="math">990</span> positivas, <span class="math">8910</span> negativas); los <span class="math">1085</span> positivos se juntan en una caja que dice <span class="math">95/1085=0{,}0876</span>. A la derecha, el detector de fraude: <span class="math">10\,000</span> reclamos, <span class="math">500</span> fraudulentos (<span class="math">450</span> alertas) y <span class="math">9500</span> legítimos (<span class="math">475</span> alertas); las <span class="math">925</span> alertas se juntan en una caja que dice <span class="math">450/925=0{,}4865</span>.</figcaption></figure><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La prueba diagnóstica: mueve la prevalencia, la sensibilidad y la especificidad y mira cuántos positivos son verdaderos</h3></div><p class="hint">Mueve la prevalencia, de <span class="math">0{,}1\,\%</span> a <span class="math">50\,\%</span>, la sensibilidad y la especificidad. Una cuadrícula de <span class="math">1000</span> personas se colorea: enfermos positivos, enfermos negativos, sanos positivos y sanos negativos. La lectura da el valor predictivo positivo y el negativo con la fórmula de Bayes, y los cuenta en la cuadrícula. «Simular 10 000 pacientes» los genera con semilla y compara la proporción de enfermos entre los positivos con la fórmula. La curva de abajo muestra el valor predictivo positivo contra la prevalencia, con tu punto marcado.</p><style>
+[id="04-lab-1"] canvas{display:block;width:100%;max-width:640px;margin:0 auto}
+[id="04-lab-1"] .p4a-gap{height:.5rem}
+</style>
+<div class="ctls">
+  <label class="ctl">Prevalencia P(E) = <output id="p4a-pr-o"></output>
+    <input id="p4a-pr" type="range" min="0" max="11" step="1" value="3"></label>
+  <label class="ctl">Sensibilidad P(+ | E) = <output id="p4a-se-o"></output>
+    <input id="p4a-se" type="range" min="0.5" max="1" step="0.01" value="0.95"></label>
+  <label class="ctl">Especificidad P(− | Eᶜ) = <output id="p4a-es-o"></output>
+    <input id="p4a-es" type="range" min="0.5" max="1" step="0.01" value="0.9"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="p4a-sim">Simular 10 000 pacientes</button>
+  <button type="button" id="p4a-sem">Otra semilla</button>
+  <button type="button" id="p4a-base">Volver al caso del texto</button>
+</div>
+<canvas id="p4a-grid" role="img" aria-label="Una cuadrícula de mil personas coloreadas en cuatro grupos: enfermos con positivo, enfermos con negativo, sanos con positivo y sanos con negativo."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>enfermo, positivo</span><span><i style="background:var(--warm-soft)"></i>enfermo, negativo</span><span><i style="background:var(--accent)"></i>sano, positivo</span><span><i style="background:var(--grid)"></i>sano, negativo</span></div>
+<div class="p4a-gap"></div>
+<canvas id="p4a-curva" role="img" aria-label="La curva del valor predictivo positivo contra la prevalencia en escala logarítmica, con el punto de los valores elegidos marcado."></canvas>
+<div class="readout texto" id="p4a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Bayes para una tabla de prevalencias, con diez mil pacientes simulados</h3></div><p>Vas a escribir una función que aplica Bayes a una prueba con sensibilidad <span class="math">0{,}95</span> y especificidad <span class="math">0{,}90</span>, a evaluarla para seis prevalencias y a compararla con <span class="math">10\,000</span> pacientes simulados en cada caso. Trabaja en la carpeta <code>probabilidad</code> del <a href="01-naturaleza-de-la-probabilidad.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\probabilidad</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/probabilidad</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>bayes_prevalencias.py</code> dentro de <code>probabilidad</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Bayes en una prueba diagnóstica: fórmula para varias prevalencias y diez mil pacientes simulados.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python bayes_prevalencias.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def bayes(prevalencia, sensibilidad, especificidad):</span>
+<span class="ln">    """Devuelve P(enfermo | positivo) y P(sano | negativo)."""</span>
+<span class="ln">    p_pos = sensibilidad * prevalencia + (1 - especificidad) * (1 - prevalencia)</span>
+<span class="ln">    vpp = sensibilidad * prevalencia / p_pos</span>
+<span class="ln">    vpn = especificidad * (1 - prevalencia) / (1 - p_pos)</span>
+<span class="ln">    return vpp, vpn</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">sens, espec = 0.95, 0.90</span>
+<span class="ln">prevalencias = [0.001, 0.01, 0.05, 0.10, 0.20, 0.50]</span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln">pacientes = 10_000</span>
+<span class="ln"></span>
+<span class="ln">print("prevalencia  VPP fórmula  VPP simulado  positivos  verdaderos")</span>
+<span class="ln">simulados = []</span>
+<span class="ln">for prev in prevalencias:</span>
+<span class="ln">    enfermo = rng.random(pacientes) &lt; prev</span>
+<span class="ln">    positivo = np.where(enfermo, rng.random(pacientes) &lt; sens, rng.random(pacientes) &lt; 1 - espec)</span>
+<span class="ln">    verdaderos = np.sum(enfermo &amp; positivo)</span>
+<span class="ln">    vpp_sim = verdaderos / positivo.sum()</span>
+<span class="ln">    simulados.append(vpp_sim)</span>
+<span class="ln">    vpp, _ = bayes(prev, sens, espec)</span>
+<span class="ln">    print(f"{prev:11.3f}  {vpp:11.4f}  {vpp_sim:12.4f}  {positivo.sum():9d}  {verdaderos:10d}")</span>
+<span class="ln"></span>
+<span class="ln">print("VPN con prevalencia 0,01:", round(bayes(0.01, sens, espec)[1], 4))</span>
+<span class="ln"></span>
+<span class="ln">malla = np.logspace(-3, 0, 200)[:-1]</span>
+<span class="ln">fig, eje = plt.subplots(figsize=(8, 4.5))</span>
+<span class="ln">eje.semilogx(malla, [bayes(p, sens, espec)[0] for p in malla], label="P(enfermo | positivo), fórmula")</span>
+<span class="ln">eje.semilogx(prevalencias, simulados, "o", label="10 000 pacientes simulados")</span>
+<span class="ln">eje.set_xlabel("prevalencia")</span>
+<span class="ln">eje.set_ylabel("valor predictivo positivo")</span>
+<span class="ln">eje.set_title("Sensibilidad 0,95 y especificidad 0,90")</span>
+<span class="ln">eje.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("bayes_prevalencias.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 45 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python bayes_prevalencias.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Si prefieres R, este guion hace lo mismo sin la figura. Corre en R instalado o, sin instalar nada, pegado en webR (https://webr.r-wasm.org/latest/, R en el navegador). Su generador de números no es el de NumPy, así que las columnas simuladas cambian un poco.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Bayes en una prueba diagnóstica, en R: fórmula y diez mil pacientes simulados.</span>
+<span class="ln">bayes &lt;- function(prevalencia, sens = 0.95, espec = 0.90) {</span>
+<span class="ln">  p_pos &lt;- sens * prevalencia + (1 - espec) * (1 - prevalencia)</span>
+<span class="ln">  sens * prevalencia / p_pos</span>
+<span class="ln">}</span>
+<span class="ln">set.seed(2026)</span>
+<span class="ln">for (prev in c(0.001, 0.01, 0.05, 0.10, 0.20, 0.50)) {</span>
+<span class="ln">  enfermo &lt;- runif(10000) &lt; prev</span>
+<span class="ln">  positivo &lt;- ifelse(enfermo, runif(10000) &lt; 0.95, runif(10000) &lt; 0.10)</span>
+<span class="ln">  cat(sprintf("%6.3f  fórmula %.4f  simulado %.4f\n", prev, bayes(prev),</span>
+<span class="ln">              sum(enfermo &amp; positivo) / sum(positivo)))</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> con prevalencia <span class="math">0{,}01</span>, la fórmula da <span class="math">0{,}0876</span> y la simulación con semilla 2026, <span class="math">0{,}0929</span>: de <span class="math">1098</span> positivos, solo <span class="math">102</span> están enfermos. Con prevalencia <span class="math">0{,}001</span>, apenas <span class="math">5</span> de <span class="math">1038</span> positivos son verdaderos. Con prevalencia baja, la mayoría de los positivos son falsos aunque la prueba sea muy buena; con <span class="math">0{,}5</span>, el valor predictivo sube a <span class="math">0{,}9048</span>. La prueba no cambió: cambió la probabilidad a priori.</p></div><div class="prose"><h3>El problema de Monty Hall</h3><p>En un concurso hay tres puertas: detrás de una hay un auto y detrás de las otras dos, cabras. Eliges una puerta, digamos la <span class="math">1</span>. El presentador, que sabe dónde está el auto, abre otra puerta que tiene una cabra, digamos la <span class="math">3</span>, y te ofrece cambiar a la <span class="math">2</span>. ¿Conviene cambiar? El problema lo planteó Steve Selvin en 1975 en <i>The American Statistician</i>, y se volvió famoso en 1990, cuando Marilyn vos Savant respondió en la revista <i>Parade</i> que sí, y miles de lectores le escribieron, muchos con doctorados, para decirle que se equivocaba.</p><p>Las reglas importan, y hay que escribirlas: el auto está detrás de cada puerta con probabilidad <span class="math">1/3</span>; el presentador siempre abre una puerta distinta de la tuya y con cabra, y si puede elegir entre dos, elige al azar.</p></div><div class="enunciado enunciado-proposicion" id="prob04-monty"><p class="enunciado-t"><b>Proposición 4.21</b> <span class="nombre">(cambiar gana con probabilidad 2/3)</span></p><p>Con esas reglas, si elegiste la puerta <span class="math">1</span> y el presentador abre la <span class="math">3</span>, la probabilidad de que el auto esté en la <span class="math">2</span> es <span class="math">2/3</span>, y la de que esté en la <span class="math">1</span>, <span class="math">1/3</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob04-monty">Proposición 4.21</a></summary><p>Sea <span class="math">B_i</span> = «el auto está en la puerta <span class="math">i</span>», una partición con <span class="math">P(B_i)=1/3</span>, y <span class="math">A</span> = «el presentador abre la <span class="math">3</span>». Si el auto está en la <span class="math">1</span>, puede abrir la <span class="math">2</span> o la <span class="math">3</span>, y elige al azar: <span class="math">P(A\mid B_1)=1/2</span>. Si está en la <span class="math">2</span>, está obligado a abrir la <span class="math">3</span>: <span class="math">P(A\mid B_2)=1</span>. Si está en la <span class="math">3</span>, no la abre: <span class="math">P(A\mid B_3)=0</span>. Por Bayes,</p><div class="math-display">P(B_2\mid A)=\frac{1\cdot\frac13}{\frac12\cdot\frac13+1\cdot\frac13+0\cdot\frac13}=\frac{1/3}{1/2}=\frac23,</div><p>y <span class="math">P(B_1\mid A)=\frac{(1/2)(1/3)}{1/2}=\frac13</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La intuición de «quedan dos puertas, mitad y mitad» olvida que el presentador no abre puertas al azar: su elección depende de dónde está el auto, y por eso informa. Tu puerta conserva su <span class="math">1/3</span> porque el presentador siempre puede abrir una cabra, sea cual sea tu elección; la otra puerta cerrada acumula los <span class="math">2/3</span> restantes.</p></div><figure class="fig fig-esquema" id="04-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Árbol de Monty Hall para quien eligió la puerta 1. Primer nivel: el auto en la puerta 1, 2 o 3, cada rama un tercio. Segundo nivel: desde auto en 1, abre la 2 o la 3 con un medio cada una; desde auto en 2, abre la 3 con probabilidad 1; desde auto en 3, abre la 2 con probabilidad 1. Hojas donde abre la 3 resaltadas: un sexto con el auto en 1 y un tercio con el auto en 2. Cambiar gana en la de un tercio, el doble.">
+<circle cx="50.0" cy="200.0" r="6.0" style="fill:var(--ink);stroke:none;stroke-width:1.2"/>
+<text x="50.0" y="222.0" class="t t-xs" text-anchor="middle">eliges la 1</text>
+<path d="M50.0 200.0 L180.0 80.0" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="115.0" y="134.0" class="t t-xs t-mono" text-anchor="middle">1/3</text>
+<rect x="180.0" y="64.0" width="100.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="230.0" y="85.0" class="t t-s t-b" text-anchor="middle">auto en 1</text>
+<path d="M50.0 200.0 L180.0 200.0" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="115.0" y="194.0" class="t t-xs t-mono" text-anchor="middle">1/3</text>
+<rect x="180.0" y="184.0" width="100.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="230.0" y="205.0" class="t t-s t-b" text-anchor="middle">auto en 2</text>
+<path d="M50.0 200.0 L180.0 320.0" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="115.0" y="254.0" class="t t-xs t-mono" text-anchor="middle">1/3</text>
+<rect x="180.0" y="304.0" width="100.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="230.0" y="325.0" class="t t-s t-b" text-anchor="middle">auto en 3</text>
+<path d="M280.0 80.0 L422.0 45.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="351.0" y="56.5" class="t t-xs t-mono" text-anchor="middle">1/2</text>
+<rect x="422.0" y="29.0" width="96.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="470.0" y="50.0" class="t t-s t-b" text-anchor="middle">abre 2</text>
+<text x="528.0" y="50.0" class="t t-s t-mono t-b" text-anchor="start">1/6</text>
+<path d="M280.0 80.0 L422.0 115.0" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="351.0" y="91.5" class="t t-xs t-mono" text-anchor="middle">1/2</text>
+<rect x="422.0" y="99.0" width="96.0" height="32.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="470.0" y="120.0" class="t t-s t-b" text-anchor="middle">abre 3</text>
+<text x="528.0" y="120.0" class="t t-s t-mono t-b" text-anchor="start">1/6</text>
+<path d="M280.0 200.0 L422.0 200.0" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="351.0" y="194.0" class="t t-xs t-mono" text-anchor="middle">1</text>
+<rect x="422.0" y="184.0" width="96.0" height="32.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="470.0" y="205.0" class="t t-s t-b" text-anchor="middle">abre 3</text>
+<text x="528.0" y="205.0" class="t t-s t-mono t-b" text-anchor="start">1/3</text>
+<path d="M280.0 320.0 L422.0 320.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="351.0" y="314.0" class="t t-xs t-mono" text-anchor="middle">1</text>
+<rect x="422.0" y="304.0" width="96.0" height="32.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="470.0" y="325.0" class="t t-s t-b" text-anchor="middle">abre 2</text>
+<text x="528.0" y="325.0" class="t t-s t-mono t-b" text-anchor="start">1/3</text>
+<text x="560.0" y="110.0" class="t t-xs" text-anchor="start">quedarse gana</text>
+<text x="560.0" y="195.0" class="t t-xs" text-anchor="start">cambiar gana</text>
+<rect x="470.0" y="350.0" width="270.0" height="56.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="605.0" y="372.0" class="t t-s t-b" text-anchor="middle">dado que abre la 3:</text>
+<text x="605.0" y="394.0" class="t t-s t-mono" text-anchor="middle">cambiar (1/3)/(1/2) = 2/3</text>
+<text x="380.0" y="430.0" class="t t-s" text-anchor="middle">el presentador informa porque su elección depende de dónde está el auto</text>
+</svg></div><figcaption><b>El árbol de Monty Hall.</b> Un árbol de dos niveles para quien eligió la puerta <span class="math">1</span>. Primer nivel: el auto está en la puerta <span class="math">1</span>, <span class="math">2</span> o <span class="math">3</span>, cada rama con <span class="math">1/3</span>. Segundo nivel: la puerta que abre el presentador; desde «auto en <span class="math">1</span>», dos ramas de <span class="math">1/2</span> (abre <span class="math">2</span> o abre <span class="math">3</span>); desde «auto en <span class="math">2</span>», una sola rama de probabilidad <span class="math">1</span> (abre <span class="math">3</span>); desde «auto en <span class="math">3</span>», una sola rama (abre <span class="math">2</span>). Las hojas donde abre la <span class="math">3</span>, con <span class="math">1/6</span> y <span class="math">1/3</span>, están resaltadas: cambiar gana en la de <span class="math">1/3</span>, el doble que quedarse.</figcaption></figure><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Monty Hall: juega cambiando y sin cambiar de puerta y mira la frecuencia de aciertos de cada estrategia</h3></div><p class="hint">Juega a mano: elige una puerta, mira cuál abre el presentador y decide si cambias. O pide 100 o 1000 juegos automáticos con semilla para cada estrategia. Las barras muestran la frecuencia de aciertos de «cambiar» y de «quedarse» junto a <span class="math">2/3</span> y <span class="math">1/3</span>. Activa «Presentador distraído», que abre al azar una de las otras dos puertas y a veces muestra el auto: entre los juegos en que mostró una cabra, cambiar ya no gana más que quedarse.</p><style>
+[id="04-lab-2"] canvas{display:block;width:100%;max-width:600px;margin:0 auto}
+[id="04-lab-2"] .p4b-puertas{display:flex;gap:.6rem;justify-content:center;margin:.6rem 0}
+[id="04-lab-2"] .p4b-puertas button{width:6.2rem;height:7.4rem;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 .95rem var(--f-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem}
+[id="04-lab-2"] .p4b-puertas button[data-estado="elegida"]{border-color:var(--accent);background:var(--accent-soft)}
+[id="04-lab-2"] .p4b-puertas button[data-estado="cabra"]{background:var(--paper);color:var(--muted)}
+[id="04-lab-2"] .p4b-puertas button[data-estado="auto"]{border-color:var(--good);background:var(--good-soft)}
+[id="04-lab-2"] .p4b-msg{text-align:center;margin:.2rem 0 .6rem;min-height:1.4em}
+</style>
+<div class="p4b-puertas" role="group" aria-label="Puertas">
+  <button type="button" id="p4b-d0">Puerta 1<span id="p4b-s0">?</span></button>
+  <button type="button" id="p4b-d1">Puerta 2<span id="p4b-s1">?</span></button>
+  <button type="button" id="p4b-d2">Puerta 3<span id="p4b-s2">?</span></button>
+</div>
+<p class="p4b-msg" id="p4b-msg" aria-live="polite"></p>
+<div class="btns">
+  <button type="button" id="p4b-quedar">Quedarme</button>
+  <button type="button" id="p4b-cambiar">Cambiar</button>
+  <button type="button" id="p4b-otro">Otro juego</button>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="p4b-100">100 juegos automáticos</button>
+  <button type="button" id="p4b-1000">1000 juegos automáticos</button>
+  <button type="button" id="p4b-dist" aria-pressed="false">Presentador distraído</button>
+  <button type="button" id="p4b-rei">Reiniciar</button>
+  <button type="button" id="p4b-sem">Otra semilla</button>
+</div>
+<canvas id="p4b-cv" role="img" aria-label="Dos barras con la frecuencia de aciertos de cambiar y de quedarse, con líneas de referencia en dos tercios y un tercio."></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>cambiar</span><span><i style="background:var(--warm)"></i>quedarse</span><span><i style="background:var(--muted)"></i>referencias 2/3 y 1/3</span></div>
+<div class="readout texto" id="p4b-out" aria-live="polite"></div></div><div class="prose"><h3>El fraude en los reclamos</h3><p>Volvamos a la cartera. Supón que el <span class="math">5\,\%</span> de los reclamos que llegan a la aseguradora son fraudulentos, y que un detector automático marca como sospechoso el <span class="math">90\,\%</span> de los fraudes (sensibilidad) y deja pasar sin alerta el <span class="math">95\,\%</span> de los reclamos legítimos (especificidad). Llega una alerta. Por Bayes,</p><div class="math-display">P(\text{fraude}\mid\text{alerta})=\frac{0{,}90\cdot0{,}05}{0{,}90\cdot0{,}05+0{,}05\cdot0{,}95}=\frac{0{,}045}{0{,}0925}=0{,}4865.</div><p>Menos de la mitad de las alertas son fraudes: de <span class="math">10\,000</span> reclamos, <span class="math">450</span> fraudes dan alerta y también <span class="math">475</span> reclamos legítimos. Si un segundo detector, condicionalmente independiente del primero dado que el reclamo es o no fraudulento y con la misma sensibilidad y especificidad, también da alerta, la chance pasa de <span class="math">0{,}05/0{,}95</span> a <span class="math">(0{,}05/0{,}95)\cdot18^2</span>, porque cada alerta tiene razón de verosimilitudes <span class="math">0{,}90/0{,}05=18</span>, y la probabilidad de fraude sube a <span class="math">0{,}9446</span>. Por eso los sistemas reales no castigan una alerta sola: la mandan a revisión, y combinan varias señales antes de rechazar un reclamo.</p></div><div class="ml"><b>En la práctica</b><p><b>Bayes en producción.</b> Los primeros filtros de correo no deseado que funcionaron bien, popularizados por el ensayo «A Plan for Spam» de Paul Graham en 2002, aplican Bayes palabra por palabra: la probabilidad a priori de que un correo sea basura se multiplica por la razón de verosimilitudes de cada palabra, suponiendo que las palabras son condicionalmente independientes dada la clase. Es el <b>clasificador bayesiano ingenuo</b> (<i>naive Bayes classifier</i>), que en Python está en <code>sklearn.naive_bayes</code> (<code>MultinomialNB</code>, <code>BernoulliNB</code>). La misma cuenta del valor predictivo decide los programas de tamizaje médico y la sintonía de los detectores de fraude en seguros y tarjetas de crédito, donde el costo de revisar una alerta falsa se pone frente al de dejar pasar un fraude. Las <b>pruebas A/B</b> (<i>A/B testing</i>) bayesianas de los sitios web actualizan la probabilidad de que una versión sea mejor a medida que llegan los clics. En R, la prueba diagnóstica cabe en dos líneas con vectores; en los asistentes de demostración, mathlib define la probabilidad condicional como <code>ProbabilityTheory.cond</code> y la independencia de conjuntos como <code>ProbabilityTheory.IndepSet</code>. El curso de <a href="https://aaramirez.github.io/mate-estadistica-bayesiana/temario.html" target="_blank" rel="noopener">Estadística bayesiana</a> lleva Bayes de los sucesos a los parámetros.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="prob04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con dos dados, calcula <span class="math">P(\text{suma}=8\mid\text{dobles})</span> y <span class="math">P(\text{dobles}\mid\text{suma}=8)</span>, y explica por qué son distintas.</p></div><details class="pista"><summary>Pista</summary><p>Las dos tienen el mismo numerador, <span class="math">P(\{(4,4)\})</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P(\text{suma}=8\mid\text{dobles})=\frac{1/36}{6/36}=\frac16</span> y <span class="math">P(\text{dobles}\mid\text{suma}=8)=\frac{1/36}{5/36}=\frac15</span>. Comparten el numerador y cambian el denominador: hay seis dobles y cinco pares con suma <span class="math">8</span>.</p></details><div class="ejercicio" id="prob04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>El auditor saca tres pólizas de la cartera. Calcula la probabilidad de que las tres hayan tenido siniestro sin reemplazo, con el teorema del producto, y con reemplazo.</p></div><details class="pista"><summary>Pista</summary><p>Sin reemplazo, cada rama del árbol tiene una póliza con siniestro menos y una póliza menos.</p></details><details class="solucion"><summary>Solución</summary><p>Sin reemplazo, <span class="math">\frac{30}{200}\cdot\frac{29}{199}\cdot\frac{28}{198}=0{,}003091</span>. Con reemplazo, las extracciones son independientes y <span class="math">0{,}15^3=0{,}003375</span>.</p></details><div class="ejercicio" id="prob04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">0&lt;P(A)</span>, <span class="math">0&lt;P(B)</span> y <span class="math">P(A\mid B)&gt;P(A)</span>, entonces <span class="math">P(B\mid A)&gt;P(B)</span>. Interprétalo.</p></div><details class="pista"><summary>Pista</summary><p>Las dos desigualdades equivalen a <span class="math">P(A\cap B)&gt;P(A)P(B)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P(A\mid B)&gt;P(A)</span> equivale, multiplicando por <span class="math">P(B)&gt;0</span>, a <span class="math">P(A\cap B)&gt;P(A)P(B)</span>, y dividiendo por <span class="math">P(A)&gt;0</span>, a <span class="math">P(B\mid A)&gt;P(B)</span>. Si <span class="math">B</span> hace más probable a <span class="math">A</span>, también <span class="math">A</span> hace más probable a <span class="math">B</span>: la «asociación positiva» entre sucesos es simétrica, aunque las dos condicionales sean números distintos.</p></details><div class="ejercicio" id="prob04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En Monty Hall, supón que el presentador no sabe dónde está el auto y abre al azar una de las dos puertas que no elegiste. Abre la <span class="math">3</span> y aparece una cabra. Demuestra que ahora cambiar gana con probabilidad <span class="math">1/2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Ahora <span class="math">P(\text{abre la 3 y hay cabra}\mid B_2)=1/2</span>, no <span class="math">1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">A</span> = «abre la <span class="math">3</span> y hay cabra». <span class="math">P(A\mid B_1)=1/2</span>, <span class="math">P(A\mid B_2)=1/2</span> y <span class="math">P(A\mid B_3)=0</span>. Por Bayes, <span class="math">P(B_2\mid A)=\frac{(1/2)(1/3)}{(1/2)(1/3)+(1/2)(1/3)}=\frac12</span>. La elección del presentador ya no depende de dónde está el auto, salvo por el riesgo de mostrarlo, y ese riesgo afecta a <span class="math">B_1</span> y a <span class="math">B_2</span> por igual.</p></details><div class="ejercicio" id="prob04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En la prueba diagnóstica (prevalencia <span class="math">1\,\%</span>, sensibilidad <span class="math">95\,\%</span>, especificidad <span class="math">90\,\%</span>), ¿cuántos positivos seguidos, condicionalmente independientes dado el estado del paciente, hacen falta para que la probabilidad de estar enfermo pase de <span class="math">0{,}95</span>?</p></div><details class="pista"><summary>Pista</summary><p>Después de <span class="math">k</span> positivos la chance es <span class="math">9{,}5^k/99</span>. Una probabilidad de <span class="math">0{,}95</span> es una chance de <span class="math">19</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Hace falta <span class="math">9{,}5^k/99&gt;19</span>, es decir, <span class="math">9{,}5^k&gt;1881</span>. Con <span class="math">k=3</span>, <span class="math">857{,}4</span>; con <span class="math">k=4</span>, <span class="math">8145</span>. Hacen falta cuatro: las probabilidades son <span class="math">0{,}0876</span>; <span class="math">0{,}4769</span>; <span class="math">0{,}8965</span> y <span class="math">0{,}9880</span>.</p></details><div class="ejercicio" id="prob04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que un suceso <span class="math">A</span> es independiente de sí mismo si y solo si <span class="math">P(A)=0</span> o <span class="math">P(A)=1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Independiente de sí mismo quiere decir <span class="math">P(A\cap A)=P(A)^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P(A)=P(A\cap A)=P(A)^2</span> equivale a <span class="math">P(A)\bigl(1-P(A)\bigr)=0</span>. Los únicos sucesos que ninguna información puede mover son los que ya son seguros o imposibles, salvo probabilidad cero.</p></details><div class="ejercicio" id="prob04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En <span class="math">\Omega=\{1,\dots,8\}</span> con puntos equiprobables, sean <span class="math">A=\{1,2,3,4\}</span>, <span class="math">B=\{1,2,3,5\}</span> y <span class="math">C=\{1,4,5,6\}</span>. Demuestra que <span class="math">P(A\cap B\cap C)=P(A)P(B)P(C)</span>, pero que <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span> no son mutuamente independientes. ¿Qué parejas son independientes?</p></div><details class="pista"><summary>Pista</summary><p>Calcula las cuatro intersecciones.</p></details><details class="solucion"><summary>Solución</summary><p>Cada suceso tiene probabilidad <span class="math">1/2</span>. <span class="math">A\cap B\cap C=\{1\}</span>, de probabilidad <span class="math">1/8=(1/2)^3</span>. Pero <span class="math">A\cap B=\{1,2,3\}</span> tiene probabilidad <span class="math">3/8\ne1/4</span>: <span class="math">A</span> y <span class="math">B</span> no son independientes. <span class="math">A\cap C=\{1,4\}</span> y <span class="math">B\cap C=\{1,5\}</span> tienen probabilidad <span class="math">1/4</span>: esas dos parejas sí lo son. La condición de la terna sola no basta, igual que las de las parejas solas no bastaban en el ejemplo de las dos monedas.</p></details><div class="ejercicio" id="prob04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">A</span>, <span class="math">B</span> y <span class="math">C</span> son mutuamente independientes, entonces <span class="math">A\cup B</span> es independiente de <span class="math">C</span>, y <span class="math">A\cap B</span> también.</p></div><details class="pista"><summary>Pista</summary><p>Para la unión, usa <span class="math">P\bigl((A\cup B)\cap C\bigr)=P(A\cap C)+P(B\cap C)-P(A\cap B\cap C)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Para la intersección: <span class="math">P(A\cap B\cap C)=P(A)P(B)P(C)=P(A\cap B)P(C)</span>. Para la unión: <span class="math">P\bigl((A\cup B)\cap C\bigr)=P(A)P(C)+P(B)P(C)-P(A)P(B)P(C)=\bigl(P(A)+P(B)-P(A)P(B)\bigr)P(C)=P(A\cup B)P(C)</span>, porque <span class="math">P(A\cup B)=P(A)+P(B)-P(A\cap B)</span> y <span class="math">P(A\cap B)=P(A)P(B)</span>.</p></details><div class="ejercicio" id="prob04-ejr-9"><p class="enunciado-t"><b>Ejercicio 4.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En un estudio de 1986 sobre cálculos renales se compararon dos tratamientos en 350 pacientes cada uno. Con cálculos chicos, el tratamiento A curó a <span class="math">81</span> de <span class="math">87</span> y el B a <span class="math">234</span> de <span class="math">270</span>; con cálculos grandes, A curó a <span class="math">192</span> de <span class="math">263</span> y B a <span class="math">55</span> de <span class="math">80</span>. Comprueba que A cura mejor en los dos grupos y que, juntando los grupos, B cura mejor. Explica la contradicción con la probabilidad total.</p></div><details class="pista"><summary>Pista</summary><p>Para cada tratamiento, <span class="math">P(\text{cura})=P(\text{cura}\mid\text{chico})P(\text{chico})+P(\text{cura}\mid\text{grande})P(\text{grande})</span>, con pesos distintos para A y para B.</p></details><details class="solucion"><summary>Solución</summary><p>Con cálculos chicos, A cura el <span class="math">93{,}1\,\%</span> y B el <span class="math">86{,}7\,\%</span>; con grandes, A el <span class="math">73{,}0\,\%</span> y B el <span class="math">68{,}8\,\%</span>. Juntando, A cura <span class="math">273/350=78\,\%</span> y B <span class="math">289/350=82{,}6\,\%</span>. Por la probabilidad total, cada tasa global es un promedio ponderado de las dos condicionales, y los pesos son distintos: A se aplicó sobre todo a cálculos grandes (<span class="math">263</span> de <span class="math">350</span>), los difíciles, y B a chicos (<span class="math">270</span> de <span class="math">350</span>). Es la <b>paradoja de Simpson</b> (<i>Simpson's paradox</i>): una asociación puede invertirse al juntar grupos si la variable que los separa influye en el tratamiento y en el resultado.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Bayes con frecuencias naturales</h3></div><div class="code-copia"><pre><code>Dame tres problemas de Bayes con datos realistas (una prueba médica, un filtro de correo, un detector de fraude), sin resolverlos. Para cada uno, yo armaré la tabla de frecuencias naturales con 10 000 casos y calcularé la probabilidad a posteriori. Revisa mi tabla fila por fila y señala si confundo la sensibilidad con el valor predictivo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Mutua o a pares?</h3></div><div class="code-copia"><pre><code>Propónme cinco familias de tres sucesos sobre dados, monedas o cartas. Para cada una diré si son independientes a pares, mutuamente independientes o ninguna de las dos, mostrando las cuatro ecuaciones. Corrígeme con la ecuación concreta que falla cuando me equivoque.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La probabilidad condicional <span class="math">P(A\mid B)=P(A\cap B)/P(B)</span> es la probabilidad después de saber que ocurrió <span class="math">B</span>: tacha lo que <span class="math">B</span> descarta y renormaliza lo que queda, y el resultado es otra probabilidad, con todas sus reglas. De la definición salen el teorema del producto, que multiplica las ramas de un árbol; la probabilidad total, que suma las hojas, y Bayes, que lee el árbol al revés, de los efectos a las causas. Dos sucesos son independientes cuando la información de uno no mueve al otro, y con tres o más hay que pedirlo para cada subfamilia: a pares no basta. La prueba diagnóstica, Monty Hall y el fraude enseñan lo mismo: la probabilidad a priori y la manera en que se obtuvo la información pesan tanto como el dato. <b>La información reduce el espacio muestral: condicionar es renormalizar.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué <span class="math">P(\cdot\mid B)</span> es una probabilidad?</summary><p>Porque es no negativa, vale 1 en Ω y es numerablemente aditiva: hereda los axiomas de P, y dividir por P(B) solo ajusta la escala.</p></details><details><summary>¿Qué dice el teorema del producto en un árbol?</summary><p>Que la probabilidad de una hoja es el producto de las probabilidades condicionales de las ramas del camino.</p></details><details><summary>¿Por qué la segunda póliza sacada sin reemplazo tiene siniestro con probabilidad 0,15, igual que la primera?</summary><p>Por la probabilidad total: 29/199·30/200 + 30/199·170/200 = 0,15. Sin información sobre la primera, el orden no importa.</p></details><details><summary>¿Qué son la probabilidad a priori, la verosimilitud y la a posteriori en Bayes?</summary><p>P(B), antes del dato; P(A | B), lo esperable del dato si la causa es B; P(B | A), después del dato.</p></details><details><summary>¿Son independientes dos sucesos disjuntos?</summary><p>Solo si alguno tiene probabilidad 0; si los dos son posibles, saber que pasó uno hace imposible al otro.</p></details><details><summary>¿Cuántas condiciones pide la independencia mutua de n sucesos?</summary><p>Una por cada subfamilia de al menos dos: 2ⁿ − n − 1.</p></details><details><summary>¿Por qué en Monty Hall conviene cambiar?</summary><p>Porque el presentador abre siempre una cabra y su elección depende de dónde está el auto; tu puerta conserva 1/3 y la otra cerrada se queda con 2/3.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la paradoja de Borel-Kolmogorov y por qué muestra que condicionar a un suceso de probabilidad cero no está bien definido sin más datos?<small>Pista: busca «Borel–Kolmogorov paradox great circle».</small></li><li>¿Qué es la falacia del fiscal y en qué juicios reales se ha cometido?<small>Pista: busca «prosecutor's fallacy» y «Sally Clark».</small></li><li>¿Qué es una curva ROC (característica operativa del receptor, <i>receiver operating characteristic</i>) y cómo se elige el umbral de una prueba que da un número en lugar de un sí o un no?<small>Pista: busca «ROC curve sensitivity specificity threshold».</small></li><li>¿Qué dice el teorema de De Finetti sobre las sucesiones intercambiables y qué tiene que ver con extraer sin reemplazo?<small>Pista: busca «de Finetti theorem exchangeable sequences».</small></li><li>¿Por qué el clasificador bayesiano ingenuo funciona bien aunque las palabras de un correo no sean independientes?<small>Pista: busca «naive Bayes optimality independence violated Domingos Pazzani».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Bayes%27_theorem" target="_blank" rel="noopener">Bayes' theorem <small>el teorema, su historia y sus usos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Monty_Hall_problem" target="_blank" rel="noopener">Monty Hall problem <small>el problema, sus variantes y la polémica de 1990, en inglés</small></a><a class="vid" href="https://www.paulgraham.com/spam.html" target="_blank" rel="noopener">A Plan for Spam, de Paul Graham <small>el ensayo de 2002 que popularizó los filtros bayesianos, en inglés</small></a><a class="vid" href="https://scikit-learn.org/stable/modules/naive_bayes.html" target="_blank" rel="noopener">Naive Bayes en scikit-learn <small>los clasificadores bayesianos ingenuos y sus supuestos, en inglés</small></a><a class="vid" href="https://seeing-theory.brown.edu/bayesian-inference/index.html" target="_blank" rel="noopener">Seeing Theory: inferencia bayesiana <small>visualizaciones interactivas de la probabilidad condicional y Bayes, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const dec=(v,d)=>v.toFixed(d).replace('.',',');
+  let cargado=false,B=new Set(),geo=null;
+  const p1=i=>cargado?(i===6?0.5:0.1):1/6;
+  const w=(i,j)=>p1(i)/6;
+  const PRE={s8:(i,j)=>i+j===8,par:(i,j)=>i%2===0,max6:(i,j)=>Math.max(i,j)===6};
+  const AS={dob:(i,j)=>i===j,s10:(i,j)=>i+j>=10,p6:(i,j)=>i===6,s7:(i,j)=>i+j===7};
+  const k=(i,j)=>i*10+j;
+  function presetB(){const v=$('#p4c-b').value;if(v==='mano')return;B=new Set();for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(PRE[v](i,j))B.add(k(i,j));}
+  const dibujar=canvasWidget($('#p4c-cv'),w0=>w0<520?1:0.92,(ctx,W,H)=>{
+    ctx.clearRect(0,0,W,H);const m=28,c=Math.min((W-m-10)/6,(H-m-10)/6),ox=m+(W-m-10-6*c)/2,oy=6;
+    geo={ox,oy,c};const fA=AS[$('#p4c-a').value];
+    let PB=0;B.forEach(t=>PB+=w(Math.floor(t/10),t%10));
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=1;i<=6;i++){ctx.fillText(String(i),ox+(i-0.5)*c,oy+6*c+12);ctx.fillText(String(i),ox-12,oy+(6-i+0.5)*c);}
+    for(let i=1;i<=6;i++)for(let j=1;j<=6;j++){
+      const x=ox+(i-0.5)*c,y=oy+(6-j+0.5)*c,en=B.has(k(i,j)),pw=w(i,j);
+      const rad=Math.max(3,c*0.42*Math.sqrt(pw/(1/36))*(en&&PB>0?Math.min(1.25,Math.sqrt(1/Math.max(PB,0.2))*0.75):0.75));
+      ctx.fillStyle=en?tok('--good'):tok('--grid');ctx.globalAlpha=en?0.85:1;ctx.beginPath();ctx.arc(x,y,Math.min(rad,c*0.48),0,7);ctx.fill();ctx.globalAlpha=1;
+      if(fA(i,j)){ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,c*0.46,0,7);ctx.stroke();}
+      if(en&&PB>0&&c>34){ctx.fillStyle=tok('--ink');ctx.font='600 '+(c>48?11:10)+'px '+tok('--f-mono');ctx.fillText(dec(pw/PB,3),x,y);}
+    }
+  });
+  function leer(){
+    $('#p4c-justo').setAttribute('aria-pressed',String(!cargado));$('#p4c-carg').setAttribute('aria-pressed',String(cargado));
+    const fA=AS[$('#p4c-a').value];let PA=0,PB=0,PAB=0,suma=0;
+    for(let i=1;i<=6;i++)for(let j=1;j<=6;j++){const p=w(i,j),a=fA(i,j),b=B.has(k(i,j));if(a)PA+=p;if(b)PB+=p;if(a&&b)PAB+=p;}
+    let h;
+    if(PB===0){h='<span class="big">B está vacío: P(B) = 0 y P(A | B) no está definida.</span><span>Toca puntos para armar B o elige uno de la lista.</span>';}
+    else{B.forEach(t=>suma+=w(Math.floor(t/10),t%10)/PB);
+      h='<span class="big">P(A | B) = P(A ∩ B)/P(B) = '+dec(PAB,4)+'/'+dec(PB,4)+' = '+dec(PAB/PB,4)+'</span>';
+      h+='<span>Sin información, P(A) = '+dec(PA,4)+'. B tiene '+B.size+' puntos; sus probabilidades nuevas P(ω)/P(B) suman '+dec(suma,4)+'.</span>';
+      const d=PAB/PB-PA;
+      h+=Math.abs(d)<1e-9?'<span class="ok">Saber B no cambia la probabilidad de A: A y B son independientes.</span>':'<span>Saber B '+(d>0?'sube':'baja')+' la probabilidad de A en '+dec(Math.abs(d),4)+'.</span>';
+      if(cargado)h+='<span>Con el primer dado cargado (el 6 sale con probabilidad 1/2), los puntos de B no pesan lo mismo y el recorte conserva sus proporciones.</span>';}
+    $('#p4c-out').innerHTML=h;dibujar();
+  }
+  $('#p4c-b').addEventListener('change',()=>{presetB();leer();});
+  $('#p4c-a').addEventListener('change',leer);
+  $('#p4c-justo').addEventListener('click',()=>{cargado=false;leer();});
+  $('#p4c-carg').addEventListener('click',()=>{cargado=true;leer();});
+  $('#p4c-vac').addEventListener('click',()=>{B=new Set();$('#p4c-b').value='mano';leer();});
+  $('#p4c-cv').addEventListener('pointerdown',ev=>{if(!geo)return;const r=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+    const i=Math.floor((x-geo.ox)/geo.c)+1,j=6-Math.floor((y-geo.oy)/geo.c);if(i<1||i>6||j<1||j>6)return;
+    const t=k(i,j);B.has(t)?B.delete(t):B.add(t);$('#p4c-b').value='mano';leer();});
+  presetB();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const dec=(v,d)=>v.toFixed(d).replace('.',',');
+  const fq=v=>Math.abs(v*100-Math.round(v*100))<1e-6?dec(v,2):dec(v,4);
+  let nombres=['B','A'];
+  const V=()=>[+$('#p4d-b').value,+$('#p4d-ab').value,+$('#p4d-ac').value];
+  const dibujar=canvasWidget($('#p4d-cv'),w=>w<520?0.95:0.6,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const [b,ab,ac]=V();
+    const hojas=[[b*ab,'B∩A',true],[b*(1-ab),'B∩Aᶜ',false],[(1-b)*ac,'Bᶜ∩A',true],[(1-b)*(1-ac),'Bᶜ∩Aᶜ',false]];
+    const th=h-60,x0=24,x1=w*0.36,x2=w*0.66;
+    const ys=[th*0.12,th*0.37,th*0.62,th*0.87],y1=[th*0.245,th*0.745],yr=th*0.5;
+    const rama=(xa,ya,xb,yb,p,txt,col)=>{ctx.strokeStyle=tok(col);ctx.lineWidth=1+10*p;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,yb);ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(txt,(xa+xb)/2,(ya+yb)/2-6);};
+    rama(x0,yr,x1,y1[0],b,dec(b,2),'--muted');rama(x0,yr,x1,y1[1],1-b,dec(1-b,2),'--muted');
+    rama(x1,y1[0],x2,ys[0],ab,fq(ab),'--accent');rama(x1,y1[0],x2,ys[1],1-ab,fq(1-ab),'--muted');
+    rama(x1,y1[1],x2,ys[2],ac,fq(ac),'--accent');rama(x1,y1[1],x2,ys[3],1-ac,fq(1-ac),'--muted');
+    ctx.fillStyle=tok('--ink');ctx.beginPath();ctx.arc(x0,yr,5,0,7);ctx.fill();
+    ctx.font='600 13px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';
+    [[x1,y1[0],nombres[0]],[x1,y1[1],nombres[0]+'ᶜ']].forEach(([x,y,t])=>{ctx.fillStyle=tok('--card');ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();ctx.strokeStyle=tok('--line');ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=tok('--ink');ctx.fillText(t,x,y);});
+    hojas.forEach(([p,t,a],i)=>{ctx.fillStyle=a?tok('--accent'):tok('--muted');ctx.beginPath();ctx.arc(x2,ys[i],5,0,7);ctx.fill();
+      ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.font='12px '+tok('--f-body');ctx.fillText(t.replace(/B/g,nombres[0]).replace(/A/g,nombres[1]),x2+10,ys[i]-8);
+      ctx.font='600 12px '+tok('--f-mono');ctx.fillText(dec(p,4),x2+10,ys[i]+8);});
+    // barra apilada
+    const by=h-38,bw=w-48;let x=24;
+    hojas.forEach(([p,t,a],i)=>{ctx.fillStyle=a?tok('--accent'):tok('--grid');ctx.globalAlpha=i<2?1:0.65;ctx.fillRect(x,by,bw*p,22);ctx.globalAlpha=1;ctx.strokeStyle=tok('--card');ctx.lineWidth=1.5;ctx.strokeRect(x,by,bw*p,22);x+=bw*p;});
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('las cuatro hojas suman 1',24,by+25);
+  });
+  function leer(){
+    const [b,ab,ac]=V();$('#p4d-b-o').textContent=dec(b,2);$('#p4d-ab-o').textContent=fq(ab);$('#p4d-ac-o').textContent=fq(ac);
+    const pa=b*ab+(1-b)*ac;
+    let h='<span class="big">P('+nombres[1]+') = '+dec(b*ab,4)+' + '+dec((1-b)*ac,4)+' = '+dec(pa,4)+'</span>';
+    h+='<span>Probabilidad total: '+fq(ab)+'·'+dec(b,2)+' + '+fq(ac)+'·'+dec(1-b,2)+'. Las cuatro hojas suman '+dec(b*ab+b*(1-ab)+(1-b)*ac+(1-b)*(1-ac),4)+'.</span>';
+    if(pa>0)h+='<span>Leído al revés (Bayes): P('+nombres[0]+' | '+nombres[1]+') = '+dec(b*ab,4)+'/'+dec(pa,4)+' = '+dec(b*ab/pa,4)+', frente a P('+nombres[0]+') = '+dec(b,2)+'.</span>';
+    h+=Math.abs(ab-ac)<1e-9?'<span class="ok">Las dos ramas de '+nombres[1]+' son iguales: '+nombres[1]+' no depende de la primera etapa (independencia).</span>':'';
+    $('#p4d-out').innerHTML=h;dibujar();
+  }
+  ['#p4d-b','#p4d-ab','#p4d-ac'].forEach(id=>$(id).addEventListener('input',leer));
+  $('#p4d-cart').addEventListener('click',()=>{nombres=['S₁','S₂'];$('#p4d-b').value='0.15';$('#p4d-ab').value=String(Math.round(29/199*10000)/10000);$('#p4d-ac').value=String(Math.round(30/199*10000)/10000);leer();});
+  $('#p4d-diag').addEventListener('click',()=>{nombres=['E','+'];$('#p4d-b').value='0.01';$('#p4d-ab').value='0.95';$('#p4d-ac').value='0.1';leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const dec=(v,d)=>v.toFixed(d).replace('.',',');
+  let semilla=2026,rng=mulberry32(semilla),cargado=false,A=new Set([2,4,6]),B=new Set([1,2]),pred=null,aciertos=0,intentos=0;
+  const pc=c=>cargado?(c===6?0.25:0.15):1/6;
+  ['a','b'].forEach(s=>{const g=$('.p4e-'+s);for(let c=1;c<=6;c++){const b=document.createElement('button');b.type='button';b.textContent=c;b.id='p4e-'+s+c;
+    b.addEventListener('click',()=>{const S=s==='a'?A:B;S.has(c)?S.delete(c):S.add(c);pred=null;leer();});g.appendChild(b);}});
+  function probs(){let a=0,b=0,ab=0;for(let c=1;c<=6;c++){const p=pc(c);if(A.has(c))a+=p;if(B.has(c))b+=p;if(A.has(c)&&B.has(c))ab+=p;}return {a,b,ab};}
+  const indep=()=>{const {a,b,ab}=probs();return Math.abs(ab-a*b)<1e-9;};
+  const dibujar=canvasWidget($('#p4e-cv'),w=>w<520?0.7:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const {a,b,ab}=probs();const L=Math.min(w-60,h-40),ox=(w-L)/2+10,oy=8;
+    const aB=b>0?ab/b:0,aC=b<1?(a-ab)/(1-b):0;
+    ctx.fillStyle=tok('--card');ctx.fillRect(ox,oy,L,L);
+    ctx.fillStyle=tok('--warm-soft');ctx.fillRect(ox,oy,L*b,L);
+    ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.8;ctx.fillRect(ox,oy+L*(1-aB),L*b,L*aB);ctx.fillRect(ox+L*b,oy+L*(1-aC),L*(1-b),L*aC);ctx.globalAlpha=1;
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.2;ctx.strokeRect(ox,oy,L,L);ctx.beginPath();ctx.moveTo(ox+L*b,oy);ctx.lineTo(ox+L*b,oy+L);ctx.stroke();
+    ctx.setLineDash([6,4]);ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ox,oy+L*(1-a));ctx.lineTo(ox+L,oy+L*(1-a));ctx.stroke();ctx.setLineDash([]);
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='top';
+    if(b>0.08)ctx.fillText('B',ox+L*b/2,oy+L+4);if(b<0.92)ctx.fillText('Bᶜ',ox+L*b+L*(1-b)/2,oy+L+4);
+    ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle=tok('--good');ctx.fillText('P(A)',ox-4,oy+L*(1-a));
+  });
+  function leer(){
+    for(let c=1;c<=6;c++){$('#p4e-a'+c).setAttribute('aria-pressed',String(A.has(c)));$('#p4e-b'+c).setAttribute('aria-pressed',String(B.has(c)));}
+    $('#p4e-carg').setAttribute('aria-pressed',String(cargado));
+    const {a,b,ab}=probs();
+    const fila=(n,x,y)=>'<tr><th>'+n+'</th><td>'+dec(x,4)+'</td><td>'+dec(y,4)+'</td></tr>';
+    $('#p4e-tabla').innerHTML='<table><tr><th></th><th>P(·)</th><th>producto</th></tr>'+fila('A ∩ B',ab,a*b)+fila('A ∩ Bᶜ',a-ab,a*(1-b))+fila('Aᶜ ∩ B',b-ab,(1-a)*b)+fila('Aᶜ ∩ Bᶜ',1-a-b+ab,(1-a)*(1-b))+'</table>';
+    let h='<span class="big">P(A) = '+dec(a,4)+' · P(B) = '+dec(b,4)+' · P(A ∩ B) = '+dec(ab,4)+' · P(A)P(B) = '+dec(a*b,4)+'</span>';
+    if(b>0)h+='<span>P(A | B) = '+dec(ab/b,4)+(b<1?' · P(A | Bᶜ) = '+dec((a-ab)/(1-b),4):'')+'. Independientes quiere decir que las dos alturas del mosaico coinciden con la línea de P(A).</span>';
+    if(pred!==null){const ok=pred===indep();h+='<span class="'+(ok?'ok':'warn')+'">'+(ok?'Acertaste':'No')+': '+(indep()?'son independientes.':'no son independientes.')+' Marcador: '+aciertos+' de '+intentos+'.</span>';}
+    else h+='<span>Predice antes de mirar la tabla. Semilla de los pares al azar: '+semilla+(cargado?' · dado cargado: el 6 sale con probabilidad 0,25 y las demás caras con 0,15.':'')+'</span>';
+    $('#p4e-out').innerHTML=h;dibujar();
+  }
+  function predecir(v){if(pred!==null)return;pred=v;intentos++;if(v===indep())aciertos++;leer();}
+  $('#p4e-si').addEventListener('click',()=>predecir(true));
+  $('#p4e-no').addEventListener('click',()=>predecir(false));
+  $('#p4e-azar').addEventListener('click',()=>{A=new Set();B=new Set();for(let c=1;c<=6;c++){if(rng()<0.5)A.add(c);if(rng()<0.5)B.add(c);}pred=null;leer();});
+  $('#p4e-sem').addEventListener('click',()=>{semilla=(semilla*48271)%2147483647%100000;rng=mulberry32(semilla);pred=null;leer();});
+  $('#p4e-carg').addEventListener('click',()=>{cargado=!cargado;pred=null;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const dec=(v,d)=>v.toFixed(d).replace('.',',');
+  const CS={coin:(x,y)=>x===y,s2:(x,y)=>y===0,una:(x,y)=>x===1||y===1,dist:(x,y)=>x!==y};
+  let semilla=2026,rng=mulberry32(semilla),res=[];  // 1 = cara, 0 = sello
+  function lanzar(n){for(let i=0;i<n;i++)res.push([rng()<0.5?1:0,rng()<0.5?1:0]);leer();}
+  function cuentas(f){const C=CS[$('#p4f-c').value];
+    if(f){let n=res.length||1,c={A:0,B:0,C:0,AB:0,AC:0,BC:0,ABC:0};res.forEach(([x,y])=>{const a=x===1,b=y===1,cc=C(x,y);if(a)c.A++;if(b)c.B++;if(cc)c.C++;if(a&&b)c.AB++;if(a&&cc)c.AC++;if(b&&cc)c.BC++;if(a&&b&&cc)c.ABC++;});
+      for(const k in c)c[k]/=n;return c;}
+    const c={A:0,B:0,C:0,AB:0,AC:0,BC:0,ABC:0};for(const x of [0,1])for(const y of [0,1]){const a=x===1,b=y===1,cc=C(x,y);const p=0.25;if(a)c.A+=p;if(b)c.B+=p;if(cc)c.C+=p;if(a&&b)c.AB+=p;if(a&&cc)c.AC+=p;if(b&&cc)c.BC+=p;if(a&&b&&cc)c.ABC+=p;}return c;}
+  const dibujar=canvasWidget($('#p4f-cv'),w=>w<520?0.7:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const f=cuentas(true),e=cuentas(false);
+    const pl=40,pb=30,pt=10,ph=h-pt-pb,pw=w-pl-10,ymax=0.6,Y=v=>pt+ph*(1-v/ymax);
+    ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let v=0;v<=0.6001;v+=0.125){ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();ctx.fillText(dec(v,3).replace(/0+$/,'').replace(/,$/,''),pl-4,Y(v));}
+    const grupos=[['A∩B',f.AB,f.A*f.B,e.AB],['A∩C',f.AC,f.A*f.C,e.AC],['B∩C',f.BC,f.B*f.C,e.BC],['A∩B∩C',f.ABC,f.A*f.B*f.C,e.ABC]];
+    const gw=pw/4,bw=gw*0.3;
+    grupos.forEach(([n,fi,pr,ex],i)=>{const x=pl+i*gw+gw*0.16;
+      if(res.length){ctx.fillStyle=tok('--accent');ctx.fillRect(x,Y(fi),bw,Y(0)-Y(fi));ctx.fillStyle=tok('--warm');ctx.fillRect(x+bw+4,Y(pr),bw,Y(0)-Y(pr));}
+      ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-4,Y(ex));ctx.lineTo(x+bw+2,Y(ex));ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(n,x+bw+2,Y(0)+6);});
+  });
+  function leer(){
+    const e=cuentas(false),f=cuentas(true),n=res.length;
+    const conds=[['A y B',e.AB,e.A*e.B],['A y C',e.AC,e.A*e.C],['B y C',e.BC,e.B*e.C],['A, B y C',e.ABC,e.A*e.B*e.C]];
+    const okp=conds.slice(0,3).every(c=>Math.abs(c[1]-c[2])<1e-9),okm=okp&&Math.abs(conds[3][1]-conds[3][2])<1e-9;
+    let h='<span class="big">'+n+' lanzamientos de dos monedas · semilla '+semilla+'</span>';
+    if(n)h+='<span>Frecuencias: A '+dec(f.A,3)+', B '+dec(f.B,3)+', C '+dec(f.C,3)+' · A∩B '+dec(f.AB,3)+', A∩C '+dec(f.AC,3)+', B∩C '+dec(f.BC,3)+', A∩B∩C '+dec(f.ABC,3)+' (producto de las tres: '+dec(f.A*f.B*f.C,3)+').</span>';
+    h+='<span>Exactas: '+conds.map(c=>c[0]+': '+dec(c[1],3)+(Math.abs(c[1]-c[2])<1e-9?' = ':' ≠ ')+dec(c[2],3)).join(' · ')+'</span>';
+    h+=okm?'<span class="ok">Las cuatro condiciones se cumplen: A, B y C son mutuamente independientes.</span>'
+      :okp?'<span class="warn">Las tres parejas son independientes, pero la terna no: independientes a pares, no mutuamente.</span>'
+      :'<span class="warn">Falla alguna pareja: ni siquiera son independientes a pares.</span>';
+    $('#p4f-out').innerHTML=h;dibujar();
+  }
+  $('#p4f-c').addEventListener('change',leer);
+  $('#p4f-100').addEventListener('click',()=>lanzar(100));
+  $('#p4f-1000').addEventListener('click',()=>lanzar(1000));
+  const reiniciar=()=>{rng=mulberry32(semilla);res=[];leer();};
+  $('#p4f-rei').addEventListener('click',reiniciar);
+  $('#p4f-sem').addEventListener('click',()=>{semilla=(semilla*48271)%2147483647%100000;reiniciar();lanzar(100);});
+  lanzar(100);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const dec=(v,d)=>v.toFixed(d).replace('.',',');
+  let semilla=2026,sim=null;
+  const VALS=[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.15,0.2,0.3,0.4,0.5];
+  const prev=()=>VALS[+$('#p4a-pr').value];
+  const SE=()=>+$('#p4a-se').value,ES=()=>+$('#p4a-es').value;
+  const vpp=(p,se,es)=>se*p/(se*p+(1-es)*(1-p));
+  function conteos(){const p=prev(),se=SE(),es=ES();const E=Math.round(1000*p),TP=Math.round(E*se),FN=E-TP,S=1000-E,FP=Math.round(S*(1-es));return {E,TP,FN,S,FP,TN:S-FP};}
+  const grid=canvasWidget($('#p4a-grid'),w=>w<520?0.66:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const c=conteos();const cols=w<520?25:40,rows=1000/cols;
+    const cs=Math.min((w-8)/cols,(h-8)/rows),ox=(w-cs*cols)/2,oy=(h-cs*rows)/2;
+    const colores=[[c.TP,'--warm'],[c.FN,'--warm-soft'],[c.FP,'--accent'],[c.TN,'--grid']];
+    let k=0;colores.forEach(([m,col])=>{ctx.fillStyle=tok(col);for(let i=0;i<m;i++,k++){const r=Math.floor(k/cols),q=k%cols;ctx.beginPath();ctx.arc(ox+(q+0.5)*cs,oy+(r+0.5)*cs,cs*0.38,0,7);ctx.fill();}});
+  });
+  const curva=canvasWidget($('#p4a-curva'),w=>w<520?0.6:0.34,(ctx,w,h)=>{
+    const se=SE(),es=ES();
+    const F=frame(ctx,w,h,{x0:-3,x1:Math.log10(0.5),y0:0,y1:1,sx:1,sy:0.2,etiqueta:v=>v<0&&Number.isInteger(v)?String(Math.pow(10,v)).replace('.',','):String(Math.round(v*100)/100).replace('.',',')});
+    F.clip();ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.4;ctx.beginPath();
+    for(let i=0;i<=200;i++){const lx=-3+(Math.log10(0.5)+3)*i/200,p=Math.pow(10,lx),y=vpp(p,se,es);i?ctx.lineTo(F.X(lx),F.Y(y)):ctx.moveTo(F.X(lx),F.Y(y));}
+    ctx.stroke();ctx.restore();
+    const p=prev();ctx.fillStyle=tok('--warm');ctx.beginPath();ctx.arc(F.X(Math.log10(p)),F.Y(vpp(p,se,es)),6,0,7);ctx.fill();
+    if(sim&&sim.k===clave()){ctx.strokeStyle=tok('--good');ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(F.X(Math.log10(p)),F.Y(sim.v),8,0,7);ctx.stroke();}
+    ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText('prevalencia (escala logarítmica)',F.X(F.x1),F.Y(0)-6);
+  });
+  const clave=()=>[prev().toFixed(6),SE(),ES()].join();
+  function simular(){const p=prev(),se=SE(),es=ES(),rng=mulberry32(semilla);let pos=0,tp=0;
+    for(let i=0;i<10000;i++){const e=rng()<p;const t=e?rng()<se:rng()<1-es;if(t){pos++;if(e)tp++;}}
+    sim={k:clave(),pos,tp,v:pos?tp/pos:0,semilla};leer();}
+  function leer(){
+    const p=prev(),se=SE(),es=ES();
+    $('#p4a-pr-o').textContent=dec(100*p,1)+' %';$('#p4a-se-o').textContent=dec(se,2);$('#p4a-es-o').textContent=dec(es,2);
+    const pp=se*p+(1-es)*(1-p),v=vpp(p,se,es),vn=es*(1-p)/(1-pp),c=conteos();
+    let h='<span class="big">P(E | +) = '+dec(v,4)+' · P(Eᶜ | −) = '+dec(vn,4)+'</span>';
+    h+='<span>P(+) = '+dec(se,2)+'·'+dec(p,4)+' + '+dec(1-es,2)+'·'+dec(1-p,4)+' = '+dec(pp,4)+' (probabilidad total).</span>';
+    h+='<span>En la cuadrícula de 1000: '+c.E+' enfermos, '+c.TP+' de ellos positivos; '+c.FP+' sanos con positivo falso. De '+(c.TP+c.FP)+' positivos, '+c.TP+' son verdaderos.</span>';
+    if(sim&&sim.k===clave())h+='<span class="ok">Simulación con semilla '+sim.semilla+': '+sim.tp+' enfermos entre '+sim.pos+' positivos, proporción '+dec(sim.v,4)+' frente a '+dec(v,4)+'.</span>';
+    else h+='<span>Semilla '+semilla+'. «Simular» genera 10 000 pacientes con estos valores.</span>';
+    if(v<0.5)h+='<span class="warn">Más de la mitad de los positivos son falsos: con prevalencia baja, los errores de los muchos sanos superan a los aciertos de los pocos enfermos.</span>';
+    $('#p4a-out').innerHTML=h;grid();curva();
+  }
+  ['#p4a-pr','#p4a-se','#p4a-es'].forEach(id=>$(id).addEventListener('input',leer));
+  $('#p4a-sim').addEventListener('click',simular);
+  $('#p4a-sem').addEventListener('click',()=>{semilla=(semilla*48271)%2147483647%100000;simular();});
+  $('#p4a-base').addEventListener('click',()=>{$('#p4a-pr').value='3';$('#p4a-se').value='0.95';$('#p4a-es').value='0.9';sim=null;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const dec=(v,d)=>v.toFixed(d).replace('.',',');
+  let semilla=2026,rng=mulberry32(semilla),distraido=false;
+  let st={cambiar:[0,0],quedar:[0,0],descartados:0};  // [ganados, jugados]
+  let juego=null;
+  const r3=()=>Math.floor(rng()*3);
+  function abre(auto,eleg){ // devuelve la puerta que abre el presentador
+    const otras=[0,1,2].filter(d=>d!==eleg);
+    if(distraido)return otras[Math.floor(rng()*2)];
+    const cabras=otras.filter(d=>d!==auto);return cabras[Math.floor(rng()*cabras.length)];
+  }
+  function nuevo(){juego={auto:r3(),eleg:null,abierta:null,fin:false};pintar();}
+  function pintar(){
+    for(let d=0;d<3;d++){const b=$('#p4b-d'+d),s=$('#p4b-s'+d);let e='cerrada',t='?';
+      if(juego.abierta===d){e=d===juego.auto?'auto':'cabra';t=d===juego.auto?'auto':'cabra';}
+      if(juego.fin){e=d===juego.auto?'auto':(d===juego.eleg?'elegida':'cabra');t=d===juego.auto?'auto':'cabra';}
+      else if(juego.eleg===d&&juego.abierta!==d)e='elegida';
+      b.setAttribute('data-estado',e);s.textContent=t;}
+    let m;
+    if(juego.eleg===null)m='Elige una puerta.';
+    else if(!juego.fin)m=juego.abierta===juego.auto?'El presentador distraído abrió la puerta del auto: este juego no cuenta. Pulsa «Otro juego».':'El presentador abre la puerta '+(juego.abierta+1)+' y hay una cabra. ¿Te quedas con la '+(juego.eleg+1)+' o cambias?';
+    else m=juego.gano?'¡Ganaste el auto!':'Te tocó una cabra.';
+    $('#p4b-msg').textContent=m;
+  }
+  [0,1,2].forEach(d=>$('#p4b-d'+d).addEventListener('click',()=>{if(juego.eleg!==null)return;juego.eleg=d;juego.abierta=abre(juego.auto,d);if(juego.abierta===juego.auto)st.descartados++;pintar();leer();}));
+  function decidir(cambia){
+    if(juego.eleg===null||juego.fin||juego.abierta===juego.auto)return;
+    const fin=cambia?[0,1,2].find(d=>d!==juego.eleg&&d!==juego.abierta):juego.eleg;
+    juego.eleg=fin;juego.fin=true;juego.gano=fin===juego.auto;
+    const k=cambia?'cambiar':'quedar';st[k][1]++;if(juego.gano)st[k][0]++;pintar();leer();
+  }
+  $('#p4b-quedar').addEventListener('click',()=>decidir(false));
+  $('#p4b-cambiar').addEventListener('click',()=>decidir(true));
+  $('#p4b-otro').addEventListener('click',nuevo);
+  function auto(n){
+    for(const k of ['cambiar','quedar'])for(let i=0;i<n;i++){
+      const a=r3(),e=r3(),o=abre(a,e);if(o===a){st.descartados++;continue;}
+      const fin=k==='cambiar'?[0,1,2].find(d=>d!==e&&d!==o):e;st[k][1]++;if(fin===a)st[k][0]++;}
+    leer();
+  }
+  $('#p4b-100').addEventListener('click',()=>auto(100));
+  $('#p4b-1000').addEventListener('click',()=>auto(1000));
+  const reiniciar=()=>{rng=mulberry32(semilla);st={cambiar:[0,0],quedar:[0,0],descartados:0};nuevo();leer();};
+  $('#p4b-rei').addEventListener('click',reiniciar);
+  $('#p4b-sem').addEventListener('click',()=>{semilla=(semilla*48271)%2147483647%100000;reiniciar();});
+  $('#p4b-dist').addEventListener('click',()=>{distraido=!distraido;$('#p4b-dist').setAttribute('aria-pressed',String(distraido));reiniciar();});
+  const dibujar=canvasWidget($('#p4b-cv'),w=>w<520?0.62:0.4,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const pl=40,pb=26,pt=10,ph=h-pt-pb,pw=w-pl-10;
+    const Y=v=>pt+ph*(1-v);
+    ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let i=0;i<=4;i++){const v=i/4;ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();ctx.fillText(String(v).replace('.',','),pl-4,Y(v));}
+    const datos=[['cambiar',st.cambiar,'--good',distraido?0.5:2/3],['quedarse',st.quedar,'--warm',distraido?0.5:1/3]];
+    datos.forEach(([n,[g,j],col,ref],i)=>{const x=pl+pw*(0.2+i*0.42),bw=pw*0.22,f=j?g/j:0;
+      ctx.fillStyle=tok(col);ctx.fillRect(x,Y(f),bw,Y(0)-Y(f));
+      ctx.strokeStyle=tok('--muted');ctx.setLineDash([5,4]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-10,Y(ref));ctx.lineTo(x+bw+10,Y(ref));ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='top';ctx.font='600 12px '+tok('--f-body');ctx.fillText(n+' ('+j+')',x+bw/2,Y(0)+6);});
+  });
+  function leer(){
+    const [gc,jc]=st.cambiar,[gq,jq]=st.quedar;
+    let h='<span class="big">Cambiar: '+gc+' de '+jc+(jc?' = '+dec(gc/jc,4):'')+' · Quedarse: '+gq+' de '+jq+(jq?' = '+dec(gq/jq,4):'')+'</span>';
+    h+='<span>Semilla '+semilla+(distraido?' · juegos descartados porque el presentador mostró el auto: '+st.descartados:'')+'</span>';
+    h+=distraido?'<span class="warn">Con el presentador distraído, su puerta no depende de dónde está el auto. Entre los juegos en que mostró una cabra, cambiar y quedarse ganan con probabilidad 1/2.</span>'
+      :'<span class="ok">El presentador sabe dónde está el auto y siempre abre una cabra: tu puerta conserva su 1/3 y la otra cerrada se queda con 2/3.</span>';
+    $('#p4b-out').innerHTML=h;dibujar();
+  }
+  nuevo();leer();
+})();
+</script>
+</body>
+</html>

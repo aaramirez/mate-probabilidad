@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelos discretos · Probabilidad · Probabilidad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La teoría de la probabilidad de un curso universitario completo: axiomas y σ-álgebras, probabilidad condicional y Bayes, variables y vectores aleatorios, momentos y funciones generatrices, los modelos discretos y continuos, la normal multivariante, sus distribuciones derivadas y las formas cuadráticas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="modelos-discretos">
+<header class="topbar"><a class="brand" href="index.html"><b>Probabilidad</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 16</span><h1>Modelos probabilísticos discretos</h1><p class="lede">¿Cuántas de las 200 pólizas tendrán un siniestro este mes? ¿Cuántas siniestradas saldrán en una muestra de diez? ¿Cuántos meses pasarán hasta el primer reclamo de una póliza? Cada pregunta cuenta algo, y cada manera de contar tiene su modelo: ensayos independientes, extracciones sin reemplazo, esperas hasta un éxito, sucesos raros. Este capítulo presenta la uniforme, la Bernoulli, la binomial, la hipergeométrica, la geométrica, la binomial negativa y la Poisson, deduce cada una de su mecanismo, calcula su media, su varianza y su generatriz, demuestra que la geométrica es la única sin memoria y que la binomial con muchos ensayos raros se vuelve Poisson, y modela con las dos el número de siniestros de la cartera.</p><p class="descargas"><a href="08-modelos-discretos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="05-variables-aleatorias.html">cap. 5</a> definió la masa de una variable discreta y el <a href="07-esperanza-y-momentos.html">cap. 7</a> le dio media, varianza y generatriz de probabilidades. Ahora llegan los modelos con nombre propio. Ninguno se elige por su fórmula: cada uno sale de un mecanismo (repetir un ensayo, sacar de una urna, esperar un éxito) y la fórmula se deduce del mecanismo. Reconocer el mecanismo es la mitad del trabajo de modelar.</p></div><figure class="fig fig-flujo" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Diagrama de flujo para elegir el modelo discreto. Primera pregunta: qué se cuenta. Si es el resultado de un ensayo con dos salidas, Bernoulli. Si son resultados igualmente probables, uniforme discreta. Si son sucesos raros en un intervalo, con muchos ensayos de probabilidad chica, Poisson. Si son éxitos en n ensayos fijos: con reemplazo o ensayos independientes, binomial; sin reemplazo de una población finita, hipergeométrica. Si son ensayos hasta un éxito: el primero, geométrica; el r-ésimo, binomial negativa.">
+<defs><marker id="p08d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="270.0" y="14.0" width="220.0" height="44.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="41.0" class="t t-b" text-anchor="middle">¿qué cuentas?</text>
+<path d="M380.0 58.0 L80.0 88.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="15.0" y="90.0" width="130.0" height="48.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="80.0" y="110.0" class="t t-s" text-anchor="middle">un ensayo,</text>
+<text x="80.0" y="127.0" class="t t-s" text-anchor="middle">dos salidas</text>
+<path d="M380.0 58.0 L230.0 88.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="165.0" y="90.0" width="130.0" height="48.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="230.0" y="110.0" class="t t-s" text-anchor="middle">n resultados</text>
+<text x="230.0" y="127.0" class="t t-s" text-anchor="middle">igual de probables</text>
+<path d="M380.0 58.0 L380.0 88.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="315.0" y="90.0" width="130.0" height="48.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="110.0" class="t t-s" text-anchor="middle">éxitos en</text>
+<text x="380.0" y="127.0" class="t t-s" text-anchor="middle">n ensayos fijos</text>
+<path d="M380.0 58.0 L530.0 88.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="465.0" y="90.0" width="130.0" height="48.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="530.0" y="110.0" class="t t-s" text-anchor="middle">ensayos hasta</text>
+<text x="530.0" y="127.0" class="t t-s" text-anchor="middle">un éxito</text>
+<path d="M380.0 58.0 L680.0 88.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="615.0" y="90.0" width="130.0" height="48.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="680.0" y="110.0" class="t t-s" text-anchor="middle">sucesos raros</text>
+<text x="680.0" y="127.0" class="t t-s" text-anchor="middle">en un intervalo</text>
+<path d="M80.0 138.0 L80.0 196.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="25.0" y="198.0" width="110.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="80.0" y="219.0" class="t t-b" text-anchor="middle">Bernoulli</text>
+<text x="80.0" y="237.0" class="t t-s" text-anchor="middle">Ber(p)</text>
+<path d="M230.0 138.0 L230.0 196.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="175.0" y="198.0" width="110.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="230.0" y="219.0" class="t t-b" text-anchor="middle">uniforme</text>
+<text x="230.0" y="237.0" class="t t-s" text-anchor="middle">discreta</text>
+<path d="M680.0 138.0 L680.0 196.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="625.0" y="198.0" width="110.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="680.0" y="219.0" class="t t-b" text-anchor="middle">Poisson</text>
+<text x="680.0" y="237.0" class="t t-s" text-anchor="middle">Poi(λ)</text>
+<text x="672.0" y="166.0" class="t t-s t-m" text-anchor="end">muchos ensayos,</text>
+<text x="672.0" y="182.0" class="t t-s t-m" text-anchor="end">p chica, np = λ</text>
+<path d="M380.0 138.0 L380.0 158.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none"/>
+<path d="M380 158 L356 184 L380 210 L404 184 Z" style="stroke:var(--warm);stroke-width:1.4;fill:var(--warm-soft)"/>
+<text x="380.0" y="228.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">¿con</text>
+<text x="380.0" y="244.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">reemplazo?</text>
+<path d="M530.0 138.0 L530.0 158.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none"/>
+<path d="M530 158 L506 184 L530 210 L554 184 Z" style="stroke:var(--warm);stroke-width:1.4;fill:var(--warm-soft)"/>
+<text x="530.0" y="228.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">¿el primero o</text>
+<text x="530.0" y="244.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">el r-ésimo?</text>
+<path d="M372.0 250.0 L255.0 318.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="193.0" y="320.0" width="124.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="255.0" y="341.0" class="t t-b" text-anchor="middle">binomial</text>
+<text x="255.0" y="359.0" class="t t-s" text-anchor="middle">Bin(n, p)</text>
+<text x="303.5" y="292.0" class="t t-s" text-anchor="end">sí</text>
+<path d="M388.0 250.0 L390.0 318.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="328.0" y="320.0" width="124.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="390.0" y="341.0" class="t t-s t-b" text-anchor="middle">hipergeométrica</text>
+<text x="390.0" y="359.0" class="t t-s" text-anchor="middle">Hiper(N, K, n)</text>
+<text x="399.0" y="292.0" class="t t-s" text-anchor="start">no</text>
+<path d="M522.0 250.0 L525.0 318.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="463.0" y="320.0" width="124.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="525.0" y="341.0" class="t t-b" text-anchor="middle">geométrica</text>
+<text x="525.0" y="359.0" class="t t-s" text-anchor="middle">Geo(p)</text>
+<text x="513.5" y="292.0" class="t t-s" text-anchor="end">el primero</text>
+<path d="M538.0 250.0 L660.0 318.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d1-muted)"/>
+<rect x="598.0" y="320.0" width="124.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="660.0" y="341.0" class="t t-b" text-anchor="middle">binomial neg.</text>
+<text x="660.0" y="359.0" class="t t-s" text-anchor="middle">BinNeg(r, p)</text>
+<text x="609.0" y="292.0" class="t t-s" text-anchor="start">el r-ésimo</text>
+<text x="100.0" y="330.0" class="t t-s t-m" text-anchor="middle">el mecanismo</text>
+<text x="100.0" y="346.0" class="t t-s t-m" text-anchor="middle">elige el modelo:</text>
+<text x="100.0" y="362.0" class="t t-s t-m" text-anchor="middle">ensayos, extracciones</text>
+<text x="100.0" y="378.0" class="t t-s t-m" text-anchor="middle">o esperas</text>
+</svg></div><figcaption><b>Cómo elegir el modelo discreto.</b> Un diagrama de flujo que empieza con la pregunta «¿qué cuentas?». Un ensayo con dos salidas: Bernoulli. Resultados igual de probables: uniforme. Sucesos raros en un intervalo, sin un número de ensayos claro: Poisson. Éxitos en <span class="math">n</span> ensayos fijos: binomial si hay reemplazo o los ensayos son independientes, hipergeométrica si se extrae sin reemplazo de una población finita. Ensayos hasta un éxito: geométrica si es el primero, binomial negativa si es el <span class="math">r</span>-ésimo.</figcaption></figure></section>
+<section><h2>Uniforme discreta y Bernoulli</h2><div class="analogia"><b>Imagínalo así</b><p>El modelo más simple es el de un dado honesto: todos los resultados pesan lo mismo. El siguiente es el de una moneda cargada: dos resultados, uno con probabilidad <span class="math">p</span>. Con esas dos piezas, repetidas y combinadas, se arman todos los modelos de este capítulo.</p></div><div class="enunciado enunciado-definicion" id="prob08-uniforme"><p class="enunciado-t"><b>Definición 8.1</b> <span class="nombre">(uniforme discreta y Bernoulli)</span></p><p><span class="math">X</span> tiene <b>distribución uniforme discreta</b> (<i>discrete uniform distribution</i>) en <span class="math">\{1,\dots,n\}</span> si <span class="math">P(X=k)=1/n</span> para cada <span class="math">k</span>. <span class="math">X</span> tiene <b>distribución de Bernoulli</b> (<i>Bernoulli distribution</i>) con parámetro <span class="math">p\in[0,1]</span>, <span class="math">X\sim\text{Ber}(p)</span>, si <span class="math">P(X=1)=p</span> y <span class="math">P(X=0)=1-p</span>. Un experimento con dos resultados, «éxito» y «fracaso», se llama <b>ensayo de Bernoulli</b> (<i>Bernoulli trial</i>).</p></div><div class="enunciado enunciado-proposicion" id="prob08-unif-mom"><p class="enunciado-t"><b>Proposición 8.2</b> <span class="nombre">(momentos de la uniforme y de la Bernoulli)</span></p><p>Si <span class="math">X</span> es uniforme en <span class="math">\{1,\dots,n\}</span>, <span class="math">E(X)=\frac{n+1}2</span> y <span class="math">\operatorname{Var}(X)=\frac{n^2-1}{12}</span>. Si <span class="math">X\sim\text{Ber}(p)</span>, <span class="math">E(X)=p</span>, <span class="math">\operatorname{Var}(X)=p(1-p)</span> y <span class="math">G_X(s)=1-p+ps</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob08-unif-mom">Proposición 8.2</a></summary><p>Con <span class="math">\sum_{k=1}^nk=\frac{n(n+1)}2</span> y <span class="math">\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6</span>, <span class="math">E(X)=\frac{n+1}2</span> y <span class="math">E(X^2)=\frac{(n+1)(2n+1)}6</span>, así que <span class="math">\operatorname{Var}(X)=\frac{(n+1)(2n+1)}6-\frac{(n+1)^2}4=\frac{(n+1)(n-1)}{12}</span>. Para la Bernoulli, <span class="math">X^2=X</span>, así que <span class="math">E(X^2)=E(X)=p</span> y <span class="math">\operatorname{Var}(X)=p-p^2</span>; <span class="math">G_X(s)=(1-p)s^0+ps^1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Toda indicadora <span class="math">\mathbf 1_A</span> es una Bernoulli con <span class="math">p=P(A)</span>. Un dado da <span class="math">E(X)=3{,}5</span> y <span class="math">\operatorname{Var}(X)=35/12</span>.</p></div><div class="enunciado enunciado-observacion" id="prob08-cartera"><p class="enunciado-t"><b>Observación 8.3</b> <span class="nombre">(La cartera)</span></p><p>El siniestro de la póliza <span class="math">i</span> en un mes es la indicadora <span class="math">I_i=\mathbf 1_{A_i}\sim\text{Ber}(0{,}02)</span> del <a href="01-naturaleza-de-la-probabilidad.html">cap. 1</a>, con media <span class="math">0{,}02</span> y varianza <span class="math">0{,}0196</span>, y las 200 pólizas se suponen independientes. Este capítulo le da su ley al número de siniestros del mes, <span class="math">N=I_1+\dots+I_{200}</span>.</p></div></section>
+<section><h2>Binomial: n ensayos independientes</h2><div class="prose"><p>Repite <span class="math">n</span> veces, de manera independiente, un ensayo de Bernoulli con la misma probabilidad de éxito <span class="math">p</span>, y cuenta los éxitos.</p></div><div class="enunciado enunciado-definicion" id="prob08-binomial"><p class="enunciado-t"><b>Definición 8.4</b> <span class="nombre">(distribución binomial)</span></p><p><span class="math">X</span> tiene <b>distribución binomial</b> (<i>binomial distribution</i>) con parámetros <span class="math">n\ge1</span> y <span class="math">p\in[0,1]</span>, <span class="math">X\sim\text{Bin}(n,p)</span>, si</p><div class="math-display" id="eq:prob08-bin">P(X=k)=\binom nk p^k(1-p)^{n-k},\qquad k=0,1,\dots,n.\tag{8.1}</div></div><div class="enunciado enunciado-proposicion" id="prob08-bin-mec"><p class="enunciado-t"><b>Proposición 8.5</b> <span class="nombre">(la binomial cuenta éxitos en ensayos independientes)</span></p><p>Si <span class="math">I_1,\dots,I_n</span> son ensayos de Bernoulli independientes con probabilidad <span class="math">p</span>, entonces <span class="math">X=I_1+\dots+I_n\sim\text{Bin}(n,p)</span>. Además <span class="math">G_X(s)=(1-p+ps)^n</span>, <span class="math">E(X)=np</span> y <span class="math">\operatorname{Var}(X)=np(1-p)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob08-bin-mec">Proposición 8.5</a></summary><p>Cada sucesión de resultados con exactamente <span class="math">k</span> éxitos tiene, por la independencia (<a href="04-probabilidad-condicional.html">cap. 4</a>), probabilidad <span class="math">p^k(1-p)^{n-k}</span>, y hay <span class="math">\binom nk</span> sucesiones así: las maneras de elegir qué <span class="math">k</span> ensayos son éxitos (<a href="https://aaramirez.github.io/matematicas-discretas/02-conteo.html" target="_blank" rel="noopener">Matemáticas discretas, cap. 2</a>). Como son incompatibles, se suman y sale <a class="ref" href="#eq:prob08-bin">(8.1)</a>; por el teorema del binomio, las masas suman <span class="math">(p+1-p)^n=1</span>. La generatriz sale de la propiedad (d) de la generatriz de probabilidades del <a href="07-esperanza-y-momentos.html">cap. 7</a>: el producto de <span class="math">n</span> factores <span class="math">1-p+ps</span>. Derivando, <span class="math">G'(1)=np</span> y <span class="math">G''(1)=n(n-1)p^2</span>, así que <span class="math">\operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np(1-p)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Árbol de tres ensayos independientes con probabilidad de éxito p y de fracaso q igual a 1 menos p. Las ocho hojas, de ÉÉÉ a FFF, llevan su número de éxitos y su probabilidad, p a la k por q a la 3 menos k. Las tres hojas con dos éxitos suman 3 p cuadrado q: el coeficiente binomial cuenta las ramas.">
+<circle cx="40.0" cy="180.0" r="5" style="fill:var(--ink);stroke:none"/>
+<path d="M40.0 180.0 L210.0 100.0" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none"/>
+<text x="125.0" y="134.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">p</text>
+<circle cx="210.0" cy="100.0" r="4" style="fill:var(--good);stroke:none"/>
+<path d="M210.0 100.0 L380.0 60.0" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none"/>
+<circle cx="380.0" cy="60.0" r="4" style="fill:var(--good);stroke:none"/>
+<path d="M380.0 60.0 L520.0 40.0" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none"/>
+<path d="M380.0 60.0 L520.0 80.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none"/>
+<path d="M210.0 100.0 L380.0 140.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none"/>
+<circle cx="380.0" cy="140.0" r="4" style="fill:var(--warm);stroke:none"/>
+<path d="M380.0 140.0 L520.0 120.0" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none"/>
+<path d="M380.0 140.0 L520.0 160.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none"/>
+<path d="M40.0 180.0 L210.0 260.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none"/>
+<text x="125.0" y="214.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">q</text>
+<circle cx="210.0" cy="260.0" r="4" style="fill:var(--warm);stroke:none"/>
+<path d="M210.0 260.0 L380.0 220.0" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none"/>
+<circle cx="380.0" cy="220.0" r="4" style="fill:var(--good);stroke:none"/>
+<path d="M380.0 220.0 L520.0 200.0" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none"/>
+<path d="M380.0 220.0 L520.0 240.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none"/>
+<path d="M210.0 260.0 L380.0 300.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none"/>
+<circle cx="380.0" cy="300.0" r="4" style="fill:var(--warm);stroke:none"/>
+<path d="M380.0 300.0 L520.0 280.0" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none"/>
+<path d="M380.0 300.0 L520.0 320.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none"/>
+<text x="530.0" y="45.0" class="t t-s t-b t-mono" text-anchor="start">ÉÉÉ</text>
+<text x="580.0" y="45.0" class="t t-s" text-anchor="start">k = 3</text>
+<text x="640.0" y="45.0" class="t t-s t-mono" text-anchor="start">p³</text>
+<text x="530.0" y="85.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--accent)">ÉÉF</text>
+<text x="580.0" y="85.0" class="t t-s" text-anchor="start">k = 2</text>
+<text x="640.0" y="85.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">p²q</text>
+<text x="530.0" y="125.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--accent)">ÉFÉ</text>
+<text x="580.0" y="125.0" class="t t-s" text-anchor="start">k = 2</text>
+<text x="640.0" y="125.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">p²q</text>
+<text x="530.0" y="165.0" class="t t-s t-b t-mono" text-anchor="start">ÉFF</text>
+<text x="580.0" y="165.0" class="t t-s" text-anchor="start">k = 1</text>
+<text x="640.0" y="165.0" class="t t-s t-mono" text-anchor="start">pq²</text>
+<text x="530.0" y="205.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--accent)">FÉÉ</text>
+<text x="580.0" y="205.0" class="t t-s" text-anchor="start">k = 2</text>
+<text x="640.0" y="205.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">p²q</text>
+<text x="530.0" y="245.0" class="t t-s t-b t-mono" text-anchor="start">FÉF</text>
+<text x="580.0" y="245.0" class="t t-s" text-anchor="start">k = 1</text>
+<text x="640.0" y="245.0" class="t t-s t-mono" text-anchor="start">pq²</text>
+<text x="530.0" y="285.0" class="t t-s t-b t-mono" text-anchor="start">FFÉ</text>
+<text x="580.0" y="285.0" class="t t-s" text-anchor="start">k = 1</text>
+<text x="640.0" y="285.0" class="t t-s t-mono" text-anchor="start">pq²</text>
+<text x="530.0" y="325.0" class="t t-s t-b t-mono" text-anchor="start">FFF</text>
+<text x="580.0" y="325.0" class="t t-s" text-anchor="start">k = 0</text>
+<text x="640.0" y="325.0" class="t t-s t-mono" text-anchor="start">q³</text>
+<text x="210.0" y="20.0" class="t t-s t-m" text-anchor="middle">ensayo 1</text>
+<text x="380.0" y="20.0" class="t t-s t-m" text-anchor="middle">ensayo 2</text>
+<text x="520.0" y="20.0" class="t t-s t-m" text-anchor="middle">ensayo 3</text>
+<text x="380.0" y="352.0" class="t t-s t-m" text-anchor="middle">P(X = 2) = 3 p² q: hay C(3, 2) = 3 hojas con dos éxitos (en azul)</text>
+</svg></div><figcaption><b>El árbol de tres ensayos.</b> Cada nivel es un ensayo, con rama verde de éxito (probabilidad <span class="math">p</span>) y roja de fracaso (<span class="math">q=1-p</span>). Las ocho hojas, de tres éxitos a tres fracasos, llevan su número de éxitos <span class="math">k</span> y su probabilidad <span class="math">p^kq^{3-k}</span>. Las tres hojas con dos éxitos, en azul, suman <span class="math">3p^2q</span>: el coeficiente <span class="math">\binom32=3</span> cuenta las ramas.</figcaption></figure><div class="prose"><p>La binomial crece hasta su <b>moda</b> y después decrece. El cociente entre masas consecutivas,</p><div class="math-display">\frac{P(X=k)}{P(X=k-1)}=\frac{(n-k+1)\,p}{k\,(1-p)},</div><p>es mayor que 1 exactamente cuando <span class="math">k&lt;(n+1)p</span>, así que la moda es <span class="math">\lfloor(n+1)p\rfloor</span> (y hay dos modas si <span class="math">(n+1)p</span> es entero). Con <span class="math">p&lt;1/2</span> la masa se amontona a la izquierda y la cola va a la derecha; con <span class="math">p=1/2</span> es simétrica.</p></div><figure class="fig fig-comparacion" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Tres funciones de masa binomiales con n igual a 10. Con p igual a 0,1, las barras se amontonan cerca de 0 y la cola va a la derecha; con p igual a 0,5, son simétricas alrededor de 5; con p igual a 0,8, se amontonan cerca de 8 con la cola a la izquierda. Un triángulo marca la media n p en cada una.">
+<rect x="34.3" y="80.6" width="14.4" height="149.4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="53.5" y="64.0" width="14.4" height="166.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="72.7" y="147.0" width="14.4" height="83.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="91.9" y="205.4" width="14.4" height="24.6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="111.1" y="225.2" width="14.4" height="4.8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="130.3" y="229.4" width="14.4" height="0.6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="149.5" y="229.9" width="14.4" height="0.1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="168.7" y="230.0" width="14.4" height="0.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="187.9" y="230.0" width="14.4" height="0.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="207.1" y="230.0" width="14.4" height="0.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="226.3" y="230.0" width="14.4" height="0.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<path d="M60.7 233.0 L53.7 244.0 L67.7 244.0 Z" style="stroke:var(--warm);stroke-width:1;fill:var(--warm)"/>
+<path d="M30.0 230.0 L245.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M30.0 230.0 L30.0 50.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M41.5 230.0 L41.5 234.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="41.5" y="246.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M233.5 230.0 L233.5 234.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="233.5" y="246.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M26.0 230.0 L30.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="23.0" y="234.0" class="t t-s t-m" text-anchor="end">0,0</text>
+<path d="M26.0 144.3 L30.0 144.3" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="23.0" y="148.3" class="t t-s t-m" text-anchor="end">0,2</text>
+<path d="M26.0 58.6 L30.0 58.6" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="23.0" y="62.6" class="t t-s t-m" text-anchor="end">0,4</text>
+<text x="137.0" y="32.0" class="t t-b" text-anchor="middle">Bin(10; 0,1)</text>
+<text x="137.0" y="270.0" class="t t-s" text-anchor="middle">media 1, varianza 0,9</text>
+<rect x="279.3" y="229.6" width="14.4" height="0.4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="298.5" y="225.8" width="14.4" height="4.2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="317.7" y="211.2" width="14.4" height="18.8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="336.9" y="179.8" width="14.4" height="50.2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="356.1" y="142.1" width="14.4" height="87.9" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="375.3" y="124.5" width="14.4" height="105.5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="394.5" y="142.1" width="14.4" height="87.9" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="413.7" y="179.8" width="14.4" height="50.2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="432.9" y="211.2" width="14.4" height="18.8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="452.1" y="225.8" width="14.4" height="4.2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="471.3" y="229.6" width="14.4" height="0.4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<path d="M382.5 233.0 L375.5 244.0 L389.5 244.0 Z" style="stroke:var(--warm);stroke-width:1;fill:var(--warm)"/>
+<path d="M275.0 230.0 L490.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M275.0 230.0 L275.0 50.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M286.5 230.0 L286.5 234.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="286.5" y="246.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M478.5 230.0 L478.5 234.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="478.5" y="246.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="382.0" y="32.0" class="t t-b" text-anchor="middle">Bin(10; 0,5)</text>
+<text x="382.0" y="270.0" class="t t-s" text-anchor="middle">media 5, varianza 2,5</text>
+<rect x="524.3" y="230.0" width="14.4" height="0.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="543.5" y="230.0" width="14.4" height="0.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="562.7" y="230.0" width="14.4" height="0.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="581.9" y="229.7" width="14.4" height="0.3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="601.1" y="227.6" width="14.4" height="2.4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="620.3" y="218.7" width="14.4" height="11.3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="639.5" y="192.3" width="14.4" height="37.7" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="658.7" y="143.7" width="14.4" height="86.3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="677.9" y="100.6" width="14.4" height="129.4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="697.1" y="115.0" width="14.4" height="115.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="716.3" y="184.0" width="14.4" height="46.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<path d="M685.1 233.0 L678.1 244.0 L692.1 244.0 Z" style="stroke:var(--warm);stroke-width:1;fill:var(--warm)"/>
+<path d="M520.0 230.0 L735.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M520.0 230.0 L520.0 50.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M531.5 230.0 L531.5 234.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="531.5" y="246.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M723.5 230.0 L723.5 234.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="723.5" y="246.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="627.0" y="32.0" class="t t-b" text-anchor="middle">Bin(10; 0,8)</text>
+<text x="627.0" y="270.0" class="t t-s" text-anchor="middle">media 8, varianza 1,6</text>
+<text x="380.0" y="294.0" class="t t-s t-m" text-anchor="middle">el triángulo marca la media np</text>
+</svg></div><figcaption><b>Tres binomiales con <span class="math">n=10</span>.</b> Con <span class="math">p=0{,}1</span> la masa se amontona en 0 y 1, con la cola a la derecha; con <span class="math">p=0{,}5</span> es simétrica alrededor de 5; con <span class="math">p=0{,}8</span> se amontona en 8, con la cola a la izquierda. Un triángulo marca la media <span class="math">np</span>, y debajo de cada panel van la media y la varianza <span class="math">np(1-p)</span>, que es máxima en <span class="math">p=1/2</span>.</figcaption></figure></section>
+<section><h2>Hipergeométrica: extraer sin reemplazo, y su límite binomial</h2><div class="prose"><p>El <a href="03-espacios-probabilizados.html">cap. 3</a> contó las muestras de una urna sin reemplazo y construyó el espacio de probabilidad de la hipergeométrica. Aquí se la trata como variable.</p></div><div class="enunciado enunciado-definicion" id="prob08-hiper"><p class="enunciado-t"><b>Definición 8.6</b> <span class="nombre">(distribución hipergeométrica)</span></p><p>De una población de <span class="math">N</span> objetos, <span class="math">K</span> de ellos marcados, se extrae una muestra de <span class="math">n</span> sin reemplazo, con todas las muestras igual de probables. El número <span class="math">X</span> de marcados en la muestra tiene <b>distribución hipergeométrica</b> (<i>hypergeometric distribution</i>), <span class="math">X\sim\text{Hiper}(N,K,n)</span>:</p><div class="math-display" id="eq:prob08-hiper">P(X=k)=\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn},\qquad\max(0,n-N+K)\le k\le\min(n,K).\tag{8.2}</div></div><div class="enunciado enunciado-proposicion" id="prob08-hiper-mom"><p class="enunciado-t"><b>Proposición 8.7</b> <span class="nombre">(media y varianza de la hipergeométrica)</span></p><p>Si <span class="math">X\sim\text{Hiper}(N,K,n)</span> y <span class="math">q=K/N</span>, entonces <span class="math">E(X)=nq</span> y</p><div class="math-display" id="eq:prob08-hiper-var">\operatorname{Var}(X)=nq(1-q)\,\frac{N-n}{N-1}.\tag{8.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob08-hiper-mom">Proposición 8.7</a></summary><p>Con la identidad <span class="math">k\binom Kk=K\binom{K-1}{k-1}</span> y la de Vandermonde <span class="math">\sum_j\binom aj\binom b{m-j}=\binom{a+b}m</span>,</p><div class="math-display">E(X)=\frac{K}{\binom Nn}\sum_k\binom{K-1}{k-1}\binom{N-K}{n-k}=\frac{K\binom{N-1}{n-1}}{\binom Nn}=\frac{nK}N.</div><p>Del mismo modo, con <span class="math">k(k-1)\binom Kk=K(K-1)\binom{K-2}{k-2}</span>, <span class="math">E[X(X-1)]=\dfrac{K(K-1)\binom{N-2}{n-2}}{\binom Nn}=\dfrac{n(n-1)K(K-1)}{N(N-1)}</span>. Entonces <span class="math">\operatorname{Var}(X)=E[X(X-1)]+E(X)-E(X)^2</span>, y al sacar factor común <span class="math">nq</span>,</p><div class="math-display">\operatorname{Var}(X)=nq\Bigl[\frac{(n-1)(K-1)}{N-1}+1-nq\Bigr]=nq\,\frac{(n-1)(K-1)+(N-1)-nq(N-1)}{N-1}.</div><p>El numerador es <span class="math">nK-n-K+N-nqN+nq=N-n-K+nq=(N-n)(1-q)</span>, porque <span class="math">K=qN</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La media es la de la binomial <span class="math">\text{Bin}(n,q)</span>, y la varianza es la binomial multiplicada por el <b>factor de corrección por población finita</b> (<i>finite population correction</i>) <span class="math">\frac{N-n}{N-1}&lt;1</span>: sin reemplazo, cada extracción da información sobre las que siguen, y la cuenta varía menos. Si <span class="math">N</span> es grande frente a <span class="math">n</span>, sacar sin reemplazo casi no se distingue de sacar con reemplazo.</p></div><div class="enunciado enunciado-teorema" id="prob08-hiper-bin"><p class="enunciado-t"><b>Teorema 8.8</b> <span class="nombre">(límite binomial de la hipergeométrica)</span></p><p>Si <span class="math">N\to\infty</span> y <span class="math">K=K_N</span> con <span class="math">K_N/N\to q\in(0,1)</span>, con <span class="math">n</span> fijo, entonces para cada <span class="math">k</span>, <span class="math">P(X_N=k)\to\binom nk q^k(1-q)^{n-k}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob08-hiper-bin">Teorema 8.8</a></summary><p>Desarrollando los combinatorios de <a class="ref" href="#eq:prob08-hiper">(8.2)</a>,</p><div class="math-display">P(X_N=k)=\binom nk\,\frac{K(K-1)\cdots(K-k+1)\cdot(N-K)(N-K-1)\cdots(N-K-n+k+1)}{N(N-1)\cdots(N-n+1)}.</div><p>Hay <span class="math">n</span> factores arriba y <span class="math">n</span> abajo. Divide cada uno por <span class="math">N</span>: los <span class="math">k</span> primeros de arriba son <span class="math">\frac{K-j}N\to q</span>, los <span class="math">n-k</span> siguientes son <span class="math">\frac{N-K-j}N\to1-q</span>, y los de abajo, <span class="math">\frac{N-j}N\to1</span>. Como <span class="math">n</span> está fijo, el límite de un producto de <span class="math">n</span> factores es el producto de los límites. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="prob08-ej-muestra"><p class="enunciado-t"><b>Ejemplo 8.9</b> <span class="nombre">(la muestra del auditor)</span></p><p>El año pasado, 30 de las 200 pólizas tuvieron siniestro. Un auditor revisa 10 pólizas al azar sin reemplazo: el número de siniestradas es <span class="math">X\sim\text{Hiper}(200,30,10)</span>, con <span class="math">E(X)=1{,}5</span> y <span class="math">\operatorname{Var}(X)=10\cdot0{,}15\cdot0{,}85\cdot\frac{190}{199}=1{,}2173</span>. La probabilidad de que vea al menos dos es <span class="math">P(X\ge2)=0{,}4590</span> (<a href="03-espacios-probabilizados.html">cap. 3</a>). Con reemplazo sería <span class="math">\text{Bin}(10;0{,}15)</span>, con varianza <span class="math">1{,}275</span> y <span class="math">P(X\ge2)=0{,}4557</span>: con una muestra del 5 % de la población, la diferencia es de tres milésimas.</p></div><figure class="fig fig-comparacion" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="Barras pareadas de la hipergeométrica de parámetros 200, 30 y 10, muestra de 10 pólizas sin reemplazo de una cartera con 30 siniestradas, y de la binomial 10 y 0,15, con reemplazo, para k de 0 a 6. Casi coinciden. La probabilidad de al menos dos siniestradas es 0,4590 sin reemplazo y 0,4557 con reemplazo.">
+<rect x="89.8" y="134.5" width="31.0" height="115.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="175.9" y="34.8" width="31.0" height="215.2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="262.0" y="76.7" width="31.0" height="173.3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="348.1" y="170.6" width="31.0" height="79.4" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="434.2" y="227.1" width="31.0" height="22.9" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="520.4" y="245.7" width="31.0" height="4.3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="606.5" y="249.5" width="31.0" height="0.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="122.5" y="129.7" width="31.0" height="120.3" style="fill:var(--warm-soft);stroke:var(--warm-soft);stroke-width:1"/>
+<rect x="208.6" y="37.7" width="31.0" height="212.3" style="fill:var(--warm-soft);stroke:var(--warm-soft);stroke-width:1"/>
+<rect x="294.8" y="81.4" width="31.0" height="168.6" style="fill:var(--warm-soft);stroke:var(--warm-soft);stroke-width:1"/>
+<rect x="380.9" y="170.7" width="31.0" height="79.3" style="fill:var(--warm-soft);stroke:var(--warm-soft);stroke-width:1"/>
+<rect x="467.0" y="225.5" width="31.0" height="24.5" style="fill:var(--warm-soft);stroke:var(--warm-soft);stroke-width:1"/>
+<rect x="553.1" y="244.8" width="31.0" height="5.2" style="fill:var(--warm-soft);stroke:var(--warm-soft);stroke-width:1"/>
+<rect x="639.2" y="249.2" width="31.0" height="0.8" style="fill:var(--warm-soft);stroke:var(--warm-soft);stroke-width:1"/>
+<text x="105.3" y="129.5" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">0,189</text>
+<text x="138.0" y="124.7" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">0,197</text>
+<text x="191.4" y="29.8" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">0,352</text>
+<text x="224.1" y="32.7" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">0,347</text>
+<text x="277.5" y="71.7" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">0,284</text>
+<text x="310.2" y="76.4" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">0,276</text>
+<text x="363.6" y="165.6" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">0,130</text>
+<text x="396.4" y="165.7" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">0,130</text>
+<text x="449.8" y="222.1" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">0,037</text>
+<text x="482.5" y="220.5" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">0,040</text>
+<path d="M70.0 250.0 L690.0 250.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 250.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M121.7 250.0 L121.7 254.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="121.7" y="266.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M207.8 250.0 L207.8 254.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="207.8" y="266.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M293.9 250.0 L293.9 254.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="293.9" y="266.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M380.0 250.0 L380.0 254.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="380.0" y="266.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M466.1 250.0 L466.1 254.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="466.1" y="266.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M552.2 250.0 L552.2 254.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="552.2" y="266.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M638.3 250.0 L638.3 254.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="638.3" y="266.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M66.0 250.0 L70.0 250.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="254.0" class="t t-s t-m" text-anchor="end">0,0</text>
+<path d="M66.0 188.9 L70.0 188.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="192.9" class="t t-s t-m" text-anchor="end">0,1</text>
+<path d="M66.0 127.8 L70.0 127.8" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="131.8" class="t t-s t-m" text-anchor="end">0,2</text>
+<path d="M66.0 66.7 L70.0 66.7" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="70.7" class="t t-s t-m" text-anchor="end">0,3</text>
+<text x="690.0" y="282.0" class="t t-s t-m" text-anchor="end">pólizas siniestradas en la muestra</text>
+<rect x="470.0" y="40.0" width="14.0" height="14.0" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="490.0" y="52.0" class="t t-s" text-anchor="start">sin reemplazo: Hiper(200, 30, 10)</text>
+<rect x="470.0" y="62.0" width="14.0" height="14.0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="490.0" y="74.0" class="t t-s" text-anchor="start">con reemplazo: Bin(10; 0,15)</text>
+<text x="380.0" y="306.0" class="t t-s t-m" text-anchor="middle">P(X ≥ 2): 0,4590 sin reemplazo frente a 0,4557 con reemplazo; varianzas 1,217 y 1,275</text>
+</svg></div><figcaption><b>Sin reemplazo y con reemplazo, casi iguales.</b> Barras pareadas de <span class="math">\text{Hiper}(200,30,10)</span>, en azul, y de <span class="math">\text{Bin}(10;0{,}15)</span>, en naranja, para <span class="math">k=0,\dots,6</span>. En <span class="math">k=1</span>, <span class="math">0{,}352</span> y <span class="math">0{,}347</span>. Las dos dan <span class="math">P(X\ge2)</span> cerca de <span class="math">0{,}46</span>; la hipergeométrica concentra un poco más la masa cerca de la media.</figcaption></figure><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sin reemplazo y con reemplazo: sube el tamaño de la urna con la proporción fija y mira la hipergeométrica pegarse a la binomial</h3></div><p class="hint">La urna tiene <span class="math">N</span> pólizas, con una proporción fija de 15 % siniestradas, y se sacan <span class="math">n</span>. Mueve <span class="math">N</span> desde 20 hasta 5000 y el tamaño de la muestra. Las barras de la hipergeométrica y de la binomial se superponen cada vez más, y la lectura da <span class="math">P(X\ge2)</span> con cada modelo, las dos varianzas con el factor <span class="math">\frac{N-n}{N-1}</span> y la distancia en variación total. «Simular» saca 1000 muestras sin reemplazo con semilla 2026 y compara la frecuencia de <span class="math">X\ge2</span>.</p><style>
+[id="08-lab-3"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Pólizas en la urna N = <output id="p8c-N-o"></output><input id="p8c-N" type="range" min="0" max="9" step="1" value="4"></label>
+  <label class="ctl">Tamaño de la muestra n = <output id="p8c-n-o"></output><input id="p8c-n" type="range" min="1" max="20" step="1" value="10"></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="p8c-sim">Simular 1000 muestras</button><button type="button" id="p8c-sem">Otra semilla</button></div>
+<canvas id="p8c-cv" role="img" aria-label="Barras pareadas de la hipergeométrica, sin reemplazo, y de la binomial, con reemplazo, del número de pólizas siniestradas en la muestra, con la proporción de siniestradas fija en 15 por ciento. Al crecer la urna, las barras se superponen."></canvas>
+<p class="hint">La proporción de siniestradas es siempre 15 %: K = 0,15·N redondeado. Con N = 200, K = 30 y n = 10 es la muestra del auditor.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>sin reemplazo: Hiper(N, K, n)</span><span><i style="background:var(--warm)"></i>con reemplazo: Bin(n; K/N)</span><span><i style="background:var(--muted)"></i>1000 muestras simuladas</span></div>
+<div class="readout texto" id="p8c-out" aria-live="polite"></div></div></section>
+<section><h2>Geométrica desde cero y desde uno, y la falta de memoria</h2><div class="prose"><p>Repite ensayos de Bernoulli independientes hasta el primer éxito.</p></div><div class="enunciado enunciado-definicion" id="prob08-geo"><p class="enunciado-t"><b>Definición 8.10</b> <span class="nombre">(distribución geométrica)</span></p><p>El número <span class="math">X</span> de <b>ensayos</b> hasta el primer éxito, contando el del éxito, tiene <b>distribución geométrica</b> (<i>geometric distribution</i>) desde uno, <span class="math">X\sim\text{Geo}(p)</span>:</p><div class="math-display" id="eq:prob08-geo">P(X=k)=(1-p)^{k-1}p,\qquad k=1,2,\dots,\qquad\text{y}\qquad P(X&gt;k)=(1-p)^k.\tag{8.4}</div><p>El número de <b>fracasos</b> antes del primer éxito, <span class="math">Y=X-1</span>, es la geométrica desde cero: <span class="math">P(Y=k)=(1-p)^kp</span> para <span class="math">k=0,1,\dots</span></p></div><div class="prose"><p><span class="math">P(X&gt;k)</span> es la probabilidad de que los primeros <span class="math">k</span> ensayos sean fracasos. La <a class="ref" href="07-esperanza-y-momentos.html#prob07-colas">Proposición 7.6</a> del cap. 7 da <span class="math">E(X)=\sum_{k\ge1}P(X\ge k)=\sum_{k\ge0}(1-p)^k=1/p</span>, y la generatriz es <span class="math">G_X(s)=\sum_kp(1-p)^{k-1}s^k=\frac{ps}{1-(1-p)s}</span> para <span class="math">|s|&lt;\frac1{1-p}</span>. Derivando, <span class="math">\operatorname{Var}(X)=\frac{1-p}{p^2}</span>. La versión desde cero tiene media <span class="math">\frac{1-p}p</span>, la misma varianza y <span class="math">G_Y(s)=\frac{p}{1-(1-p)s}</span>.</p></div><div class="enunciado enunciado-teorema" id="prob08-memoria"><p class="enunciado-t"><b>Teorema 8.11</b> <span class="nombre">(la geométrica es la única sin memoria)</span></p><p>Sea <span class="math">X</span> una variable con valores en <span class="math">\{1,2,\dots\}</span>. Son equivalentes:</p><p>(a) <span class="math">P(X&gt;m+n)=P(X&gt;m)\,P(X&gt;n)</span> para todos <span class="math">m,n\ge0</span>; si <span class="math">P(X&gt;m)&gt;0</span>, es decir, <span class="math">P(X&gt;m+n\mid X&gt;m)=P(X&gt;n)</span>;</p><p>(b) <span class="math">X\sim\text{Geo}(p)</span> para algún <span class="math">p\in(0,1]</span>.</p></div><div class="prose"><p>La idea: (a) dice que la función <span class="math">g(n)=P(X&gt;n)</span> convierte sumas en productos, y las únicas funciones así en los enteros son las potencias.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob08-memoria">Teorema 8.11</a></summary><p>(b) ⇒ (a): por <a class="ref" href="#eq:prob08-geo">(8.4)</a>, <span class="math">(1-p)^{m+n}=(1-p)^m(1-p)^n</span>.</p><p>(a) ⇒ (b): sea <span class="math">g(n)=P(X&gt;n)</span>, con <span class="math">g(0)=1</span> porque <span class="math">X\ge1</span>. Sea <span class="math">q=g(1)</span>. Por (a) con <span class="math">m=1</span> e inducción, <span class="math">g(n+1)=g(n)\,q</span>, así que <span class="math">g(n)=q^n</span> para todo <span class="math">n</span>. Como <span class="math">\{X&gt;n\}</span> decrece hacia el vacío, la continuidad de la probabilidad del <a href="02-axiomas-y-sigma-algebras.html">cap. 2</a> da <span class="math">g(n)\to0</span>, de modo que <span class="math">q&lt;1</span>. Con <span class="math">p=1-q\in(0,1]</span>, <span class="math">P(X=k)=g(k-1)-g(k)=q^{k-1}(1-q)=(1-p)^{k-1}p</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Haber esperado <span class="math">m</span> ensayos sin éxito no acerca el éxito: lo que falta tiene la misma ley que al principio. El <a href="09-modelos-continuos.html">cap. 9</a> demuestra lo mismo para la exponencial en tiempo continuo.</p></div><div class="enunciado enunciado-ejemplo" id="prob08-ej-espera"><p class="enunciado-t"><b>Ejemplo 8.12</b> <span class="nombre">(el primer siniestro de una póliza)</span></p><p>Los meses hasta el primer siniestro de una póliza son <span class="math">X\sim\text{Geo}(0{,}02)</span>: media <span class="math">1/0{,}02=50</span> meses y varianza <span class="math">0{,}98/0{,}02^2=2450</span>. La probabilidad de pasar un año sin siniestros es <span class="math">P(X&gt;12)=0{,}98^{12}=0{,}7847</span>. Y una póliza que ya pasó un año limpio tiene, para el año siguiente, la misma probabilidad <span class="math">0{,}7847</span>: en este modelo, la antigüedad sin siniestros no premia ni castiga. Las bonificaciones por buen historial de los seguros reales suponen lo contrario: que el riesgo cambia de una póliza a otra.</p></div><figure class="fig fig-esquema" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Falta de memoria de la geométrica con p igual a 0,2. Arriba, las masas de 1 a 15; las de k hasta 4 en gris, las de k mayor que 4 en azul. Abajo, esas barras azules corridas 4 lugares a la izquierda y divididas por P de X mayor que 4, igual a 0,4096: quedan exactamente las barras de la geométrica original.">
+<defs><marker id="p08d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="84.1" y="40.9" width="28.2" height="109.1" style="fill:var(--line);stroke:var(--line);stroke-width:1"/>
+<rect x="124.4" y="62.7" width="28.2" height="87.3" style="fill:var(--line);stroke:var(--line);stroke-width:1"/>
+<rect x="164.6" y="80.2" width="28.2" height="69.8" style="fill:var(--line);stroke:var(--line);stroke-width:1"/>
+<rect x="204.9" y="94.1" width="28.2" height="55.9" style="fill:var(--line);stroke:var(--line);stroke-width:1"/>
+<rect x="245.1" y="105.3" width="28.2" height="44.7" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="285.4" y="114.3" width="28.2" height="35.7" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="325.6" y="121.4" width="28.2" height="28.6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="365.9" y="127.1" width="28.2" height="22.9" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="406.2" y="131.7" width="28.2" height="18.3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="446.4" y="135.4" width="28.2" height="14.6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="486.7" y="138.3" width="28.2" height="11.7" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="526.9" y="140.6" width="28.2" height="9.4" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="567.2" y="142.5" width="28.2" height="7.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="607.5" y="144.0" width="28.2" height="6.0" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="647.7" y="145.2" width="28.2" height="4.8" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<path d="M70.0 150.0 L690.0 150.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 150.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M98.2 150.0 L98.2 154.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="98.2" y="166.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M219.0 150.0 L219.0 154.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="219.0" y="166.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M259.2 150.0 L259.2 154.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="259.2" y="166.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M460.5 150.0 L460.5 154.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="460.5" y="166.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M661.8 150.0 L661.8 154.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="661.8" y="166.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M66.0 150.0 L70.0 150.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="154.0" class="t t-s t-m" text-anchor="end">0,0</text>
+<path d="M66.0 40.9 L70.0 40.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="44.9" class="t t-s t-m" text-anchor="end">0,2</text>
+<text x="690.0" y="182.0" class="t t-s t-m" text-anchor="end">k</text>
+<text x="460.5" y="48.0" class="t t-s t-b" text-anchor="middle">masas de X ~ Geo(0,2); las de X &gt; 4 en azul</text>
+<rect x="84.1" y="215.9" width="28.2" height="109.1" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="93.1" y="215.9" width="10.1" height="109.1" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="124.4" y="237.7" width="28.2" height="87.3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="133.4" y="237.7" width="10.1" height="87.3" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="164.6" y="255.2" width="28.2" height="69.8" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="173.7" y="255.2" width="10.1" height="69.8" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="204.9" y="269.1" width="28.2" height="55.9" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="213.9" y="269.1" width="10.1" height="55.9" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="245.1" y="280.3" width="28.2" height="44.7" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="254.2" y="280.3" width="10.1" height="44.7" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="285.4" y="289.3" width="28.2" height="35.7" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="294.4" y="289.3" width="10.1" height="35.7" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="325.6" y="296.4" width="28.2" height="28.6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="334.7" y="296.4" width="10.1" height="28.6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="365.9" y="302.1" width="28.2" height="22.9" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="375.0" y="302.1" width="10.1" height="22.9" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="406.2" y="306.7" width="28.2" height="18.3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="415.2" y="306.7" width="10.1" height="18.3" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="446.4" y="310.4" width="28.2" height="14.6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="455.5" y="310.4" width="10.1" height="14.6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<rect x="486.7" y="313.3" width="28.2" height="11.7" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="495.7" y="313.3" width="10.1" height="11.7" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<path d="M70.0 325.0 L690.0 325.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 325.0 L70.0 205.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M98.2 325.0 L98.2 329.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="98.2" y="341.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M259.2 325.0 L259.2 329.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="259.2" y="341.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M460.5 325.0 L460.5 329.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="460.5" y="341.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M661.8 325.0 L661.8 329.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="661.8" y="341.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M66.0 325.0 L70.0 325.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="329.0" class="t t-s t-m" text-anchor="end">0,0</text>
+<path d="M66.0 215.9 L70.0 215.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="219.9" class="t t-s t-m" text-anchor="end">0,2</text>
+<text x="690.0" y="357.0" class="t t-s t-m" text-anchor="end">j</text>
+<text x="460.5" y="222.0" class="t t-s t-b" text-anchor="middle">P(X = 4 + j | X &gt; 4) en azul; Geo(0,2) en naranja: iguales</text>
+<path d="M339.7 176.0 L178.7 208.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#p08d6-muted)"/>
+<text x="355.8" y="198.0" class="t t-s" text-anchor="start">correr 4 y dividir por P(X &gt; 4) = 0,4096</text>
+<text x="380.0" y="372.0" class="t t-s t-m" text-anchor="middle">haber esperado 4 ensayos sin éxito no cambia la ley de lo que falta</text>
+</svg></div><figcaption><b>La falta de memoria, en barras.</b> Arriba, las masas de <span class="math">\text{Geo}(0{,}2)</span> de 1 a 15, en gris las de <span class="math">k\le4</span> y en azul las de <span class="math">k&gt;4</span>. Abajo, las barras azules corridas 4 lugares y divididas por <span class="math">P(X&gt;4)=0{,}8^4=0{,}4096</span>, con las de la geométrica original encima, en naranja: coinciden.</figcaption></figure><div class="lab" id="08-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La falta de memoria: ya llevas k fracasos; mueve k y mira que la distribución de los que faltan es la misma geométrica</h3></div><p class="hint">Elige el modelo de espera (geométrica, uniforme en <span class="math">\{1,\dots,20\}</span> o binomial más uno) y mueve <span class="math">p</span> y <span class="math">k</span>. La página simula 100 000 esperas con semilla 2026, se queda con las que superan <span class="math">k</span> y grafica cuántos ensayos más hicieron falta, junto con la ley original. Con la geométrica, las dos coinciden para todo <span class="math">k</span>; con los otros modelos, la ley de lo que falta cambia con <span class="math">k</span>. La lectura da la distancia en variación total entre las dos.</p><style>
+[id="08-lab-4"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Modelo de la espera X
+    <select id="p8d-m">
+      <option value="geo" selected>Geométrica, Geo(p)</option>
+      <option value="uni">Uniforme en {1, …, 20}</option>
+      <option value="bin">1 + Bin(20, p)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">p = <output id="p8d-p-o"></output><input id="p8d-p" type="range" min="0.05" max="0.6" step="0.01" value="0.2"></label>
+  <label class="ctl">Fracasos ya ocurridos k = <output id="p8d-k-o"></output><input id="p8d-k" type="range" min="0" max="15" step="1" value="4"></label>
+</div>
+<div class="btns"><button type="button" id="p8d-sem">Otra semilla</button></div>
+<canvas id="p8d-cv" role="img" aria-label="Arriba, la ley original de la espera X. Abajo, entre las esperas simuladas que superan k, el histograma de cuántos ensayos más hicieron falta, X menos k, junto con las barras de la ley original. Con la geométrica coinciden; con los otros modelos no."></canvas>
+<p class="hint">Se simulan 100 000 esperas con semilla. Abajo solo cuentan las que superaron k: para ellas, X − k es lo que todavía falta.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>ley original P(X = j)</span><span><i style="background:var(--muted)"></i>simulado P(X − k = j | X &gt; k)</span><span><i style="background:var(--warm)"></i>exacto P(X − k = j | X &gt; k)</span></div>
+<div class="readout texto" id="p8d-out" aria-live="polite"></div></div></section>
+<section><h2>Binomial negativa desde cero y desde r</h2><div class="prose"><p>Repite ensayos hasta el <span class="math">r</span>-ésimo éxito.</p></div><div class="enunciado enunciado-definicion" id="prob08-binneg"><p class="enunciado-t"><b>Definición 8.13</b> <span class="nombre">(distribución binomial negativa)</span></p><p>El número <span class="math">Y</span> de fracasos antes del <span class="math">r</span>-ésimo éxito, en ensayos de Bernoulli independientes con probabilidad <span class="math">p</span>, tiene <b>distribución binomial negativa</b> (<i>negative binomial distribution</i>), <span class="math">Y\sim\text{BinNeg}(r,p)</span>:</p><div class="math-display" id="eq:prob08-binneg">P(Y=k)=\binom{k+r-1}{k}p^r(1-p)^k,\qquad k=0,1,2,\dots\tag{8.5}</div><p>El número total de ensayos, <span class="math">T=Y+r</span>, es la versión desde <span class="math">r</span>: <span class="math">P(T=n)=\binom{n-1}{r-1}p^r(1-p)^{n-r}</span> para <span class="math">n\ge r</span>.</p></div><div class="prose"><p>La fórmula sale del mecanismo: <span class="math">Y=k</span> quiere decir que el ensayo <span class="math">k+r</span> es un éxito y que en los <span class="math">k+r-1</span> anteriores hay <span class="math">r-1</span> éxitos y <span class="math">k</span> fracasos, en cualquier orden. El nombre viene de que <span class="math">\binom{k+r-1}k=(-1)^k\binom{-r}k</span>, así que las masas son los términos del desarrollo binomial de <span class="math">p^r\bigl(1-(1-p)\bigr)^{-r}=1</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 260" role="img" aria-label="Una fila de nueve ensayos: F, F, É, F, F, F, É, F, É. El tercer éxito llega en el ensayo 9. Contados desde cero, hubo 6 fracasos antes del tercer éxito: la binomial negativa desde cero vale 6. Contados desde r, se usaron 9 ensayos: la versión desde r vale 9. El último ensayo es siempre un éxito y los otros dos éxitos se reparten en los 8 anteriores.">
+<rect x="60.0" y="60.0" width="56.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="88.0" y="95.0" class="t t-b" text-anchor="middle">F</text>
+<text x="88.0" y="50.0" class="t t-s t-m" text-anchor="middle">1</text>
+<rect x="132.0" y="60.0" width="56.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="160.0" y="95.0" class="t t-b" text-anchor="middle">F</text>
+<text x="160.0" y="50.0" class="t t-s t-m" text-anchor="middle">2</text>
+<rect x="204.0" y="60.0" width="56.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="232.0" y="95.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">É</text>
+<text x="232.0" y="50.0" class="t t-s t-m" text-anchor="middle">3</text>
+<rect x="276.0" y="60.0" width="56.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="304.0" y="95.0" class="t t-b" text-anchor="middle">F</text>
+<text x="304.0" y="50.0" class="t t-s t-m" text-anchor="middle">4</text>
+<rect x="348.0" y="60.0" width="56.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="376.0" y="95.0" class="t t-b" text-anchor="middle">F</text>
+<text x="376.0" y="50.0" class="t t-s t-m" text-anchor="middle">5</text>
+<rect x="420.0" y="60.0" width="56.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="448.0" y="95.0" class="t t-b" text-anchor="middle">F</text>
+<text x="448.0" y="50.0" class="t t-s t-m" text-anchor="middle">6</text>
+<rect x="492.0" y="60.0" width="56.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="520.0" y="95.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">É</text>
+<text x="520.0" y="50.0" class="t t-s t-m" text-anchor="middle">7</text>
+<rect x="564.0" y="60.0" width="56.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="592.0" y="95.0" class="t t-b" text-anchor="middle">F</text>
+<text x="592.0" y="50.0" class="t t-s t-m" text-anchor="middle">8</text>
+<rect x="636.0" y="60.0" width="56.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="664.0" y="95.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">É</text>
+<text x="664.0" y="50.0" class="t t-s t-m" text-anchor="middle">9</text>
+<text x="664.0" y="136.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">éxito r = 3</text>
+<path d="M60 150 L60 160 L620 160 L620 150" style="stroke:var(--accent);stroke-width:1.6;fill:none"/>
+<text x="340.0" y="180.0" class="t t-s" text-anchor="middle">los primeros 8 ensayos: 2 éxitos y 6 fracasos, en cualquier orden: C(8, 2) maneras</text>
+<text x="200.0" y="220.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">desde cero: Y = 6 fracasos</text>
+<text x="560.0" y="220.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">desde r: T = Y + r = 9 ensayos</text>
+<text x="380.0" y="250.0" class="t t-s t-mono" text-anchor="middle">P(Y = 6) = C(8, 6) p³ (1 − p)⁶</text>
+</svg></div><figcaption><b>Contar desde cero o desde <span class="math">r</span>.</b> Una fila de nueve ensayos, F F É F F F É F É, con el tercer éxito en el ensayo 9. Desde cero, <span class="math">Y=6</span> fracasos; desde <span class="math">r</span>, <span class="math">T=9</span> ensayos. El último ensayo es siempre un éxito, y los otros dos éxitos se reparten entre los 8 anteriores de <span class="math">\binom82</span> maneras.</figcaption></figure><div class="enunciado enunciado-proposicion" id="prob08-binneg-mom"><p class="enunciado-t"><b>Proposición 8.14</b> <span class="nombre">(la binomial negativa como suma de geométricas)</span></p><p><span class="math">Y\sim\text{BinNeg}(r,p)</span> tiene la ley de la suma de <span class="math">r</span> geométricas desde cero independientes. Por lo tanto <span class="math">G_Y(s)=\Bigl(\dfrac{p}{1-(1-p)s}\Bigr)^r</span>, <span class="math">E(Y)=\dfrac{r(1-p)}p</span> y <span class="math">\operatorname{Var}(Y)=\dfrac{r(1-p)}{p^2}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob08-binneg-mom">Proposición 8.14</a></summary><p>Los fracasos antes del primer éxito, los que hay entre el primero y el segundo, y así hasta el <span class="math">r</span>-ésimo, son <span class="math">r</span> bloques de ensayos disjuntos; por la independencia de los ensayos, son geométricas desde cero independientes, y su suma es <span class="math">Y</span>. La generatriz es el producto de las <span class="math">r</span> generatrices <span class="math">G(s)=\frac p{1-(1-p)s}</span> (<a href="07-esperanza-y-momentos.html">cap. 7</a>). Con <span class="math">G_Y=G^r</span> y <span class="math">G(1)=1</span>, <span class="math">G_Y'(1)=rG'(1)</span> y <span class="math">G_Y''(1)=r(r-1)G'(1)^2+rG''(1)</span>, así que <span class="math">G_Y''(1)+G_Y'(1)-G_Y'(1)^2=r\bigl[G''(1)+G'(1)-G'(1)^2\bigr]</span>: la media y la varianza son <span class="math">r</span> veces las de la geométrica desde cero, <span class="math">\frac{1-p}p</span> y <span class="math">\frac{1-p}{p^2}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="prob08-ej-auditor"><p class="enunciado-t"><b>Ejemplo 8.15</b> <span class="nombre">(buscar tres fraudes)</span></p><p>El 5 % de los reclamos es fraudulento (<a href="04-probabilidad-condicional.html">cap. 4</a>). Una auditora revisa reclamos al azar hasta encontrar 3 fraudes. Los reclamos honestos que revisa en el camino son <span class="math">Y\sim\text{BinNeg}(3;0{,}05)</span>, con media <span class="math">3\cdot0{,}95/0{,}05=57</span> y varianza <span class="math">3\cdot0{,}95/0{,}05^2=1140</span> (desviación típica <span class="math">33{,}8</span>); en total revisa en promedio <span class="math">T=60</span> reclamos.</p></div><div class="prose"><p>La binomial negativa tiene varianza mayor que su media: <span class="math">\operatorname{Var}(Y)=E(Y)+E(Y)^2/r</span>. Por eso, con <span class="math">r</span> real positivo (con <span class="math">\Gamma</span> en lugar del combinatorio), es el modelo habitual de conteos más dispersos que la Poisson, como los reclamos de una cartera heterogénea.</p></div></section>
+<section><h2>Poisson y el teorema de aproximación de la binomial, demostrado</h2><div class="enunciado enunciado-definicion" id="prob08-poisson"><p class="enunciado-t"><b>Definición 8.16</b> <span class="nombre">(distribución de Poisson)</span></p><p><span class="math">X</span> tiene <b>distribución de Poisson</b> (<i>Poisson distribution</i>) con parámetro <span class="math">\lambda&gt;0</span>, <span class="math">X\sim\text{Poi}(\lambda)</span>, si</p><div class="math-display" id="eq:prob08-poi">P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\qquad k=0,1,2,\dots\tag{8.6}</div></div><div class="prose"><p>Las masas suman 1 por la serie de <span class="math">e^\lambda</span> (<a href="https://aaramirez.github.io/mate-sucesiones-y-series/10-series-de-taylor.html" target="_blank" rel="noopener">Sucesiones y series, cap. 10</a>). La generatriz es <span class="math">G_X(s)=e^{-\lambda}\sum_k(\lambda s)^k/k!=e^{\lambda(s-1)}</span>, y derivando, <span class="math">E(X)=\lambda</span> y <span class="math">E[X(X-1)]=\lambda^2</span>, así que <span class="math">\operatorname{Var}(X)=\lambda</span>: la media y la varianza coinciden.</p><p>¿De dónde sale este modelo? De muchos ensayos, cada uno con probabilidad chica de éxito. Siméon-Denis Poisson lo dedujo así en 1837, y Ladislaus Bortkiewicz lo popularizó en 1898 como la «ley de los números pequeños», con las muertes por coces de caballo en el ejército prusiano.</p></div><div class="enunciado enunciado-teorema" id="prob08-aprox-poisson"><p class="enunciado-t"><b>Teorema 8.17</b> <span class="nombre">(aproximación de Poisson a la binomial)</span></p><p>Si <span class="math">n\to\infty</span> y <span class="math">p_n\in(0,1)</span> cumple <span class="math">np_n\to\lambda&gt;0</span>, entonces para cada <span class="math">k\ge0</span></p><div class="math-display" id="eq:prob08-limite">\binom nk p_n^k(1-p_n)^{n-k}\longrightarrow e^{-\lambda}\frac{\lambda^k}{k!}.\tag{8.7}</div></div><div class="prose"><p>La idea: con <span class="math">k</span> fijo, los <span class="math">k</span> éxitos se pueden elegir de unas <span class="math">n^k/k!</span> maneras, cada una con probabilidad <span class="math">p_n^k\approx(\lambda/n)^k</span>, y la probabilidad de que los demás ensayos fallen, <span class="math">(1-\lambda/n)^n</span>, tiende a <span class="math">e^{-\lambda}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob08-aprox-poisson">Teorema 8.17</a></summary><p>Escribe la masa binomial como un producto de cuatro factores:</p><div class="math-display">\binom nk p_n^k(1-p_n)^{n-k}=\frac{n(n-1)\cdots(n-k+1)}{n^k}\cdot\frac{(np_n)^k}{k!}\cdot(1-p_n)^n\cdot(1-p_n)^{-k}.</div><p>El primer factor es el producto de los <span class="math">k</span> números <span class="math">1-j/n</span>, con <span class="math">j&lt;k</span>; como <span class="math">k</span> está fijo, tiende a 1. El segundo tiende a <span class="math">\lambda^k/k!</span> por hipótesis. El cuarto tiende a 1 porque <span class="math">p_n\to0</span> (ya que <span class="math">p_n=np_n/n</span> y <span class="math">np_n</span> está acotada). Para el tercero, <span class="math">(1-p_n)^n=\exp\bigl(n\log(1-p_n)\bigr)</span>. Para <span class="math">0&lt;x\le1/2</span>, la serie de Taylor de <span class="math">\log(1-x)</span> da <span class="math">-x-x^2\le\log(1-x)\le-x</span>, así que, cuando <span class="math">p_n\le1/2</span>,</p><div class="math-display">-np_n-np_n^2\le n\log(1-p_n)\le-np_n.</div><p>Como <span class="math">np_n\to\lambda</span> y <span class="math">np_n^2=(np_n)^2/n\to0</span>, los dos extremos tienden a <span class="math">-\lambda</span>, y por la continuidad de la exponencial el tercer factor tiende a <span class="math">e^{-\lambda}</span>. El límite del producto es el producto de los límites. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Esquema de la demostración de la aproximación de Poisson. La masa binomial con p n igual a lambda sobre n, aproximadamente, se escribe como el producto de cuatro factores: n por n menos 1 hasta n menos k más 1 sobre n a la k, que tiende a 1; n p n a la k sobre k factorial, que tiende a lambda a la k sobre k factorial; 1 menos p n a la n, que tiende a e a la menos lambda; y 1 menos p n a la menos k, que tiende a 1. El producto tiende a la masa de Poisson.">
+<defs><marker id="p08d10-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="180.0" y="14.0" width="400.0" height="46.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="43.0" class="t t-b" text-anchor="middle">C(n, k) pₙᵏ (1 − pₙ)ⁿ⁻ᵏ, con n pₙ → λ</text>
+<path d="M380.0 60.0 L105.0 98.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d10-muted)"/>
+<rect x="20.0" y="100.0" width="170.0" height="90.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="105.0" y="128.0" class="t t-s t-b" text-anchor="middle">n(n−1)…(n−k+1) / nᵏ</text>
+<text x="105.0" y="154.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">→ 1</text>
+<text x="105.0" y="178.0" class="t t-s t-m" text-anchor="middle">k fijo, n → ∞</text>
+<path d="M105.0 190.0 L380.0 232.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d10-muted)"/>
+<text x="197.0" y="150.0" class="t t-b" text-anchor="middle">×</text>
+<path d="M380.0 60.0 L290.0 98.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d10-muted)"/>
+<rect x="205.0" y="100.0" width="170.0" height="90.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="128.0" class="t t-s t-b" text-anchor="middle">(n pₙ)ᵏ / k!</text>
+<text x="290.0" y="154.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">→ λᵏ / k!</text>
+<text x="290.0" y="178.0" class="t t-s t-m" text-anchor="middle">por hipótesis</text>
+<path d="M290.0 190.0 L380.0 232.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d10-muted)"/>
+<text x="382.0" y="150.0" class="t t-b" text-anchor="middle">×</text>
+<path d="M380.0 60.0 L475.0 98.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d10-muted)"/>
+<rect x="390.0" y="100.0" width="170.0" height="90.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="475.0" y="128.0" class="t t-s t-b" text-anchor="middle">(1 − pₙ)ⁿ</text>
+<text x="475.0" y="154.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">→ e^(−λ)</text>
+<text x="475.0" y="178.0" class="t t-s t-m" text-anchor="middle">n·log(1 − pₙ) → −λ</text>
+<path d="M475.0 190.0 L380.0 232.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d10-muted)"/>
+<text x="567.0" y="150.0" class="t t-b" text-anchor="middle">×</text>
+<path d="M380.0 60.0 L660.0 98.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d10-muted)"/>
+<rect x="575.0" y="100.0" width="170.0" height="90.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="660.0" y="128.0" class="t t-s t-b" text-anchor="middle">(1 − pₙ)^(−k)</text>
+<text x="660.0" y="154.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">→ 1</text>
+<text x="660.0" y="178.0" class="t t-s t-m" text-anchor="middle">pₙ → 0</text>
+<path d="M660.0 190.0 L380.0 232.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#p08d10-muted)"/>
+<rect x="230.0" y="234.0" width="300.0" height="46.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="263.0" class="t t-b" text-anchor="middle">e^(−λ) λᵏ / k!  (masa de Poisson)</text>
+</svg></div><figcaption><b>El esquema de la demostración.</b> La masa binomial arriba; debajo, sus cuatro factores con sus límites: <span class="math">\frac{n(n-1)\cdots(n-k+1)}{n^k}\to1</span>, <span class="math">\frac{(np_n)^k}{k!}\to\frac{\lambda^k}{k!}</span>, <span class="math">(1-p_n)^n\to e^{-\lambda}</span> porque <span class="math">n\log(1-p_n)\to-\lambda</span>, y <span class="math">(1-p_n)^{-k}\to1</span>. Abajo, su producto: la masa de Poisson.</figcaption></figure><div class="prose"><p>El teorema dice que cada masa converge. Para medir qué tan buena es la aproximación entera se usa una distancia entre distribuciones.</p></div><div class="enunciado enunciado-definicion" id="prob08-dtv"><p class="enunciado-t"><b>Definición 8.18</b> <span class="nombre">(distancia en variación total)</span></p><p>La <b>distancia en variación total</b> (<i>total variation distance</i>) entre dos distribuciones <span class="math">P</span> y <span class="math">Q</span> sobre <span class="math">\{0,1,2,\dots\}</span> es <span class="math">d_{TV}(P,Q)=\sup_A|P(A)-Q(A)|=\frac12\sum_k|P(\{k\})-Q(\{k\})|</span>.</p></div><div class="prose"><p>La igualdad de las dos expresiones se demuestra tomando <span class="math">A=\{k:P(\{k\})&gt;Q(\{k\})\}</span>. El <b>teorema de Le Cam</b> (1960) da una cota explícita: si <span class="math">X</span> es la suma de ensayos de Bernoulli independientes con probabilidades <span class="math">p_1,\dots,p_n</span> y <span class="math">\lambda=\sum p_i</span>, entonces <span class="math">d_{TV}\bigl(X,\text{Poi}(\lambda)\bigr)\le\sum p_i^2</span>. Para <span class="math">\text{Bin}(n,\lambda/n)</span> la cota es <span class="math">\lambda^2/n</span>: la aproximación mejora como <span class="math">1/n</span>. Le Cam permite además que cada ensayo tenga su propia probabilidad, lo que la binomial no admite.</p></div><figure class="fig fig-comparacion" id="08-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Barras pareadas del número de siniestros del mes: binomial de 200 pólizas con p igual a 0,02 y Poisson de media 4, para k de 0 a 11. Las barras casi coinciden: en k igual a 4, 0,1973 y 0,1954. La distancia en variación total es 0,00507.">
+<rect x="81.7" y="241.6" width="18.3" height="18.4" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="132.5" y="184.9" width="18.3" height="75.1" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="183.3" y="107.6" width="18.3" height="152.4" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="234.1" y="54.7" width="18.3" height="205.3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="285.0" y="53.7" width="18.3" height="206.3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="335.8" y="94.9" width="18.3" height="165.1" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="386.6" y="150.5" width="18.3" height="109.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="437.4" y="198.1" width="18.3" height="61.9" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="488.2" y="229.5" width="18.3" height="30.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="539.1" y="246.7" width="18.3" height="13.3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="589.9" y="254.8" width="18.3" height="5.2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="640.7" y="258.2" width="18.3" height="1.8" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<rect x="101.0" y="240.9" width="18.3" height="19.1" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="151.8" y="183.4" width="18.3" height="76.6" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="202.6" y="106.8" width="18.3" height="153.2" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="253.5" y="55.8" width="18.3" height="204.2" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="304.3" y="55.8" width="18.3" height="204.2" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="355.1" y="96.6" width="18.3" height="163.4" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="405.9" y="151.1" width="18.3" height="108.9" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="456.7" y="197.8" width="18.3" height="62.2" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="507.6" y="228.9" width="18.3" height="31.1" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="558.4" y="246.2" width="18.3" height="13.8" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="609.2" y="254.5" width="18.3" height="5.5" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<rect x="660.0" y="258.0" width="18.3" height="2.0" style="fill:var(--good-soft);stroke:var(--good-soft);stroke-width:1"/>
+<text x="100.5" y="220.9" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">0,0176</text>
+<text x="100.5" y="233.9" class="t t-xs" text-anchor="middle" style="fill:var(--good)">0,0183</text>
+<text x="303.8" y="33.7" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">0,1973</text>
+<text x="303.8" y="46.7" class="t t-xs" text-anchor="middle" style="fill:var(--good)">0,1954</text>
+<text x="507.0" y="208.9" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">0,0292</text>
+<text x="507.0" y="221.9" class="t t-xs" text-anchor="middle" style="fill:var(--good)">0,0298</text>
+<path d="M70.0 260.0 L690.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 260.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M100.5 260.0 L100.5 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="100.5" y="276.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M151.3 260.0 L151.3 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="151.3" y="276.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M202.1 260.0 L202.1 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="202.1" y="276.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M253.0 260.0 L253.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="253.0" y="276.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M303.8 260.0 L303.8 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="303.8" y="276.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M354.6 260.0 L354.6 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="354.6" y="276.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M405.4 260.0 L405.4 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="405.4" y="276.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M456.2 260.0 L456.2 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="456.2" y="276.0" class="t t-s t-m" text-anchor="middle">7</text>
+<path d="M507.0 260.0 L507.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="507.0" y="276.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M557.9 260.0 L557.9 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="557.9" y="276.0" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M608.7 260.0 L608.7 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="608.7" y="276.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M659.5 260.0 L659.5 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="659.5" y="276.0" class="t t-s t-m" text-anchor="middle">11</text>
+<path d="M66.0 260.0 L70.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="264.0" class="t t-s t-m" text-anchor="end">0,0</text>
+<path d="M66.0 155.5 L70.0 155.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="159.5" class="t t-s t-m" text-anchor="end">0,1</text>
+<path d="M66.0 50.9 L70.0 50.9" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="63.0" y="54.9" class="t t-s t-m" text-anchor="end">0,2</text>
+<text x="690.0" y="292.0" class="t t-s t-m" text-anchor="end">siniestros en el mes</text>
+<rect x="480.0" y="40.0" width="14.0" height="14.0" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="500.0" y="52.0" class="t t-s" text-anchor="start">Bin(200; 0,02)</text>
+<rect x="480.0" y="62.0" width="14.0" height="14.0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="500.0" y="74.0" class="t t-s" text-anchor="start">Poi(4)</text>
+<text x="380.0" y="316.0" class="t t-s t-m" text-anchor="middle">media 4 en las dos; varianza 3,92 frente a 4; distancia en variación total 0,00507</text>
+</svg></div><figcaption><b>El número de siniestros, binomial y Poisson.</b> Barras pareadas de <span class="math">\text{Bin}(200;0{,}02)</span>, en azul, y de <span class="math">\text{Poi}(4)</span>, en verde, para <span class="math">k=0,\dots,11</span>. Casi coinciden: en <span class="math">k=0</span>, <span class="math">0{,}0176</span> y <span class="math">0{,}0183</span>; en <span class="math">k=4</span>, <span class="math">0{,}1973</span> y <span class="math">0{,}1954</span>; en <span class="math">k=8</span>, <span class="math">0{,}0292</span> y <span class="math">0{,}0298</span>. La distancia en variación total es <span class="math">0{,}00507</span>, muy por debajo de la cota de Le Cam, <span class="math">200\cdot0{,}02^2=0{,}08</span>.</figcaption></figure><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La binomial que se vuelve Poisson: sube n y baja p con np fijo y mira cómo se superponen las dos funciones de masa</h3></div><p class="hint">Fija <span class="math">\lambda</span> y mueve <span class="math">n</span>, de 5 a 5000; la página usa <span class="math">p=\lambda/n</span>. Las barras de <span class="math">\text{Bin}(n,\lambda/n)</span> y de <span class="math">\text{Poi}(\lambda)</span> se superponen cada vez más. La lectura da la distancia en variación total, la mayor diferencia entre masas, la cota de Le Cam <span class="math">\lambda^2/n</span> y el producto <span class="math">n\cdot d_{TV}</span>, que se estabiliza. «La cartera» pone <span class="math">n=200</span> y <span class="math">\lambda=4</span>.</p><style>
+[id="08-lab-1"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">λ = np = <output id="p8a-l-o"></output><input id="p8a-l" type="range" min="0.5" max="10" step="0.5" value="4"></label>
+  <label class="ctl">Ensayos n = <output id="p8a-n-o"></output><input id="p8a-n" type="range" min="0" max="9" step="1" value="5"></label>
+</div>
+<div class="btns"><button type="button" id="p8a-cart">La cartera (n = 200, λ = 4)</button></div>
+<canvas id="p8a-cv" role="img" aria-label="Barras pareadas de la binomial de n ensayos con p igual a lambda sobre n y de la Poisson de media lambda. Al subir n, las barras se superponen cada vez más."></canvas>
+<p class="hint">p = λ/n se ajusta solo al mover n, para que la media de la binomial sea siempre λ.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>Bin(n, λ/n)</span><span><i style="background:var(--good)"></i>Poi(λ)</span></div>
+<div class="readout texto" id="p8a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Binomial frente a Poisson en R</h3></div><p>Vas a medir en R la distancia en variación total entre <span class="math">\text{Bin}(n,\lambda/n)</span> y <span class="math">\text{Poi}(\lambda)</span> con <span class="math">\lambda=4</span>, para <span class="math">n=10</span>, 100 y 1000, y a comparar las masas de la cartera. Corre en R instalado o, sin instalar nada, en webR (https://webr.r-wasm.org/latest/), R en el navegador.</p><ol class="steps"><li><span>Guarda este guion como <code>poisson_binomial.R</code> en la carpeta <code>probabilidad</code> del <a href="01-naturaleza-de-la-probabilidad.html">cap. 1</a> (o pégalo en la consola de webR).</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Binomial(n, lambda/n) frente a Poisson(lambda): distancia en variación total</span>
+<span class="ln"># Uso: Rscript poisson_binomial.R   (o pegarlo en https://webr.r-wasm.org/latest/)</span>
+<span class="ln">lambda &lt;- 4</span>
+<span class="ln"></span>
+<span class="ln">dtv &lt;- function(n, p, lambda) {</span>
+<span class="ln">  k &lt;- 0:n</span>
+<span class="ln">  # la Poisson también pone masa en k &gt; n, donde la binomial vale 0</span>
+<span class="ln">  0.5 * (sum(abs(dbinom(k, n, p) - dpois(k, lambda))) +</span>
+<span class="ln">         ppois(n, lambda, lower.tail = FALSE))</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">cat("    n    distancia TV   n x distancia\n")</span>
+<span class="ln">for (n in c(10, 100, 1000)) {</span>
+<span class="ln">  d &lt;- dtv(n, lambda / n, lambda)</span>
+<span class="ln">  cat(sprintf("%5d    %.4f         %.3f\n", n, d, n * d))</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"># la cartera: 200 pólizas con p = 0.02</span>
+<span class="ln">k &lt;- 0:8</span>
+<span class="ln">tabla &lt;- data.frame(k = k,</span>
+<span class="ln">                    binomial = round(dbinom(k, 200, 0.02), 4),</span>
+<span class="ln">                    poisson  = round(dpois(k, 4), 4))</span>
+<span class="ln">print(tabla, row.names = FALSE)</span>
+<span class="ln">cat(sprintf("P(N &gt;= 8): binomial %.4f   Poisson %.4f\n",</span>
+<span class="ln">            pbinom(7, 200, 0.02, lower.tail = FALSE),</span>
+<span class="ln">            ppois(7, 4, lower.tail = FALSE)))</span>
+<span class="ln">cat(sprintf("Distancia TV Bin(200; 0,02) vs Poi(4): %.5f\n", dtv(200, 0.02, 4)))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 27 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo desde la carpeta (en webR basta pegarlo y pulsar Enter):</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>Rscript poisson_binomial.R</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la distancia vale <span class="math">0{,}1267</span> con <span class="math">n=10</span>, <span class="math">0{,}0102</span> con <span class="math">n=100</span> y <span class="math">0{,}0010</span> con <span class="math">n=1000</span>, y el producto <span class="math">n\cdot d_{TV}</span> se queda cerca de 1 (<span class="math">1{,}267</span>; <span class="math">1{,}024</span>; <span class="math">1{,}005</span>): la distancia baja como <span class="math">1/n</span>, como dice la cota de Le Cam. La tabla de la cartera repite las barras de la figura del número de siniestros, y la distancia para <span class="math">\text{Bin}(200;0{,}02)</span> es <span class="math">0{,}00507</span>. En R, <code>dbinom</code> y <code>dpois</code> son las masas, <code>pbinom</code> y <code>ppois</code> las funciones de distribución, y <code>lower.tail = FALSE</code> da la cola <span class="math">P(X&gt;x)</span>.</p></div></section>
+<section><h2>Media, varianza y función generatriz de cada modelo</h2><div class="prose"><p>La tabla reúne los resultados del capítulo; cada generatriz se obtuvo con la propiedad del producto del <a href="07-esperanza-y-momentos.html">cap. 7</a>, y la media y la varianza, derivándola en <span class="math">s=1</span>.</p><div class="tbl"><table><thead><tr><th>Modelo</th><th>Valores</th><th>P(X = k)</th><th>E(X)</th><th>Var(X)</th><th>G(s)</th></tr></thead><tbody><tr><td>Uniforme en {1, …, n}</td><td>1, …, n</td><td>1/n</td><td>(n + 1)/2</td><td>(n² − 1)/12</td><td>s(1 − sⁿ)/(n(1 − s))</td></tr><tr><td>Ber(p)</td><td>0, 1</td><td>pᵏ(1 − p)¹⁻ᵏ</td><td>p</td><td>p(1 − p)</td><td>1 − p + ps</td></tr><tr><td>Bin(n, p)</td><td>0, …, n</td><td>C(n, k) pᵏ(1 − p)ⁿ⁻ᵏ</td><td>np</td><td>np(1 − p)</td><td>(1 − p + ps)ⁿ</td></tr><tr><td>Hiper(N, K, n)</td><td>0, …, mín(n, K)</td><td><a class="ref" href="#eq:prob08-hiper">(8.2)</a></td><td>nK/N</td><td><a class="ref" href="#eq:prob08-hiper-var">(8.3)</a></td><td>sin forma simple</td></tr><tr><td>Geo(p), desde uno</td><td>1, 2, …</td><td>(1 − p)ᵏ⁻¹ p</td><td>1/p</td><td>(1 − p)/p²</td><td>ps/(1 − (1 − p)s)</td></tr><tr><td>BinNeg(r, p), desde cero</td><td>0, 1, …</td><td>C(k + r − 1, k) pʳ(1 − p)ᵏ</td><td>r(1 − p)/p</td><td>r(1 − p)/p²</td><td>(p/(1 − (1 − p)s))ʳ</td></tr><tr><td>Poi(λ)</td><td>0, 1, …</td><td>e^(−λ) λᵏ/k!</td><td>λ</td><td>λ</td><td>e^(λ(s − 1))</td></tr></tbody></table></div><p>Con la propiedad del producto también se reconocen sumas de independientes, porque la generatriz determina la distribución.</p></div><div class="enunciado enunciado-proposicion" id="prob08-sumas"><p class="enunciado-t"><b>Proposición 8.19</b> <span class="nombre">(sumas de independientes)</span></p><p>Si los sumandos son independientes: <span class="math">\text{Bin}(n,p)+\text{Bin}(m,p)=\text{Bin}(n+m,p)</span>; <span class="math">\text{Poi}(\lambda)+\text{Poi}(\mu)=\text{Poi}(\lambda+\mu)</span>; <span class="math">\text{BinNeg}(r,p)+\text{BinNeg}(t,p)=\text{BinNeg}(r+t,p)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prob08-sumas">Proposición 8.19</a></summary><p>Multiplica las generatrices: <span class="math">(1-p+ps)^n(1-p+ps)^m=(1-p+ps)^{n+m}</span>; <span class="math">e^{\lambda(s-1)}e^{\mu(s-1)}=e^{(\lambda+\mu)(s-1)}</span>; <span class="math">\bigl(\frac p{1-(1-p)s}\bigr)^r\bigl(\frac p{1-(1-p)s}\bigr)^t=\bigl(\frac p{1-(1-p)s}\bigr)^{r+t}</span>. En cada caso, el producto es la generatriz del modelo de la derecha, y la generatriz determina la distribución. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Mapa de relaciones entre los modelos discretos. Bernoulli, sumada n veces, da la binomial. La hipergeométrica tiende a la binomial cuando la población crece con proporción fija. La binomial tiende a la Poisson con n p igual a lambda. Bernoulli, repetida hasta el primer éxito, da la geométrica; la suma de r geométricas desde cero da la binomial negativa, que tiende a la Poisson cuando r crece con media fija. Las sumas de Poisson independientes son Poisson.">
+<defs><marker id="p08d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="p08d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="p08d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="15.0" y="46.0" width="150.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="90.0" y="75.0" class="t t-b" text-anchor="middle">Bernoulli</text>
+<rect x="305.0" y="46.0" width="150.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="75.0" class="t t-b" text-anchor="middle">binomial</text>
+<rect x="585.0" y="46.0" width="150.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="660.0" y="75.0" class="t t-b" text-anchor="middle">hipergeométrica</text>
+<rect x="15.0" y="256.0" width="150.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="90.0" y="285.0" class="t t-b" text-anchor="middle">geométrica</text>
+<rect x="305.0" y="256.0" width="150.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="285.0" class="t t-b" text-anchor="middle">binomial negativa</text>
+<rect x="585.0" y="256.0" width="150.0" height="48.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="660.0" y="285.0" class="t t-b" text-anchor="middle">Poisson</text>
+<path d="M165.0 64.0 L301.0 64.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#p08d2-muted)"/>
+<text x="233.0" y="54.0" class="t t-s" text-anchor="middle">suma de n</text>
+<text x="233.0" y="90.0" class="t t-s t-m" text-anchor="middle">independientes</text>
+<path d="M585.0 70.0 L459.0 70.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#p08d2-muted)"/>
+<text x="522.0" y="54.0" class="t t-s" text-anchor="middle">N → ∞, K/N → p</text>
+<path d="M420.0 94.0 L620.0 252.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none" marker-end="url(#p08d2-warm)"/>
+<text x="555.0" y="160.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">n → ∞, np → λ</text>
+<path d="M90.0 94.0 L90.0 252.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#p08d2-muted)"/>
+<text x="100.0" y="160.0" class="t t-s" text-anchor="start">esperar el</text>
+<text x="100.0" y="176.0" class="t t-s" text-anchor="start">primer éxito</text>
+<path d="M165.0 280.0 L301.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#p08d2-muted)"/>
+<text x="233.0" y="270.0" class="t t-s" text-anchor="middle">suma de r</text>
+<text x="233.0" y="306.0" class="t t-s t-m" text-anchor="middle">(desde cero)</text>
+<path d="M455.0 280.0 L581.0 280.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none" marker-end="url(#p08d2-warm)"/>
+<text x="518.0" y="270.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">r → ∞, media fija</text>
+<path d="M700 304 C 740 350, 620 350, 640 306" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#p08d2-good)"/>
+<text x="660.0" y="362.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Poi(λ) + Poi(μ) = Poi(λ + μ)</text>
+<text x="380.0" y="130.0" class="t t-s t-m" text-anchor="middle">Bin(1, p) = Bernoulli</text>
+<text x="380.0" y="340.0" class="t t-s t-m" text-anchor="middle">BinNeg(1, p) = geométrica desde cero</text>
+</svg></div><figcaption><b>El mapa de los modelos discretos.</b> Bernoulli, sumada <span class="math">n</span> veces, da la binomial; la hipergeométrica tiende a la binomial cuando la población crece; la binomial tiende a la Poisson con <span class="math">np\to\lambda</span>. Bernoulli, repetida hasta el primer éxito, da la geométrica; <span class="math">r</span> geométricas desde cero suman una binomial negativa, que tiende a la Poisson cuando <span class="math">r\to\infty</span> con media fija. Las Poisson independientes se suman en otra Poisson.</figcaption></figure><figure class="fig fig-esquema" id="08-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Varianza en función de la media para tres familias. La binomial con n igual a 10 queda debajo de la diagonal: subdispersión. La Poisson es la diagonal: varianza igual a la media. La binomial negativa con r igual a 2 queda encima: sobredispersión. Un punto marca el número de siniestros, media 4 y varianza 3,92.">
+<path d="M80.0 260.0 L83.8 259.4 L87.5 258.9 L91.2 258.3 L95.0 257.7 L98.8 257.2 L102.5 256.7 L106.2 256.1 L110.0 255.6 L113.8 255.1 L117.5 254.5 L121.2 254.0 L125.0 253.5 L128.8 253.0 L132.5 252.5 L136.2 252.0 L140.0 251.5 L143.8 251.1 L147.5 250.6 L151.2 250.1 L155.0 249.7 L158.8 249.2 L162.5 248.7 L166.2 248.3 L170.0 247.9 L173.8 247.4 L177.5 247.0 L181.2 246.6 L185.0 246.2 L188.8 245.7 L192.5 245.3 L196.2 244.9 L200.0 244.5 L203.8 244.2 L207.5 243.8 L211.2 243.4 L215.0 243.0 L218.8 242.7 L222.5 242.3 L226.2 241.9 L230.0 241.6 L233.8 241.3 L237.5 240.9 L241.2 240.6 L245.0 240.3 L248.8 239.9 L252.5 239.6 L256.2 239.3 L260.0 239.0 L263.8 238.7 L267.5 238.4 L271.2 238.2 L275.0 237.9 L278.8 237.6 L282.5 237.3 L286.2 237.1 L290.0 236.8 L293.8 236.6 L297.5 236.3 L301.2 236.1 L305.0 235.8 L308.8 235.6 L312.5 235.4 L316.2 235.2 L320.0 235.0 L323.8 234.8 L327.5 234.6 L331.2 234.4 L335.0 234.2 L338.8 234.0 L342.5 233.8 L346.2 233.7 L350.0 233.5 L353.8 233.3 L357.5 233.2 L361.2 233.0 L365.0 232.9 L368.8 232.8 L372.5 232.6 L376.2 232.5 L380.0 232.4 L383.8 232.3 L387.5 232.2 L391.2 232.1 L395.0 232.0 L398.8 231.9 L402.5 231.8 L406.3 231.7 L410.0 231.7 L413.8 231.6 L417.5 231.5 L421.2 231.5 L425.0 231.4 L428.8 231.4 L432.5 231.4 L436.2 231.3 L440.0 231.3 L443.8 231.3 L447.5 231.3 L451.2 231.3 L455.0 231.2 L458.8 231.3 L462.5 231.3 L466.2 231.3 L470.0 231.3 L473.8 231.3 L477.5 231.4 L481.3 231.4 L485.0 231.4 L488.8 231.5 L492.5 231.5 L496.3 231.6 L500.0 231.7 L503.8 231.7 L507.5 231.8 L511.2 231.9 L515.0 232.0 L518.8 232.1 L522.5 232.2 L526.2 232.3 L530.0 232.4 L533.8 232.5 L537.5 232.6 L541.2 232.8 L545.0 232.9 L548.8 233.0 L552.5 233.2 L556.2 233.3 L560.0 233.5 L563.8 233.7 L567.5 233.8 L571.2 234.0 L575.0 234.2 L578.8 234.4 L582.5 234.6 L586.2 234.8 L590.0 235.0 L593.8 235.2 L597.5 235.4 L601.2 235.6 L605.0 235.8 L608.8 236.1 L612.5 236.3 L616.2 236.6 L620.0 236.8 L623.8 237.1 L627.5 237.3 L631.2 237.6 L635.0 237.9 L638.8 238.2 L642.5 238.4 L646.2 238.7 L650.0 239.0 L653.8 239.3 L657.5 239.6 L661.2 239.9 L665.0 240.3 L668.8 240.6 L672.5 240.9 L676.2 241.3 L680.0 241.6" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M80.0 260.0 L83.8 259.4 L87.5 258.9 L91.2 258.3 L95.0 257.7 L98.8 257.1 L102.5 256.6 L106.2 256.0 L110.0 255.4 L113.8 254.8 L117.5 254.2 L121.2 253.7 L125.0 253.1 L128.8 252.5 L132.5 251.9 L136.2 251.4 L140.0 250.8 L143.8 250.2 L147.5 249.7 L151.2 249.1 L155.0 248.5 L158.8 247.9 L162.5 247.3 L166.2 246.8 L170.0 246.2 L173.8 245.6 L177.5 245.1 L181.2 244.5 L185.0 243.9 L188.8 243.3 L192.5 242.8 L196.2 242.2 L200.0 241.6 L203.8 241.0 L207.5 240.4 L211.2 239.9 L215.0 239.3 L218.8 238.7 L222.5 238.2 L226.2 237.6 L230.0 237.0 L233.8 236.4 L237.5 235.8 L241.2 235.3 L245.0 234.7 L248.8 234.1 L252.5 233.6 L256.2 233.0 L260.0 232.4 L263.8 231.8 L267.5 231.2 L271.2 230.7 L275.0 230.1 L278.8 229.5 L282.5 228.9 L286.2 228.4 L290.0 227.8 L293.8 227.2 L297.5 226.7 L301.2 226.1 L305.0 225.5 L308.8 224.9 L312.5 224.3 L316.2 223.8 L320.0 223.2 L323.8 222.6 L327.5 222.1 L331.2 221.5 L335.0 220.9 L338.8 220.3 L342.5 219.8 L346.2 219.2 L350.0 218.6 L353.8 218.0 L357.5 217.4 L361.2 216.9 L365.0 216.3 L368.8 215.7 L372.5 215.2 L376.2 214.6 L380.0 214.0 L383.8 213.4 L387.5 212.8 L391.2 212.3 L395.0 211.7 L398.8 211.1 L402.5 210.6 L406.3 210.0 L410.0 209.4 L413.8 208.8 L417.5 208.2 L421.2 207.7 L425.0 207.1 L428.8 206.5 L432.5 205.9 L436.2 205.4 L440.0 204.8 L443.8 204.2 L447.5 203.6 L451.2 203.1 L455.0 202.5 L458.8 201.9 L462.5 201.3 L466.2 200.8 L470.0 200.2 L473.8 199.6 L477.5 199.1 L481.3 198.5 L485.0 197.9 L488.8 197.3 L492.5 196.8 L496.3 196.2 L500.0 195.6 L503.8 195.0 L507.5 194.4 L511.2 193.9 L515.0 193.3 L518.8 192.7 L522.5 192.1 L526.2 191.6 L530.0 191.0 L533.8 190.4 L537.5 189.8 L541.2 189.3 L545.0 188.7 L548.8 188.1 L552.5 187.5 L556.2 187.0 L560.0 186.4 L563.8 185.8 L567.5 185.2 L571.2 184.7 L575.0 184.1 L578.8 183.5 L582.5 182.9 L586.2 182.4 L590.0 181.8 L593.8 181.2 L597.5 180.6 L601.2 180.1 L605.0 179.5 L608.8 178.9 L612.5 178.3 L616.2 177.8 L620.0 177.2 L623.8 176.6 L627.5 176.0 L631.2 175.5 L635.0 174.9 L638.8 174.3 L642.5 173.8 L646.2 173.2 L650.0 172.6 L653.8 172.0 L657.5 171.4 L661.2 170.9 L665.0 170.3 L668.8 169.7 L672.5 169.1 L676.2 168.6 L680.0 168.0" style="stroke:var(--good);stroke-width:2.4;fill:none"/>
+<path d="M80.0 260.0 L83.8 259.4 L87.5 258.8 L91.2 258.1 L95.0 257.5 L98.8 256.8 L102.5 256.0 L106.2 255.3 L110.0 254.5 L113.8 253.7 L117.5 252.8 L121.2 251.9 L125.0 251.0 L128.8 250.1 L132.5 249.1 L136.2 248.1 L140.0 247.1 L143.8 246.1 L147.5 245.0 L151.2 243.9 L155.0 242.8 L158.8 241.6 L162.5 240.4 L166.2 239.2 L170.0 237.9 L173.8 236.6 L177.5 235.3 L181.2 234.0 L185.0 232.6 L188.8 231.2 L192.5 229.8 L196.2 228.4 L200.0 226.9 L203.8 225.4 L207.5 223.8 L211.2 222.3 L215.0 220.7 L218.8 219.0 L222.5 217.4 L226.2 215.7 L230.0 214.0 L233.8 212.3 L237.5 210.5 L241.2 208.7 L245.0 206.9 L248.8 205.0 L252.5 203.1 L256.2 201.2 L260.0 199.3 L263.8 197.3 L267.5 195.3 L271.2 193.3 L275.0 191.2 L278.8 189.1 L282.5 187.0 L286.2 184.9 L290.0 182.7 L293.8 180.5 L297.5 178.3 L301.2 176.0 L305.0 173.8 L308.8 171.4 L312.5 169.1 L316.2 166.7 L320.0 164.3 L323.8 161.9 L327.5 159.4 L331.2 156.9 L335.0 154.4 L338.8 151.9 L342.5 149.3 L346.2 146.7 L350.0 144.1 L353.8 141.4 L357.5 138.7 L361.2 136.0 L365.0 133.3 L368.8 130.5 L372.5 127.7 L376.2 124.9 L380.0 122.0 L383.8 119.1 L387.5 116.2 L391.2 113.2 L395.0 110.3 L398.8 107.3 L402.5 104.2" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<circle cx="380.0" cy="214.9" r="5" style="fill:var(--ink);stroke:none"/>
+<path d="M80.0 260.0 L680.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 260.0 L80.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 260.0 L80.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="80.0" y="276.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M155.0 260.0 L155.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="155.0" y="276.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M230.0 260.0 L230.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="230.0" y="276.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M305.0 260.0 L305.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="305.0" y="276.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M380.0 260.0 L380.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="380.0" y="276.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M455.0 260.0 L455.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="455.0" y="276.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M530.0 260.0 L530.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="530.0" y="276.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M605.0 260.0 L605.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="605.0" y="276.0" class="t t-s t-m" text-anchor="middle">7</text>
+<path d="M680.0 260.0 L680.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="680.0" y="276.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M76.0 260.0 L80.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="264.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M76.0 202.5 L80.0 202.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="206.5" class="t t-s t-m" text-anchor="end">5</text>
+<path d="M76.0 145.0 L80.0 145.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="149.0" class="t t-s t-m" text-anchor="end">10</text>
+<path d="M76.0 87.5 L80.0 87.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="91.5" class="t t-s t-m" text-anchor="end">15</text>
+<path d="M76.0 30.0 L80.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.0" y="34.0" class="t t-s t-m" text-anchor="end">20</text>
+<text x="680.0" y="292.0" class="t t-s t-m" text-anchor="end">media</text>
+<text x="80.0" y="22.0" class="t t-s t-m" text-anchor="start">varianza</text>
+<text x="672.5" y="223.2" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">binomial, n = 10: np(1 − p) &lt; np</text>
+<text x="672.5" y="161.1" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">Poisson: varianza = media</text>
+<text x="320.0" y="76.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">binomial negativa, r = 2:</text>
+<text x="320.0" y="92.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">media + media²/r</text>
+<text x="372.5" y="204.9" class="t t-s" text-anchor="end">N: (4; 3,92)</text>
+<text x="380.0" y="318.0" class="t t-s t-m" text-anchor="middle">el cociente varianza/media separa los tres mecanismos</text>
+</svg></div><figcaption><b>Varianza frente a media.</b> Tres curvas: la binomial con <span class="math">n=10</span>, <span class="math">\operatorname{Var}=m(1-m/10)</span>, debajo de la diagonal (subdispersión); la Poisson, sobre la diagonal <span class="math">\operatorname{Var}=m</span>; la binomial negativa con <span class="math">r=2</span>, <span class="math">\operatorname{Var}=m+m^2/2</span>, encima (sobredispersión). El número de siniestros, con media 4 y varianza <span class="math">3{,}92</span>, queda casi sobre la diagonal.</figcaption></figure><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El explorador de modelos discretos: elige uno, mueve sus parámetros y mira la masa, la media y la varianza</h3></div><p class="hint">Elige el modelo (uniforme, Bernoulli, binomial, hipergeométrica, geométrica desde uno o desde cero, binomial negativa desde cero o desde <span class="math">r</span>, Poisson) y mueve sus parámetros. Las barras azules son la masa exacta y, al lado de cada una, la gris es el histograma de 10 000 valores simulados con semilla 2026. La lectura compara la media y la varianza simuladas con las de la tabla, da el cociente varianza/media y escribe la masa del modelo.</p><style>
+[id="08-lab-2"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Modelo
+    <select id="p8b-m">
+      <option value="uni">Uniforme en {1, …, n}</option>
+      <option value="ber">Bernoulli(p)</option>
+      <option value="bin" selected>Binomial(n, p)</option>
+      <option value="hip">Hipergeométrica(N, K, n)</option>
+      <option value="geo1">Geométrica desde uno: ensayos</option>
+      <option value="geo0">Geométrica desde cero: fracasos</option>
+      <option value="bn0">Binomial negativa desde cero: fracasos</option>
+      <option value="bnr">Binomial negativa desde r: ensayos</option>
+      <option value="poi">Poisson(λ)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl" id="p8b-c1"><span><span id="p8b-l1">a</span> =</span><output id="p8b-a-o"></output><input id="p8b-a" type="range" min="0" max="100" step="1" value="20"></label>
+  <label class="ctl" id="p8b-c2"><span><span id="p8b-l2">b</span> =</span><output id="p8b-b-o"></output><input id="p8b-b" type="range" min="0" max="100" step="1" value="30"></label>
+  <label class="ctl" id="p8b-c3"><span><span id="p8b-l3">c</span> =</span><output id="p8b-c-o"></output><input id="p8b-c" type="range" min="0" max="100" step="1" value="10"></label>
+</div>
+<div class="btns"><button type="button" id="p8b-sem">Otra semilla</button></div>
+<canvas id="p8b-cv" role="img" aria-label="Barras de la masa exacta del modelo elegido y, al lado de cada una, la frecuencia de 10 000 valores simulados. Un triángulo marca la media y una franja la media más y menos una desviación típica."></canvas>
+<p class="hint">La simulación usa el método de la inversa: un número uniforme u se convierte en el primer k con F(k) ≥ u. Los deslizadores que el modelo no usa quedan apagados.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>masa exacta</span><span><i style="background:var(--muted)"></i>frecuencia simulada</span><span><i style="background:var(--warm)"></i>media ± σ</span></div>
+<div class="readout texto" id="p8b-out" aria-live="polite"></div></div></section>
+<section><h2>El hilo del curso: el número de siniestros del mes como binomial y como Poisson</h2><div class="prose"><p>La cartera tiene ahora todas las piezas para contar. Con pólizas independientes, cada una con probabilidad <span class="math">0{,}02</span> de siniestro en el mes, el número de siniestros es <span class="math">N=I_1+\dots+I_{200}\sim\text{Bin}(200;0{,}02)</span>, con media 4 y varianza <span class="math">3{,}92</span>. Como <span class="math">n</span> es grande y <span class="math">p</span> chica, el <a class="ref" href="#prob08-aprox-poisson">Teorema 8.17</a> la aproxima por <span class="math">\text{Poi}(4)</span>:</p><div class="tbl"><table><thead><tr><th><span class="math">k</span></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>binomial</td><td>0,0176</td><td>0,0718</td><td>0,1458</td><td>0,1963</td><td>0,1973</td><td>0,1579</td><td>0,1047</td><td>0,0592</td><td>0,0292</td></tr><tr><td>Poisson</td><td>0,0183</td><td>0,0733</td><td>0,1465</td><td>0,1954</td><td>0,1954</td><td>0,1563</td><td>0,1042</td><td>0,0595</td><td>0,0298</td></tr></tbody></table></div><p>La probabilidad de un mes malo, con ocho o más siniestros, es <span class="math">P(N\ge8)=0{,}0493</span> con la binomial y <span class="math">0{,}0511</span> con la Poisson. El <a href="13-sumas-y-teoremas-limite.html">cap. 13</a> la compara con la normal, que con corrección da <span class="math">0{,}0401</span>.</p><p>¿Por qué usar la Poisson, si la binomial es la exacta? Por tres razones. Necesita un solo parámetro, la frecuencia esperada, que es lo que se estima de los datos; no hace falta saber cuántas pólizas hay ni suponer que todas tienen la misma probabilidad (Le Cam). Se suma bien: con meses independientes, el número de siniestros de un año es <span class="math">\text{Poi}(48)</span>, por la <a class="ref" href="#prob08-sumas">Proposición 8.19</a>, y el <a href="11-transformaciones-y-sumas.html">cap. 11</a> lo usa para el monto total. Y es la que se ajusta en la práctica con los modelos lineales generalizados de frecuencia. Si la cartera fuera heterogénea, con pólizas de riesgos distintos, los datos mostrarían una varianza mayor que la media, y el modelo pasaría a ser la binomial negativa.</p></div><div class="lab" id="08-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Los siniestros del mes: simula meses con semilla, cuenta los siniestros y compara el histograma con la binomial y la Poisson ajustadas</h3></div><p class="hint">Elige cuántos meses simular (de 12 a 100 000), el número de pólizas y la probabilidad de siniestro. En cada mes simulado, cada póliza tiene o no un siniestro, con semilla 2026. El histograma de los conteos queda junto a las barras de <span class="math">\text{Bin}(n,p)</span> y de <span class="math">\text{Poi}(np)</span>. La lectura da la media y la varianza simuladas, la frecuencia de meses con ocho o más siniestros frente a <span class="math">0{,}0493</span> y <span class="math">0{,}0511</span>, y la semilla.</p><style>
+[id="08-lab-5"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Meses simulados
+    <select id="p8e-T">
+      <option value="12">12 (un año)</option>
+      <option value="120">120 (diez años)</option>
+      <option value="1200" selected>1200</option>
+      <option value="12000">12 000</option>
+      <option value="100000">100 000</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Pólizas n = <output id="p8e-n-o"></output><input id="p8e-n" type="range" min="50" max="400" step="10" value="200"></label>
+  <label class="ctl">Probabilidad de siniestro p = <output id="p8e-p-o"></output><input id="p8e-p" type="range" min="0.005" max="0.05" step="0.001" value="0.02"></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="p8e-go">Simular</button><button type="button" id="p8e-sem">Otra semilla</button><button type="button" id="p8e-cart">La cartera (200; 0,02)</button></div>
+<canvas id="p8e-cv" role="img" aria-label="Histograma del número de siniestros en los meses simulados, en gris, junto con las barras de la binomial de n pólizas y probabilidad p, en azul, y de la Poisson de media n p, en verde."></canvas>
+<p class="hint">En cada mes simulado, cada una de las n pólizas tiene un siniestro con probabilidad p, de manera independiente. Con 100 000 meses son hasta 40 millones de ensayos: la página los corre por tandas.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>meses simulados</span><span><i style="background:var(--accent)"></i>Bin(n, p)</span><span><i style="background:var(--good)"></i>Poi(np)</span></div>
+<div class="readout texto" id="p8e-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Dónde viven estos modelos.</b> El muestreo de aceptación de la industria decide si se acepta un lote revisando una muestra sin reemplazo: la probabilidad de aceptar es hipergeométrica, y cuando el lote es grande las tablas de muestreo usan la binomial o la Poisson en su lugar. Las pruebas A/B cuentan conversiones con la binomial. Los centros de llamadas modelan con la Poisson las llamadas que llegan en cada intervalo para dimensionar cuántos agentes poner (<a href="https://aaramirez.github.io/mate-procesos-estocasticos/temario.html" target="_blank" rel="noopener">Procesos estocásticos</a> estudia el proceso de Poisson). Las aseguradoras tarifican la frecuencia de siniestros con modelos lineales generalizados de Poisson o de binomial negativa: en Python, <code>statsmodels</code> trae <code>GLM</code> con <code>families.Poisson</code> y <code>families.NegativeBinomial</code>; en R, <code>glm(family = poisson)</code> y <code>MASS::glm.nb</code>. Cada modelo del capítulo está en <code>scipy.stats</code> (<code>randint</code>, <code>bernoulli</code>, <code>binom</code>, <code>hypergeom</code>, <code>geom</code>, <code>nbinom</code>, <code>poisson</code>) con <code>pmf</code>, <code>cdf</code>, <code>ppf</code>, <code>rvs</code> y <code>stats</code>; ojo, que <code>geom</code> cuenta desde uno y <code>nbinom</code> cuenta fracasos, desde cero, como este curso. En R son <code>dbinom</code>, <code>dhyper</code>, <code>dgeom</code> (desde cero), <code>dnbinom</code> y <code>dpois</code>, y webR los corre en el navegador. La teoría del riesgo usa la Poisson y la binomial negativa como frecuencia del modelo colectivo (<a href="https://aaramirez.github.io/mate-teoria-del-riesgo/temario.html" target="_blank" rel="noopener">Teoría del riesgo</a>).</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="prob08-ejr-1"><p class="enunciado-t"><b>Ejercicio 8.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con la cartera, calcula <span class="math">P(N\le2)</span> con la binomial y con la Poisson, usando la tabla de la última sección.</p></div><details class="pista"><summary>Pista</summary><p>Suma las tres primeras columnas.</p></details><details class="solucion"><summary>Solución</summary><p>Binomial: <span class="math">0{,}0176+0{,}0718+0{,}1458=0{,}2352</span>. Poisson: <span class="math">0{,}0183+0{,}0733+0{,}1465=0{,}2381</span>. La Poisson pone un poco más de masa en los extremos porque su varianza, 4, es mayor que <span class="math">3{,}92</span>.</p></details><div class="ejercicio" id="prob08-ejr-2"><p class="enunciado-t"><b>Ejercicio 8.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un auditor revisa 20 de las 200 pólizas, de las cuales 30 tuvieron siniestro. Calcula la media y la varianza del número de siniestradas en la muestra, sin reemplazo y con reemplazo.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#eq:prob08-hiper-var">(8.3)</a> con <span class="math">q=0{,}15</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Media 3 en los dos casos. Varianza con reemplazo: <span class="math">20\cdot0{,}15\cdot0{,}85=2{,}55</span>; sin reemplazo, <span class="math">2{,}55\cdot\frac{180}{199}=2{,}3065</span>.</p></details><div class="ejercicio" id="prob08-ejr-3"><p class="enunciado-t"><b>Ejercicio 8.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con los meses hasta el primer siniestro <span class="math">X\sim\text{Geo}(0{,}02)</span>, calcula la probabilidad de que el primer siniestro llegue en el segundo año (meses 13 a 24).</p></div><details class="pista"><summary>Pista</summary><p><span class="math">P(12&lt;X\le24)=P(X&gt;12)-P(X&gt;24)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">0{,}98^{12}-0{,}98^{24}=0{,}7847-0{,}6158=0{,}1689</span>. Es <span class="math">0{,}7847\cdot(1-0{,}7847)</span>: llegar limpio al año 12 y después tener un siniestro en los 12 meses siguientes, que por la falta de memoria vale lo mismo que en el primer año.</p></details><div class="ejercicio" id="prob08-ejr-moda"><p class="enunciado-t"><b>Ejercicio 8.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">(n+1)p</span> no es entero, la binomial tiene una única moda, <span class="math">\lfloor(n+1)p\rfloor</span>, y que si es entero tiene dos, <span class="math">(n+1)p-1</span> y <span class="math">(n+1)p</span>. ¿Cuál es la moda de <span class="math">N</span>?</p></div><details class="pista"><summary>Pista</summary><p>Usa el cociente <span class="math">P(X=k)/P(X=k-1)</span> de la sección de la binomial.</p></details><details class="solucion"><summary>Solución</summary><p>El cociente es mayor que 1 si <span class="math">k&lt;(n+1)p</span>, igual a 1 si <span class="math">k=(n+1)p</span> y menor si <span class="math">k&gt;(n+1)p</span>. Las masas crecen hasta el mayor entero menor que <span class="math">(n+1)p</span> y luego decrecen; si <span class="math">(n+1)p</span> es entero, las masas en <span class="math">(n+1)p-1</span> y <span class="math">(n+1)p</span> son iguales. Para <span class="math">N</span>, <span class="math">(n+1)p=4{,}02</span>, y la moda es 4.</p></details><div class="ejercicio" id="prob08-ejr-binneg"><p class="enunciado-t"><b>Ejercicio 8.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que las masas de la binomial negativa suman 1, usando la serie <span class="math">\sum_{k\ge0}\binom{k+r-1}kx^k=(1-x)^{-r}</span> para <span class="math">|x|&lt;1</span>, y demuestra esa serie derivando <span class="math">r-1</span> veces la serie geométrica.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\frac{d^{r-1}}{dx^{r-1}}\frac1{1-x}=\frac{(r-1)!}{(1-x)^r}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Derivar <span class="math">r-1</span> veces <span class="math">\sum_jx^j</span> da <span class="math">\sum_{j\ge r-1}\frac{j!}{(j-r+1)!}x^{j-r+1}=\frac{(r-1)!}{(1-x)^r}</span>. Con <span class="math">k=j-r+1</span> y dividiendo por <span class="math">(r-1)!</span>, sale <span class="math">\sum_k\binom{k+r-1}kx^k=(1-x)^{-r}</span>. Con <span class="math">x=1-p</span>, <span class="math">\sum_kP(Y=k)=p^r\cdot p^{-r}=1</span>.</p></details><div class="ejercicio" id="prob08-ejr-geo0"><p class="enunciado-t"><b>Ejercicio 8.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que la geométrica desde cero cumple <span class="math">P(Y\ge m+n\mid Y\ge m)=P(Y\ge n)</span> y calcula su media con la fórmula de las colas del cap. 7.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">P(Y\ge n)=(1-p)^n</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P(Y\ge n)=P(X&gt;n)=(1-p)^n</span>, y el cociente da <span class="math">(1-p)^{m+n}/(1-p)^m=(1-p)^n</span>. <span class="math">E(Y)=\sum_{k\ge1}P(Y\ge k)=\sum_{k\ge1}(1-p)^k=\frac{1-p}p</span>.</p></details><div class="ejercicio" id="prob08-ejr-cond"><p class="enunciado-t"><b>Ejercicio 8.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sean <span class="math">X\sim\text{Poi}(\lambda)</span> e <span class="math">Y\sim\text{Poi}(\mu)</span> independientes. Demuestra que, condicionada a <span class="math">X+Y=n</span>, <span class="math">X</span> es <span class="math">\text{Bin}\bigl(n,\frac\lambda{\lambda+\mu}\bigr)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">P(X=k\mid X+Y=n)=P(X=k)P(Y=n-k)/P(X+Y=n)</span>, y <span class="math">X+Y\sim\text{Poi}(\lambda+\mu)</span>.</p></details><details class="solucion"><summary>Solución</summary><div class="math-display">\frac{e^{-\lambda}\frac{\lambda^k}{k!}e^{-\mu}\frac{\mu^{n-k}}{(n-k)!}}{e^{-(\lambda+\mu)}\frac{(\lambda+\mu)^n}{n!}}=\binom nk\Bigl(\frac\lambda{\lambda+\mu}\Bigr)^k\Bigl(\frac\mu{\lambda+\mu}\Bigr)^{n-k}.</div><p>Si los siniestros de particulares y de flotas son Poisson independientes, sabido el total, la parte de particulares es binomial.</p></details><div class="ejercicio" id="prob08-ejr-adelgazar"><p class="enunciado-t"><b>Ejercicio 8.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>El número de reclamos de un mes es <span class="math">N\sim\text{Poi}(4)</span>, y cada reclamo, de manera independiente, es fraudulento con probabilidad <span class="math">0{,}05</span>. Demuestra que el número de fraudes del mes es <span class="math">\text{Poi}(0{,}2)</span> y calcula la probabilidad de un mes sin fraudes.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">P(F=k)=\sum_{n\ge k}P(N=n)\binom nk0{,}05^k0{,}95^{n-k}</span>. Saca <span class="math">\frac{(4\cdot0{,}05)^k}{k!}</span> fuera de la suma.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P(F=k)=\sum_{n\ge k}e^{-4}\frac{4^n}{n!}\frac{n!}{k!(n-k)!}0{,}05^k0{,}95^{n-k}=e^{-4}\frac{(0{,}2)^k}{k!}\sum_{j\ge0}\frac{(3{,}8)^j}{j!}=e^{-0{,}2}\frac{0{,}2^k}{k!}</span>. Un mes sin fraudes tiene probabilidad <span class="math">e^{-0{,}2}=0{,}8187</span>. A esta operación se le llama <b>adelgazamiento</b> (<i>thinning</i>) de la Poisson.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Qué modelo es?</h3></div><div class="code-copia"><pre><code>Descríbeme ocho situaciones de conteo (de seguros, de calidad, de llamadas, de juegos) sin nombrar el modelo. Para cada una yo diré qué distribución discreta usar, con sus parámetros, y si es desde cero o desde uno. Corrígeme cuando confunda extraer con reemplazo y sin reemplazo, o contar ensayos y contar fracasos.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi aproximación de Poisson</h3></div><div class="code-copia"><pre><code>Te voy a pasar un cálculo en que aproximo una binomial por una Poisson. Revisa que $n$ sea grande y $p$ chica, que el parámetro sea $\lambda=np$, y estima con la cota de Le Cam cuánto puede equivocarse la aproximación. Dime si la conclusión cambia con el modelo exacto, sin rehacer todo el cálculo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los modelos discretos no se eligen por su fórmula sino por su mecanismo. Un ensayo de dos salidas es una Bernoulli; <span class="math">n</span> ensayos independientes, una binomial; extraer sin reemplazo, una hipergeométrica, que se vuelve binomial cuando la población es grande; esperar el primer éxito, una geométrica, la única distribución sin memoria en los enteros; esperar el <span class="math">r</span>-ésimo, una binomial negativa; muchos ensayos raros, una Poisson, el límite de la binomial con <span class="math">np</span> fijo. Las generatrices dan sus momentos y reconocen sus sumas. El número de siniestros de la cartera es binomial, y la Poisson de media 4 lo aproxima con un error de cinco milésimas en variación total. <b>Cada modelo discreto nace de un mecanismo: ensayos, extracciones o esperas; reconocer el mecanismo es elegir el modelo.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué cuenta la binomial y qué hipótesis pide?</summary><p>Los éxitos en <span class="math">n</span> ensayos de Bernoulli independientes con la misma probabilidad <span class="math">p</span>.</p></details><details><summary>¿Por qué la varianza de la hipergeométrica es menor que la de la binomial con la misma media?</summary><p>Por el factor <span class="math">\frac{N-n}{N-1}&lt;1</span>: sin reemplazo, cada extracción informa sobre las siguientes.</p></details><details><summary>¿Cuánto vale <span class="math">P(X\ge2)</span> en la muestra de 10 pólizas, sin reemplazo y con reemplazo?</summary><p><span class="math">0{,}4590</span> y <span class="math">0{,}4557</span>.</p></details><details><summary>¿Qué distribución con valores en los enteros positivos no tiene memoria?</summary><p>Solo la geométrica.</p></details><details><summary>¿Qué diferencia hay entre la binomial negativa desde cero y desde <span class="math">r</span>?</summary><p>Desde cero cuenta los fracasos antes del <span class="math">r</span>-ésimo éxito; desde <span class="math">r</span> cuenta todos los ensayos, <span class="math">T=Y+r</span>.</p></details><details><summary>¿Qué dice el teorema de aproximación de Poisson?</summary><p>Que si <span class="math">n\to\infty</span> con <span class="math">np_n\to\lambda</span>, cada masa binomial tiende a <span class="math">e^{-\lambda}\lambda^k/k!</span>.</p></details><details><summary>¿Qué distancia en variación total hay entre <span class="math">\text{Bin}(200;0{,}02)</span> y <span class="math">\text{Poi}(4)</span>?</summary><p><span class="math">0{,}00507</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el método de Stein-Chen y cómo da cotas para la aproximación de Poisson cuando los ensayos no son independientes?<small>Pista: busca «Stein-Chen method Poisson approximation dependent events».</small></li><li>¿Qué es la distribución de Poisson inflada en ceros y cuándo se usa para contar siniestros?<small>Pista: busca «zero-inflated Poisson insurance claims».</small></li><li>¿Cómo se obtiene la binomial negativa como una mezcla de Poisson con parámetro gamma?<small>Pista: busca «negative binomial gamma-Poisson mixture overdispersion».</small></li><li>¿Qué es la distribución multinomial y cómo generaliza a la binomial cuando hay más de dos resultados?<small>Pista: busca «multinomial distribution marginal binomial».</small></li><li>¿Qué son los sistemas bonus-malus de los seguros de auto y qué modelo de frecuencia suponen?<small>Pista: busca «bonus-malus system Markov chain claim frequency».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Poisson_distribution" target="_blank" rel="noopener">Poisson distribution <small>la distribución, su historia con Bortkiewicz y sus aplicaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Poisson_limit_theorem" target="_blank" rel="noopener">Poisson limit theorem <small>el teorema de aproximación y sus demostraciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Le_Cam%27s_theorem" target="_blank" rel="noopener">Le Cam's theorem <small>la cota de la distancia entre una suma de Bernoulli y una Poisson, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Negative_binomial_distribution" target="_blank" rel="noopener">Negative binomial distribution <small>las versiones desde cero y desde r, y su uso con sobredispersión, en inglés</small></a><a class="vid" href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html" target="_blank" rel="noopener">The Binomial Distribution en R <small>la documentación de dbinom, pbinom, qbinom y rbinom, en inglés</small></a><a class="vid" href="https://webr.r-wasm.org/latest/" target="_blank" rel="noopener">webR <small>R en el navegador, sin instalar nada, para correr la práctica, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const miles=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  function lgam(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  const lC=(n,k)=>k<0||k>n?-Infinity:lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+  const NS=[20,40,60,100,200,500,1000,2000,3000,5000];
+  let semilla=2026,sim=null;
+  function par(){const N=NS[+$('#p8c-N').value],n=Math.min(+$('#p8c-n').value,N),K=Math.round(0.15*N);return {N,n,K,q:K/N};}
+  function masas(P){const h=[],b=[];for(let k=0;k<=P.n;k++){h.push(Math.exp(lC(P.K,k)+lC(P.N-P.K,P.n-k)-lC(P.N,P.n)));b.push(Math.exp(lC(P.n,k)+k*Math.log(P.q)+(P.n-k)*Math.log(1-P.q)));}return {h,b};}
+  function simular(P){const R=mulberry32(semilla),urna=new Uint8Array(P.N),cnt=new Array(P.n+1).fill(0);
+    for(let r=0;r<1000;r++){for(let i=0;i<P.N;i++)urna[i]=i<P.K?1:0;let x=0;
+      for(let j=0;j<P.n;j++){const i=j+Math.floor(R()*(P.N-j));const t=urna[i];urna[i]=urna[j];urna[j]=t;x+=t;}cnt[x]++;}
+    sim={key:P.N+'-'+P.n+'-'+semilla,cnt};}
+  const dibujar=canvasWidget($('#p8c-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    const P=par(),D=masas(P);const kmax=Math.min(P.n,Math.max(6,Math.ceil(P.n*P.q+4*Math.sqrt(P.n*P.q)+1)));
+    const ver=sim&&sim.key===P.N+'-'+P.n+'-'+semilla;
+    let ym=0;for(let k=0;k<=kmax;k++)ym=Math.max(ym,D.h[k],D.b[k],ver?sim.cnt[k]/1000:0);ym*=1.15;
+    const F=frame(ctx,w,h,{x0:-0.7,x1:kmax+0.7,y0:0,y1:ym,sx:1,etiqueta:v=>v>0&&v<1?fx(v,2):String(Math.round(v))});
+    F.clip();
+    const bw=ver?0.26:0.38;
+    for(let k=0;k<=kmax;k++){
+      const x0=ver?k-1.5*bw:k-bw;
+      ctx.fillStyle=tok('--accent');ctx.fillRect(F.X(x0),F.Y(D.h[k]),F.X(x0+bw)-F.X(x0)-0.5,F.Y(0)-F.Y(D.h[k]));
+      ctx.fillStyle=tok('--warm-soft');ctx.strokeStyle=tok('--warm');ctx.lineWidth=1;const x1=x0+bw;
+      ctx.fillRect(F.X(x1),F.Y(D.b[k]),F.X(x1+bw)-F.X(x1)-0.5,F.Y(0)-F.Y(D.b[k]));ctx.strokeRect(F.X(x1),F.Y(D.b[k]),F.X(x1+bw)-F.X(x1)-0.5,F.Y(0)-F.Y(D.b[k]));
+      if(ver){const f=sim.cnt[k]/1000,x2=x1+bw;ctx.fillStyle=tok('--muted');ctx.globalAlpha=0.6;ctx.fillRect(F.X(x2),F.Y(f),F.X(x2+bw)-F.X(x2)-0.5,F.Y(0)-F.Y(f));ctx.globalAlpha=1;}
+    }
+    ctx.restore();
+  });
+  function leer(){
+    const P=par(),D=masas(P);$('#p8c-N-o').textContent=miles(P.N);$('#p8c-n-o').textContent=P.n;
+    const ph=1-D.h[0]-(D.h[1]||0),pb=1-D.b[0]-(D.b[1]||0);
+    let tv=0;for(let k=0;k<=P.n;k++)tv+=Math.abs(D.h[k]-D.b[k]);tv/=2;
+    const vb=P.n*P.q*(1-P.q),fc=(P.N-P.n)/(P.N-1);
+    let h='<span class="big">N = '+miles(P.N)+', K = '+miles(P.K)+', n = '+P.n+': P(X ≥ 2) = '+fx(ph,4)+' sin reemplazo y '+fx(pb,4)+' con reemplazo</span>';
+    h+='<span>Varianzas: binomial '+fx(vb,4)+'; hipergeométrica '+fx(vb,4)+' × '+fx(fc,4)+' = '+fx(vb*fc,4)+'. Media de las dos: '+fx(P.n*P.q,3)+'. Distancia en variación total: '+fx(tv,5)+'.</span>';
+    const ver=sim&&sim.key===P.N+'-'+P.n+'-'+semilla;
+    if(ver){const f2=1-(sim.cnt[0]+(sim.cnt[1]||0))/1000;h+='<span>1000 muestras sin reemplazo con semilla '+semilla+': frecuencia de X ≥ 2 = '+fx(f2,3)+', frente a '+fx(ph,4)+' exacta.</span>';}
+    else h+='<span>Pulsa «Simular 1000 muestras» para sacar muestras de la urna con semilla '+semilla+'.</span>';
+    h+=P.n/P.N<=0.05?'<span class="ok">La muestra es a lo sumo el 5 % de la urna: sin reemplazo y con reemplazo casi no se distinguen.</span>':'<span class="warn">La muestra es el '+fx(100*P.n/P.N,0)+' % de la urna: el factor (N − n)/(N − 1) achica bastante la varianza.</span>';
+    $('#p8c-out').innerHTML=h;dibujar();
+  }
+  ['#p8c-N','#p8c-n'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#p8c-sim').addEventListener('click',()=>{simular(par());leer();});
+  $('#p8c-sem').addEventListener('click',()=>{semilla=(semilla*1103515245+12345)%2147483647;simular(par());leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const miles=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  function lgam(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  const JM=60,NS=100000;let semilla=2026,cache=null;
+  const cur=()=>$('#p8d-m').value,P=()=>+$('#p8d-p').value,K=()=>+$('#p8d-k').value;
+  function masa(m,p){const a=new Float64Array(JM+40);
+    if(m==='geo')for(let j=1;j<a.length;j++)a[j]=Math.pow(1-p,j-1)*p;
+    else if(m==='uni')for(let j=1;j<=20;j++)a[j]=1/20;
+    else for(let j=1;j<=21;j++){const k=j-1;a[j]=Math.exp(lgam(21)-lgam(k+1)-lgam(21-k)+k*Math.log(p)+(20-k)*Math.log(1-p));}
+    return a;}
+  function simular(){const m=cur(),p=P(),R=mulberry32(semilla),xs=new Int32Array(NS);
+    for(let i=0;i<NS;i++){let x;
+      if(m==='geo'){x=1+Math.floor(Math.log(1-R())/Math.log(1-p));}
+      else if(m==='uni'){x=1+Math.floor(20*R());}
+      else{x=1;for(let t=0;t<20;t++)if(R()<p)x++;}
+      xs[i]=x;}
+    cache={key:m+p+'-'+semilla,xs};}
+  function datos(){const m=cur(),p=P(),k=K();if(!cache||cache.key!==m+p+'-'+semilla)simular();
+    const a=masa(m,p);let cola=0;for(let j=k+1;j<a.length;j++)cola+=a[j];
+    const cond=new Float64Array(JM+1);if(cola>0)for(let j=1;j<=JM;j++)cond[j]=(a[k+j]||0)/cola;
+    const sc=new Float64Array(JM+1);let n=0;for(const x of cache.xs)if(x>k){n++;const j=x-k;if(j<=JM)sc[j]++;}
+    if(n>0)for(let j=1;j<=JM;j++)sc[j]/=n;
+    let tv=0;for(let j=1;j<=JM;j++)tv+=Math.abs(cond[j]-a[j]);tv/=2;
+    return {m,p,k,a,cond,sc,n,cola,tv};}
+  const dibujar=canvasWidget($('#p8d-cv'),w=>w<520?1.15:0.7,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const D=datos();let jmax=D.m==='geo'?Math.min(JM,Math.max(8,Math.ceil(4/D.p))):21;
+    const h1=Math.round(h*0.46);
+    let ym=0;for(let j=1;j<=jmax;j++)ym=Math.max(ym,D.a[j],D.cond[j],D.sc[j]);ym*=1.15;
+    const et=v=>v>0&&v<1?fx(v,2):String(Math.round(v));
+    const F1=frame(ctx,w,h1,{x0:0.3,x1:jmax+0.7,y0:0,y1:ym,sx:jmax>25?5:(jmax>12?2:1),etiqueta:et});
+    F1.clip();for(let j=1;j<=jmax;j++){ctx.fillStyle=j<=D.k?tok('--line'):tok('--accent');ctx.fillRect(F1.X(j-0.35),F1.Y(D.a[j]),F1.X(j+0.35)-F1.X(j-0.35),F1.Y(0)-F1.Y(D.a[j]));}ctx.restore();
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('P(X = j); en gris, j ≤ k',F1.p.l+F1.pw-4,F1.p.t+2);
+    ctx.save();ctx.translate(0,h1+8);
+    const F2=frame(ctx,w,h-h1-8,{x0:0.3,x1:jmax+0.7,y0:0,y1:ym,sx:jmax>25?5:(jmax>12?2:1),etiqueta:et});
+    F2.clip();
+    for(let j=1;j<=jmax;j++){
+      ctx.fillStyle=tok('--accent-soft');ctx.strokeStyle=tok('--accent');ctx.lineWidth=1;ctx.fillRect(F2.X(j-0.38),F2.Y(D.a[j]),F2.X(j+0.38)-F2.X(j-0.38),F2.Y(0)-F2.Y(D.a[j]));ctx.strokeRect(F2.X(j-0.38),F2.Y(D.a[j]),F2.X(j+0.38)-F2.X(j-0.38),F2.Y(0)-F2.Y(D.a[j]));
+      ctx.fillStyle=tok('--muted');ctx.globalAlpha=0.75;ctx.fillRect(F2.X(j-0.16),F2.Y(D.sc[j]),F2.X(j+0.16)-F2.X(j-0.16),F2.Y(0)-F2.Y(D.sc[j]));ctx.globalAlpha=1;
+      ctx.fillStyle=tok('--warm');ctx.fillRect(F2.X(j-0.3),F2.Y(D.cond[j])-1.5,F2.X(j+0.3)-F2.X(j-0.3),3);
+    }
+    ctx.restore();
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('lo que falta, X − k, si X > k',F2.p.l+F2.pw-4,F2.p.t+2);
+    ctx.restore();
+  });
+  function leer(){
+    const D=datos();$('#p8d-p-o').textContent=fx(D.p,2);$('#p8d-k-o').textContent=D.k;
+    $('#p8d-p').disabled=D.m==='uni';
+    let h='<span class="big">P(X > '+D.k+') = '+fx(D.cola,4)+' · de '+miles(NS)+' esperas simuladas, '+miles(D.n)+' superaron '+D.k+' (semilla '+semilla+')</span>';
+    if(D.n===0||D.cola===0){h+='<span class="warn">Ninguna espera supera k: con este modelo, después de '+D.k+' fracasos el éxito ya tuvo que llegar. Baja k.</span>';}
+    else{h+='<span>Distancia en variación total entre la ley de lo que falta y la ley original: '+fx(D.tv,4)+'.</span>';
+      if(D.m==='geo')h+='<span class="ok">Con la geométrica, la ley de X − k dado X > k es la misma Geo('+fx(D.p,2)+') para todo k: P(X − k = 1 | X > k) = '+fx(D.cond[1],4)+' = p. Falta de memoria.</span>';
+      else h+='<span class="warn">Este modelo recuerda: haber esperado '+D.k+' ensayos cambia la ley de lo que falta. P(X − k = 1 | X > k) = '+fx(D.cond[1],4)+', contra P(X = 1) = '+fx(D.a[1],4)+'.</span>';}
+    $('#p8d-out').innerHTML=h;dibujar();
+  }
+  $('#p8d-m').addEventListener('change',leer);['#p8d-p','#p8d-k'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#p8d-sem').addEventListener('click',()=>{semilla=(semilla*1103515245+12345)%2147483647;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const miles=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  function lgam(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  const binp=(k,n,p)=>k<0||k>n||p>=1?0:Math.exp(lgam(n+1)-lgam(k+1)-lgam(n-k+1)+k*Math.log(p)+(n-k)*Math.log(1-p));
+  const poip=(k,l)=>k<0?0:Math.exp(-l+k*Math.log(l)-lgam(k+1));
+  const NS=[5,10,20,50,100,200,500,1000,2000,5000];
+  const L=()=>+$('#p8a-l').value,N=()=>NS[+$('#p8a-n').value];
+  function calc(){const l=L(),n=N(),p=l/n;let tv=0,mx=0,kmx=0,sb=0;const kmax=Math.max(n,Math.ceil(l+12*Math.sqrt(l)+20));
+    for(let k=0;k<=kmax;k++){const b=binp(k,n,p),q=poip(k,l),d=Math.abs(b-q);tv+=d;if(d>mx){mx=d;kmx=k;}}
+    return {l,n,p,tv:tv/2,mx,kmx};}
+  const dibujar=canvasWidget($('#p8a-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    const C=calc(),K=Math.ceil(C.l+4*Math.sqrt(C.l)+3);let ym=0;
+    for(let k=0;k<=K;k++)ym=Math.max(ym,binp(k,C.n,C.p),poip(k,C.l));ym*=1.15;
+    const F=frame(ctx,w,h,{x0:-0.7,x1:K+0.7,y0:0,y1:ym,sx:K>16?2:1,etiqueta:v=>v>0&&v<1?fx(v,2):String(Math.round(v))});
+    F.clip();
+    for(let k=0;k<=K;k++){const b=binp(k,C.n,C.p),q=poip(k,C.l);
+      ctx.fillStyle=tok('--accent');ctx.fillRect(F.X(k-0.38),F.Y(b),F.X(k)-F.X(k-0.38)-0.5,F.Y(0)-F.Y(b));
+      ctx.fillStyle=tok('--good-soft');ctx.strokeStyle=tok('--good');ctx.lineWidth=1;ctx.fillRect(F.X(k)+0.5,F.Y(q),F.X(k+0.38)-F.X(k)-0.5,F.Y(0)-F.Y(q));ctx.strokeRect(F.X(k)+0.5,F.Y(q),F.X(k+0.38)-F.X(k)-0.5,F.Y(0)-F.Y(q));}
+    ctx.restore();
+  });
+  function leer(){
+    const C=calc();$('#p8a-l-o').textContent=fx(C.l,1);$('#p8a-n-o').textContent=miles(C.n);
+    let h=C.p>=1?'<span class="big">Con n = '+miles(C.n)+' y λ = '+fx(C.l,1)+', p = λ/n ≥ 1</span>':'<span class="big">Bin('+miles(C.n)+'; '+(C.p<0.001?C.p.toExponential(2).replace('.',','):fx(C.p,4))+') frente a Poi('+fx(C.l,1)+'): distancia en variación total '+fx(C.tv,5)+'</span>';
+    h+='<span>La mayor diferencia entre masas es '+fx(C.mx,5)+', en k = '+C.kmx+'. Cota de Le Cam: n·p² = λ²/n = '+fx(C.l*C.l/C.n,5)+'. Producto n·d_TV = '+fx(C.n*C.tv,3)+'.</span>';
+    h+='<span>Media de las dos: '+fx(C.l,2)+'. Varianzas: binomial np(1 − p) = '+fx(C.n*C.p*(1-C.p),4)+', Poisson '+fx(C.l,2)+'.</span>';
+    if(C.p>=1)h+='<span class="warn">Con λ ≥ n la binomial no tiene sentido (p ≥ 1): sube n.</span>';
+    else if(C.tv<0.01)h+='<span class="ok">La distancia es menor que 0,01: para cualquier suceso, las dos probabilidades difieren en menos de un punto porcentual.</span>';
+    else h+='<span>Sube n: la distancia baja más o menos como 1/n.</span>';
+    $('#p8a-out').innerHTML=h;dibujar();
+  }
+  ['#p8a-l','#p8a-n'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#p8a-cart').addEventListener('click',()=>{$('#p8a-l').value=4;$('#p8a-n').value=5;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  function lgam(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  const lC=(n,k)=>lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+  const A=()=>+$('#p8b-a').value/100,B=()=>+$('#p8b-b').value/100,Cc=()=>+$('#p8b-c').value/100;
+  const ri=(lo,hi,t)=>Math.round(lo+(hi-lo)*t),rp=(lo,hi,t)=>Math.round((lo+(hi-lo)*t)*100)/100;
+  // cada modelo: etiquetas, parámetros, soporte [lo, hi] y masa
+  const M={
+    uni:{l:['n',null,null],par:()=>({n:ri(2,20,A())}),sop:q=>[1,q.n],pm:(k,q)=>1/q.n,E:q=>(q.n+1)/2,V:q=>(q.n*q.n-1)/12,
+      txt:q=>'P(X = k) = 1/'+q.n+', k = 1, …, '+q.n,v:q=>[q.n]},
+    ber:{l:['p',null,null],par:()=>({p:rp(0.02,0.98,A())}),sop:()=>[0,1],pm:(k,q)=>k?q.p:1-q.p,E:q=>q.p,V:q=>q.p*(1-q.p),
+      txt:q=>'P(X = 1) = '+fx(q.p,2)+', P(X = 0) = '+fx(1-q.p,2),v:q=>[fx(q.p,2)]},
+    bin:{l:['n','p',null],par:()=>({n:ri(1,50,A()),p:rp(0.02,0.98,B())}),sop:q=>[0,q.n],pm:(k,q)=>Math.exp(lC(q.n,k)+k*Math.log(q.p)+(q.n-k)*Math.log(1-q.p)),
+      E:q=>q.n*q.p,V:q=>q.n*q.p*(1-q.p),txt:q=>'P(X = k) = C('+q.n+', k)·'+fx(q.p,2)+'ᵏ·'+fx(1-q.p,2)+'^('+q.n+' − k)',v:q=>[q.n,fx(q.p,2)]},
+    hip:{l:['N','K','n'],par:()=>{const N=ri(10,300,A());const K=Math.max(1,Math.min(N-1,Math.round(N*(0.02+0.96*B()))));const n=Math.max(1,Math.min(N,ri(1,Math.min(50,N),Cc())));return {N,K,n};},
+      sop:q=>[Math.max(0,q.n-q.N+q.K),Math.min(q.n,q.K)],pm:(k,q)=>Math.exp(lC(q.K,k)+lC(q.N-q.K,q.n-k)-lC(q.N,q.n)),
+      E:q=>q.n*q.K/q.N,V:q=>q.n*(q.K/q.N)*(1-q.K/q.N)*(q.N-q.n)/(q.N-1||1),txt:q=>'P(X = k) = C('+q.K+', k)·C('+(q.N-q.K)+', '+q.n+' − k)/C('+q.N+', '+q.n+')',v:q=>[q.N,q.K,q.n]},
+    geo1:{l:['p',null,null],par:()=>({p:rp(0.05,0.95,A())}),sop:q=>[1,cola(q,1)],pm:(k,q)=>Math.pow(1-q.p,k-1)*q.p,E:q=>1/q.p,V:q=>(1-q.p)/(q.p*q.p),
+      txt:q=>'P(X = k) = '+fx(1-q.p,2)+'^(k − 1)·'+fx(q.p,2)+', k = 1, 2, …',v:q=>[fx(q.p,2)]},
+    geo0:{l:['p',null,null],par:()=>({p:rp(0.05,0.95,A())}),sop:q=>[0,cola(q,0)],pm:(k,q)=>Math.pow(1-q.p,k)*q.p,E:q=>(1-q.p)/q.p,V:q=>(1-q.p)/(q.p*q.p),
+      txt:q=>'P(Y = k) = '+fx(1-q.p,2)+'ᵏ·'+fx(q.p,2)+', k = 0, 1, …',v:q=>[fx(q.p,2)]},
+    bn0:{l:['r','p',null],par:()=>({r:ri(1,10,A()),p:rp(0.1,0.95,B())}),sop:q=>[0,cola(q,0)],pm:(k,q)=>Math.exp(lC(k+q.r-1,k)+q.r*Math.log(q.p)+k*Math.log(1-q.p)),
+      E:q=>q.r*(1-q.p)/q.p,V:q=>q.r*(1-q.p)/(q.p*q.p),txt:q=>'P(Y = k) = C(k + '+(q.r-1)+', k)·'+fx(q.p,2)+'^'+q.r+'·'+fx(1-q.p,2)+'ᵏ',v:q=>[q.r,fx(q.p,2)]},
+    bnr:{l:['r','p',null],par:()=>({r:ri(1,10,A()),p:rp(0.1,0.95,B())}),sop:q=>[q.r,cola(q,q.r)],pm:(n,q)=>n<q.r?0:Math.exp(lC(n-1,q.r-1)+q.r*Math.log(q.p)+(n-q.r)*Math.log(1-q.p)),
+      E:q=>q.r/q.p,V:q=>q.r*(1-q.p)/(q.p*q.p),txt:q=>'P(T = n) = C(n − 1, '+(q.r-1)+')·'+fx(q.p,2)+'^'+q.r+'·'+fx(1-q.p,2)+'^(n − '+q.r+'), n ≥ '+q.r,v:q=>[q.r,fx(q.p,2)]},
+    poi:{l:['λ',null,null],par:()=>({l:rp(0.2,20,A())}),sop:q=>[0,cola(q,0)],pm:(k,q)=>Math.exp(-q.l+k*Math.log(q.l)-lgam(k+1)),E:q=>q.l,V:q=>q.l,
+      txt:q=>'P(X = k) = e^(−'+fx(q.l,2)+')·'+fx(q.l,2)+'ᵏ/k!',v:q=>[fx(q.l,2)]}
+  };
+  let modelo='bin';
+  function cola(q,lo){const m=M[modelo];let s=0,k=lo;while(s<1-1e-9&&k<lo+2000){s+=m.pm(k,q);k++;}return Math.max(k-1,lo+1);}
+  let semilla=2026;const NS=10000;
+  function tabla(){const m=M[modelo],q=m.par(),[lo,hi]=m.sop(q),p=[];for(let k=lo;k<=hi;k++)p.push(m.pm(k,q));return {m,q,lo,hi,p};}
+  function simular(T){const R=mulberry32(semilla),F=[];let s=0;T.p.forEach(v=>{s+=v;F.push(s);});const cnt=new Array(T.p.length).fill(0);let m1=0,m2=0;
+    for(let i=0;i<NS;i++){const u=R()*s;let a=0,b=F.length-1;while(a<b){const c=(a+b)>>1;if(F[c]>=u)b=c;else a=c+1;}cnt[a]++;const x=T.lo+a;m1+=x;m2+=x*x;}
+    m1/=NS;return {cnt,m1,v:m2/NS-m1*m1};}
+  let T=null,S=null;
+  const dibujar=canvasWidget($('#p8b-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    if(!T){T=tabla();S=simular(T);}
+    let hi=T.hi;const E=T.m.E(T.q),sd=Math.sqrt(T.m.V(T.q));hi=Math.min(hi,Math.max(T.lo+3,Math.ceil(E+4.5*sd)));
+    let ym=0;for(let k=T.lo;k<=hi;k++){ym=Math.max(ym,T.p[k-T.lo],S.cnt[k-T.lo]/NS);}ym*=1.15;
+    const span=hi-T.lo;
+    const F=frame(ctx,w,h,{x0:T.lo-0.7,x1:hi+0.7,y0:0,y1:ym,sx:span>40?10:span>16?2:1,etiqueta:v=>v>0&&v<1?fx(v,2):String(Math.round(v))});
+    F.clip();
+    ctx.fillStyle=tok('--warm-soft');ctx.globalAlpha=0.6;ctx.fillRect(F.X(E-sd),F.p.t,F.X(E+sd)-F.X(E-sd),F.ph);ctx.globalAlpha=1;
+    for(let k=T.lo;k<=hi;k++){const i=k-T.lo,b=T.p[i],f=S.cnt[i]/NS,bw=Math.min(0.38,0.38);
+      ctx.fillStyle=tok('--accent');ctx.fillRect(F.X(k-bw),F.Y(b),F.X(k)-F.X(k-bw),F.Y(0)-F.Y(b));
+      ctx.fillStyle=tok('--muted');ctx.globalAlpha=0.6;ctx.fillRect(F.X(k),F.Y(f),F.X(k+bw)-F.X(k),F.Y(0)-F.Y(f));ctx.globalAlpha=1;}
+    ctx.restore();
+    ctx.fillStyle=tok('--warm');const x=F.X(E),y=F.Y(0);ctx.beginPath();ctx.moveTo(x,y-2);ctx.lineTo(x-7,y-14);ctx.lineTo(x+7,y-14);ctx.closePath();ctx.fill();
+  });
+  function leer(){
+    modelo=$('#p8b-m').value;const m=M[modelo];
+    [1,2,3].forEach(i=>{const l=m.l[i-1];$('#p8b-l'+i).textContent=l||'(sin uso)';$('#p8b-'+'abc'[i-1]).disabled=!l;});
+    T=tabla();S=simular(T);
+    const v=m.v(T.q);['a','b','c'].forEach((c,i)=>$('#p8b-'+c+'-o').textContent=v[i]!==undefined?v[i]:'—');
+    const E=m.E(T.q),V=m.V(T.q);
+    let h='<span class="big">'+m.txt(T.q)+'</span>';
+    h+='<span>Exactas: E = '+fx(E,4)+', Var = '+fx(V,4)+', σ = '+fx(Math.sqrt(V),4)+'. Simuladas ('+'10 000'+' valores, semilla '+semilla+'): media '+fx(S.m1,4)+', varianza '+fx(S.v,4)+'.</span>';
+    const r=E>0?V/E:0;
+    h+='<span>Cociente varianza/media = '+fx(r,3)+(r<0.999?': menor que 1, subdispersión (como la binomial).':(r<1.001?': igual a 1, como la Poisson.':': mayor que 1, sobredispersión (como la binomial negativa y la geométrica).'))+'</span>';
+    $('#p8b-out').innerHTML=h;dibujar();
+  }
+  $('#p8b-m').addEventListener('change',leer);['#p8b-a','#p8b-b','#p8b-c'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#p8b-sem').addEventListener('click',()=>{semilla=(semilla*1103515245+12345)%2147483647;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const fx=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const miles=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  function lgam(z){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);const t=z+g+0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  const binp=(k,n,p)=>k<0||k>n?0:Math.exp(lgam(n+1)-lgam(k+1)-lgam(n-k+1)+k*Math.log(p)+(n-k)*Math.log(1-p));
+  const poip=(k,l)=>Math.exp(-l+k*Math.log(l)-lgam(k+1));
+  let semilla=2026,est=null,trabajo=0;
+  const par=()=>({n:+$('#p8e-n').value,p:+$('#p8e-p').value,T:+$('#p8e-T').value});
+  function simular(){
+    const P=par(),id=++trabajo,R=mulberry32(semilla),cnt=new Float64Array(P.n+1);let hecho=0,s1=0,s2=0;
+    est={P,cnt,hecho,s1,s2,listo:false,sem:semilla};
+    const tanda=Math.max(200,Math.floor(400000/P.n));
+    function paso(){if(id!==trabajo)return;const fin=Math.min(P.T,hecho+tanda);
+      for(;hecho<fin;hecho++){let c=0;for(let i=0;i<P.n;i++)if(R()<P.p)c++;cnt[c]++;s1+=c;s2+=c*c;}
+      est.hecho=hecho;est.s1=s1;est.s2=s2;est.listo=hecho>=P.T;leer();
+      if(!est.listo)requestAnimationFrame(paso);}
+    paso();
+  }
+  const dibujar=canvasWidget($('#p8e-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    const P=par(),l=P.n*P.p,K=Math.ceil(l+4.5*Math.sqrt(l)+2);
+    let ym=0;for(let k=0;k<=K;k++)ym=Math.max(ym,binp(k,P.n,P.p),poip(k,l));
+    const ok=est&&est.hecho>0&&est.P.n===P.n&&est.P.p===P.p;
+    if(ok)for(let k=0;k<=K;k++)ym=Math.max(ym,est.cnt[k]/est.hecho);ym*=1.15;
+    const F=frame(ctx,w,h,{x0:-0.7,x1:K+0.7,y0:0,y1:ym,sx:K>16?2:1,etiqueta:v=>v>0&&v<1?fx(v,2):String(Math.round(v))});
+    F.clip();const bw=0.26;
+    for(let k=0;k<=K;k++){
+      if(ok){const f=est.cnt[k]/est.hecho;ctx.fillStyle=tok('--muted');ctx.globalAlpha=0.6;ctx.fillRect(F.X(k-1.5*bw),F.Y(f),F.X(k-0.5*bw)-F.X(k-1.5*bw)-0.5,F.Y(0)-F.Y(f));ctx.globalAlpha=1;}
+      const b=binp(k,P.n,P.p),q=poip(k,l);
+      ctx.fillStyle=tok('--accent');ctx.fillRect(F.X(k-0.5*bw),F.Y(b),F.X(k+0.5*bw)-F.X(k-0.5*bw)-0.5,F.Y(0)-F.Y(b));
+      ctx.fillStyle=tok('--good-soft');ctx.strokeStyle=tok('--good');ctx.lineWidth=1;ctx.fillRect(F.X(k+0.5*bw),F.Y(q),F.X(k+1.5*bw)-F.X(k+0.5*bw)-0.5,F.Y(0)-F.Y(q));ctx.strokeRect(F.X(k+0.5*bw),F.Y(q),F.X(k+1.5*bw)-F.X(k+0.5*bw)-0.5,F.Y(0)-F.Y(q));
+    }
+    ctx.restore();
+  });
+  function leer(){
+    const P=par(),l=P.n*P.p;$('#p8e-n-o').textContent=P.n;$('#p8e-p-o').textContent=fx(P.p,3);
+    let cb=0,cp=0;for(let k=8;k<=P.n;k++)cb+=binp(k,P.n,P.p);for(let k=0;k<8;k++)cp+=poip(k,l);cp=1-cp;
+    let h='';
+    const ok=est&&est.hecho>0&&est.P.n===P.n&&est.P.p===P.p;
+    if(ok){const m=est.s1/est.hecho,v=est.s2/est.hecho-m*m;let c8=0;for(let k=8;k<=P.n;k++)c8+=est.cnt[k];
+      h+='<span class="big">'+miles(est.hecho)+(est.listo?'':' de '+miles(est.P.T))+' meses (semilla '+est.sem+'): media '+fx(m,3)+', varianza '+fx(v,3)+'</span>';
+      h+='<span>Meses con 8 o más siniestros: '+miles(c8)+', frecuencia '+fx(c8/est.hecho,4)+'. Exacto: binomial '+fx(cb,4)+', Poisson '+fx(cp,4)+'.</span>';
+      if(est.listo&&est.hecho<1000)h+='<span class="warn">Con pocos meses, el histograma todavía salta mucho: prueba con 12 000 o 100 000.</span>';
+    }else h+='<span class="big">Pulsa «Simular» para generar los meses con semilla '+semilla+'.</span>';
+    h+='<span>Bin('+P.n+'; '+fx(P.p,3)+'): media '+fx(l,2)+', varianza '+fx(l*(1-P.p),3)+'. Poi('+fx(l,2)+'): media y varianza '+fx(l,2)+'.</span>';
+    $('#p8e-out').innerHTML=h;dibujar();
+  }
+  $('#p8e-go').addEventListener('click',simular);
+  $('#p8e-sem').addEventListener('click',()=>{semilla=(semilla*1103515245+12345)%2147483647;simular();});
+  $('#p8e-cart').addEventListener('click',()=>{$('#p8e-n').value=200;$('#p8e-p').value=0.02;simular();});
+  ['#p8e-n','#p8e-p'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#p8e-T').addEventListener('change',simular);
+  simular();
+})();
+</script>
+</body>
+</html>

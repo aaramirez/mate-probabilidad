@@ -415,9 +415,9 @@ La chi-cuadrado, la t de Student, la F de Snedecor y la z de Fisher, centrales y
 
 - Construye la chi-cuadrado sumando cuadrados de normales uno a uno y mira su densidad tomar forma
 - La t contra la normal: sube los grados de libertad y mira cómo se adelgazan las colas
-- No centralidad: desplaza las medias de las normales y mira la chi-cuadrado no central correrse a la derecha según λ
+- No centralidad: desplaza las medias de las normales y mira la chi-cuadrado no central correrse a la derecha según el parámetro δ
 - La F como cociente: elige los grados del numerador y del denominador y mira la densidad F sobre el histograma de cocientes de chi-cuadrado simuladas
-- La z de Fisher: cambia los grados y mira cómo ½ log F vuelve casi simétrica una densidad sesgada
+- La z de Fisher: cambia los grados y mira cómo ½ log F acerca a la normal una densidad sesgada
 
 **Prácticas**
 
