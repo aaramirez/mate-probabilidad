@@ -31,7 +31,7 @@ La suma de cuadrados $\sum X_i^2$ es la forma de $A=I$. La suma de los cuadrados
 
 La idea: un número es su propia traza, y la traza deja rotar los factores de un producto.
 
-**Demostración · [Teorema 16.2](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-media).** Como $X^\top AX$ es un número, $X^\top AX=\operatorname{tr}(X^\top AX)=\operatorname{tr}(AXX^\top)$. La traza y la esperanza son lineales y conmutan, así que $E(X^\top AX)=\operatorname{tr}\big(A\,E(XX^\top)\big)$, y $E(XX^\top)=\Sigma+\mu\mu^\top$ ([cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html)). Queda $\operatorname{tr}(A\Sigma)+\operatorname{tr}(A\mu\mu^\top)=\operatorname{tr}(A\Sigma)+\mu^\top A\mu$. $\blacksquare$
+**Demostración · [Teorema 16.2](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-media).** Como $X^\top AX$ es un número, $X^\top AX=\operatorname{tr}(X^\top AX)=\operatorname{tr}(AXX^\top)$. La traza y la esperanza son lineales y conmutan, así que $E(X^\top AX)=\operatorname{tr}\big(A\,E(XX^\top)\big)$, y $E(XX^\top)=\Sigma+\mu\mu^\top$ ([cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html)). Queda $\operatorname{tr}(A\Sigma)+\operatorname{tr}(A\mu\mu^\top)=\operatorname{tr}(A\Sigma)+\mu^\top A\mu$.
 
 ∎
 
@@ -51,7 +51,7 @@ $$
 
 para $|t|<1/(2\max_i|\lambda_i|)$.
 
-**Demostración · [Teorema 16.3](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-diag).** El teorema espectral da $Q$ y $\Lambda$ ([Álgebra lineal avanzada](https://aaramirez.github.io/mate-algebra-lineal-avanzada/09-teorema-espectral.html)). Sea $Y=Q^\top X$. Por las transformaciones lineales del [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html), $Y\sim N_n(0,Q^\top Q)=N_n(0,I)$, y $X^\top AX=X^\top Q\Lambda Q^\top X=Y^\top\Lambda Y=\sum\lambda_iY_i^2$. Los $\lambda_iY_i^2$ son independientes, con varianza $\lambda_i^2\cdot2$, y $\sum\lambda_i^2=\operatorname{tr}(\Lambda^2)=\operatorname{tr}(A^2)$. Por el [cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html), $E(e^{t\lambda_iY_i^2})=(1-2t\lambda_i)^{-1/2}$ si $2t\lambda_i<1$; el producto de estos factores es [(16.2)](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#eq:prob16-mgf), porque $\det(I-2tA)=\det(Q(I-2t\Lambda)Q^\top)=\prod(1-2t\lambda_i)$. $\blacksquare$
+**Demostración · [Teorema 16.3](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-diag).** El teorema espectral da $Q$ y $\Lambda$ ([Álgebra lineal avanzada](https://aaramirez.github.io/mate-algebra-lineal-avanzada/09-teorema-espectral.html)). Sea $Y=Q^\top X$. Por las transformaciones lineales del [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html), $Y\sim N_n(0,Q^\top Q)=N_n(0,I)$, y $X^\top AX=X^\top Q\Lambda Q^\top X=Y^\top\Lambda Y=\sum\lambda_iY_i^2$. Los $\lambda_iY_i^2$ son independientes, con varianza $\lambda_i^2\cdot2$, y $\sum\lambda_i^2=\operatorname{tr}(\Lambda^2)=\operatorname{tr}(A^2)$. Por el [cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html), $E(e^{t\lambda_iY_i^2})=(1-2t\lambda_i)^{-1/2}$ si $2t\lambda_i<1$; el producto de estos factores es [(16.2)](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#eq:prob16-mgf), porque $\det(I-2tA)=\det(Q(I-2t\Lambda)Q^\top)=\prod(1-2t\lambda_i)$.
 
 ∎
 
@@ -77,7 +77,7 @@ La idea: las dos generatrices son potencias de polinomios en $t$; si coinciden c
 
 **Demostración · [Teorema 16.5](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem).** (⇐) Si $A^2=A$ y $Av=\lambda v$ con $v\neq0$, entonces $\lambda v=A^2v=\lambda^2v$, así que $\lambda\in\{0,1\}$. Si $r$ valores propios valen $1$, [(16.1)](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#eq:prob16-diag) da $X^\top AX\overset d=Y_1^2+\cdots+Y_r^2\sim\chi^2_r$, y $r$ es el número de valores propios no nulos, es decir, el rango, y también la suma de los valores propios, la traza.
 
-(⇒) Si $X^\top AX\sim\chi^2_r$, las generatrices coinciden cerca de $0$: $\prod_i(1-2t\lambda_i)^{-1/2}=(1-2t)^{-r/2}$. Elevando a $-2$, $\prod_{i=1}^n(1-2t\lambda_i)=(1-2t)^r$ en un intervalo alrededor de $0$. Los dos lados son polinomios en $t$; si coinciden en infinitos puntos, son el mismo polinomio. Las raíces del lado derecho son $t=\frac12$ con multiplicidad $r$; las del izquierdo, los $\frac1{2\lambda_i}$ con $\lambda_i\neq0$. Así, exactamente $r$ de los $\lambda_i$ son no nulos, y todos valen $1$; los demás son $0$. Entonces $A=Q\Lambda Q^\top$ con $\Lambda^2=\Lambda$, y $A^2=Q\Lambda^2Q^\top=A$. $\blacksquare$
+(⇒) Si $X^\top AX\sim\chi^2_r$, las generatrices coinciden cerca de $0$: $\prod_i(1-2t\lambda_i)^{-1/2}=(1-2t)^{-r/2}$. Elevando a $-2$, $\prod_{i=1}^n(1-2t\lambda_i)=(1-2t)^r$ en un intervalo alrededor de $0$. Los dos lados son polinomios en $t$; si coinciden en infinitos puntos, son el mismo polinomio. Las raíces del lado derecho son $t=\frac12$ con multiplicidad $r$; las del izquierdo, los $\frac1{2\lambda_i}$ con $\lambda_i\neq0$. Así, exactamente $r$ de los $\lambda_i$ son no nulos, y todos valen $1$; los demás son $0$. Entonces $A=Q\Lambda Q^\top$ con $\Lambda^2=\Lambda$, y $A^2=Q\Lambda^2Q^\top=A$.
 
 ∎
 
@@ -87,7 +87,7 @@ Una proyección de rango $r$ se escribe $A=VV^\top$, con $V$ de $n\times r$ y co
 
 **Corolario 16.6** (con media y con covarianza). (a) Si $X\sim N_n(\mu,I)$ y $A$ es simétrica e idempotente de rango $r$, entonces $X^\top AX\sim\chi^2_r(\delta)$ con $\delta=\mu^\top A\mu$. (b) Si $X\sim N_n(\mu,\Sigma)$ con $\Sigma$ definida positiva y $A\Sigma A=A$, entonces $X^\top AX\sim\chi^2_r(\mu^\top A\mu)$ con $r=\operatorname{rango}(A)$; si $\mu=0$, la condición $A\Sigma A=A$ también es necesaria.
 
-**Demostración · [Corolario 16.6](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem-media).** (a) Con $A=VV^\top$, $V^\top X\sim N_r(V^\top\mu,V^\top V)=N_r(V^\top\mu,I)$, y $X^\top AX=\|V^\top X\|^2\sim\chi^2_r(\|V^\top\mu\|^2)$ por la definición del cap. 15, con $\|V^\top\mu\|^2=\mu^\top VV^\top\mu=\mu^\top A\mu$. (b) Sea $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$ y $C=\Sigma^{1/2}A\Sigma^{1/2}$, simétrica, de modo que $X^\top AX=W^\top CW$. Como $\Sigma^{1/2}$ es invertible, $C^2=C$ equivale a $\Sigma^{1/2}A\Sigma A\Sigma^{1/2}=\Sigma^{1/2}A\Sigma^{1/2}$, es decir, a $A\Sigma A=A$, y $\operatorname{rango}(C)=\operatorname{rango}(A)$. Por (a), $W^\top CW\sim\chi^2_r(\delta)$ con $\delta=\mu^\top\Sigma^{-1/2}C\Sigma^{-1/2}\mu=\mu^\top A\mu$. Si $\mu=0$, el [Teorema 16.5](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem) aplicado a $W^\top CW$ da la necesidad. $\blacksquare$
+**Demostración · [Corolario 16.6](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem-media).** (a) Con $A=VV^\top$, $V^\top X\sim N_r(V^\top\mu,V^\top V)=N_r(V^\top\mu,I)$, y $X^\top AX=\|V^\top X\|^2\sim\chi^2_r(\|V^\top\mu\|^2)$ por la definición del cap. 15, con $\|V^\top\mu\|^2=\mu^\top VV^\top\mu=\mu^\top A\mu$. (b) Sea $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$ y $C=\Sigma^{1/2}A\Sigma^{1/2}$, simétrica, de modo que $X^\top AX=W^\top CW$. Como $\Sigma^{1/2}$ es invertible, $C^2=C$ equivale a $\Sigma^{1/2}A\Sigma A\Sigma^{1/2}=\Sigma^{1/2}A\Sigma^{1/2}$, es decir, a $A\Sigma A=A$, y $\operatorname{rango}(C)=\operatorname{rango}(A)$. Por (a), $W^\top CW\sim\chi^2_r(\delta)$ con $\delta=\mu^\top\Sigma^{-1/2}C\Sigma^{-1/2}\mu=\mu^\top A\mu$. Si $\mu=0$, el [Teorema 16.5](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem) aplicado a $W^\top CW$ da la necesidad.
 
 ∎
 
@@ -176,7 +176,7 @@ La idea: la forma cuadrática es una función de las coordenadas de $X$ en los v
 
 **Demostración · [Teorema 16.7](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-lineal).** Primero con $\Sigma=I$. Escribe $A=Q_r\Lambda_rQ_r^\top$, donde $Q_r$ ($n\times r$) tiene por columnas los vectores propios ortonormales de valor propio no nulo y $\Lambda_r$ es diagonal invertible. Si $BA=0$, multiplicando por la derecha por $Q_r\Lambda_r^{-1}$ y usando $Q_r^\top Q_r=I$, sale $BQ_r=0$. El vector $(BX,Q_r^\top X)$ es normal, porque es una transformación lineal de $X$, y $\operatorname{Cov}(BX,Q_r^\top X)=BQ_r=0$. Por el [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html), $BX$ y $Q_r^\top X$ son independientes, y $X^\top AX=(Q_r^\top X)^\top\Lambda_r(Q_r^\top X)$ es una función de $Q_r^\top X$: es independiente de $BX$.
 
-Con $\Sigma$ general, $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$, $BX=(B\Sigma^{1/2})W$ y $X^\top AX=W^\top(\Sigma^{1/2}A\Sigma^{1/2})W$. La condición del caso anterior es $(B\Sigma^{1/2})(\Sigma^{1/2}A\Sigma^{1/2})=B\Sigma A\Sigma^{1/2}=0$, que equivale a $B\Sigma A=0$. $\blacksquare$
+Con $\Sigma$ general, $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$, $BX=(B\Sigma^{1/2})W$ y $X^\top AX=W^\top(\Sigma^{1/2}A\Sigma^{1/2})W$. La condición del caso anterior es $(B\Sigma^{1/2})(\Sigma^{1/2}A\Sigma^{1/2})=B\Sigma A\Sigma^{1/2}=0$, que equivale a $B\Sigma A=0$.
 
 ∎
 
@@ -184,7 +184,7 @@ Con $\Sigma$ general, $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$, $BX=(B\Sig
 
 **Corolario 16.8** (la media y las desviaciones). Si $X_1,\dots,X_n$ son independientes $N(\mu,\sigma^2)$, entonces $\bar X$ y $\sum(X_i-\bar X)^2$ son independientes.
 
-**Demostración · [Corolario 16.8](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-media-varianza).** $X\sim N_n(\mu\mathbf 1,\sigma^2I)$, $\bar X=BX$ con $B=\frac1n\mathbf 1^\top$, y $\sum(X_i-\bar X)^2=X^\top AX$ con $A=I-\frac1nJ$. Como $\mathbf 1^\top J=n\mathbf 1^\top$, $B(\sigma^2I)A=\frac{\sigma^2}n(\mathbf 1^\top-\mathbf 1^\top)=0$, y se aplica el [Teorema 16.7](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-lineal). $\blacksquare$
+**Demostración · [Corolario 16.8](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-media-varianza).** $X\sim N_n(\mu\mathbf 1,\sigma^2I)$, $\bar X=BX$ con $B=\frac1n\mathbf 1^\top$, y $\sum(X_i-\bar X)^2=X^\top AX$ con $A=I-\frac1nJ$. Como $\mathbf 1^\top J=n\mathbf 1^\top$, $B(\sigma^2I)A=\frac{\sigma^2}n(\mathbf 1^\top-\mathbf 1^\top)=0$, y se aplica el [Teorema 16.7](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-lineal).
 
 ∎
 
@@ -212,7 +212,7 @@ $$
 \det(I-2sA-2tB)=\det(I-2sA)\,\det(I-2tB)
 $$
 
-en un entorno de $(0,0)$. Los dos lados son polinomios en $(s,t)$, así que la igualdad vale para todo $s$, $t$ reales (dos polinomios que coinciden en un abierto son iguales); se reescala para quitar los doses. Elige la base en la que $A=\operatorname{diag}(\Lambda_1,0)$, con $\Lambda_1$ invertible de $r\times r$, y escribe $B$ en bloques $B_{11}$, $B_{12}$, $B_{21}=B_{12}^\top$, $B_{22}$. Divide los dos lados por $s^r$ y haz $s\to\infty$. A la izquierda, dividir las $r$ primeras filas de $I-sA-tB$ por $s$ deja una matriz que tiende a $\begin{pmatrix}-\Lambda_1&0\\-tB_{21}&I-tB_{22}\end{pmatrix}$, con determinante $\det(-\Lambda_1)\det(I-tB_{22})$; a la derecha, $\det(I-sA)/s^r\to\det(-\Lambda_1)$. Queda $\det(I-tB_{22})=\det(I-tB)$ para todo $t$. Como $\det(I-tC)=\prod(1-t\gamma_i)$ sobre los valores propios $\gamma_i$ de $C$, la igualdad dice que $B_{22}$ y $B$ tienen los mismos valores propios no nulos, con su multiplicidad, y por lo tanto la misma suma de cuadrados de valores propios: $\operatorname{tr}(B^2)=\operatorname{tr}(B_{22}^2)$. Pero $\operatorname{tr}(B^2)=\|B_{11}\|^2+2\|B_{12}\|^2+\|B_{22}\|^2$, con $\|\cdot\|$ la norma de Frobenius (la raíz de la suma de los cuadrados de las entradas). Entonces $B_{11}=0$ y $B_{12}=0$, $B=\operatorname{diag}(0,B_{22})$ y $AB=\operatorname{diag}(\Lambda_1,0)\operatorname{diag}(0,B_{22})=0$. $\blacksquare$
+en un entorno de $(0,0)$. Los dos lados son polinomios en $(s,t)$, así que la igualdad vale para todo $s$, $t$ reales (dos polinomios que coinciden en un abierto son iguales); se reescala para quitar los doses. Elige la base en la que $A=\operatorname{diag}(\Lambda_1,0)$, con $\Lambda_1$ invertible de $r\times r$, y escribe $B$ en bloques $B_{11}$, $B_{12}$, $B_{21}=B_{12}^\top$, $B_{22}$. Divide los dos lados por $s^r$ y haz $s\to\infty$. A la izquierda, dividir las $r$ primeras filas de $I-sA-tB$ por $s$ deja una matriz que tiende a $\begin{pmatrix}-\Lambda_1&0\\-tB_{21}&I-tB_{22}\end{pmatrix}$, con determinante $\det(-\Lambda_1)\det(I-tB_{22})$; a la derecha, $\det(I-sA)/s^r\to\det(-\Lambda_1)$. Queda $\det(I-tB_{22})=\det(I-tB)$ para todo $t$. Como $\det(I-tC)=\prod(1-t\gamma_i)$ sobre los valores propios $\gamma_i$ de $C$, la igualdad dice que $B_{22}$ y $B$ tienen los mismos valores propios no nulos, con su multiplicidad, y por lo tanto la misma suma de cuadrados de valores propios: $\operatorname{tr}(B^2)=\operatorname{tr}(B_{22}^2)$. Pero $\operatorname{tr}(B^2)=\|B_{11}\|^2+2\|B_{12}\|^2+\|B_{22}\|^2$, con $\|\cdot\|$ la norma de Frobenius (la raíz de la suma de los cuadrados de las entradas). Entonces $B_{11}=0$ y $B_{12}=0$, $B=\operatorname{diag}(0,B_{22})$ y $AB=\operatorname{diag}(\Lambda_1,0)\operatorname{diag}(0,B_{22})=0$.
 
 ∎
 
@@ -246,7 +246,7 @@ La idea: si los rangos suman $n$, los vectores propios de todas las $A_i$, junto
 
 (b)⇒(a). En una idempotente simétrica los valores propios son $0$ y $1$, y el rango es la traza. Entonces $\sum r_i=\sum\operatorname{tr}(A_i)=\operatorname{tr}(I)=n$.
 
-(c)⇒(b). $A_i=A_iI=A_i(A_1+\cdots+A_k)=A_i^2$, porque los demás productos son cero. $\blacksquare$
+(c)⇒(b). $A_i=A_iI=A_i(A_1+\cdots+A_k)=A_i^2$, porque los demás productos son cero.
 
 ∎
 

@@ -67,7 +67,7 @@ $$
 \sum_j q_jg_j=\sum_j q_jc_j-\Bigl(\sum_j q_j\Bigr)\Bigl(\sum_i c_iq_i\Bigr)=\sum_j q_jc_j-\sum_i c_iq_i=0.
 $$
 
-Si los precios son no negativos y suman 1, un promedio ponderado igual a 0 no puede venir de números todos negativos: algún $g_j\ge0$, y la pérdida no está garantizada. $\blacksquare$
+Si los precios son no negativos y suman 1, un promedio ponderado igual a 0 no puede venir de números todos negativos: algún $g_j\ge0$, y la pérdida no está garantizada.
 
 ∎
 
@@ -99,7 +99,7 @@ La concepción frecuencial no sirve como definición, pero describe un hecho de 
 
 (c) si $A$ y $B$ no pueden ocurrir a la vez, $f_n(A\cup B)=f_n(A)+f_n(B)$.
 
-**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html#prob01-prop-frecuencia).** (a) $n_A$ cuenta repeticiones, así que $0\le n_A\le n$; divide por $n$. (b) En cada repetición ocurre algún resultado, así que $n_\Omega=n$. (c) Si $A$ y $B$ no ocurren juntos, cada repetición en que ocurre «$A$ o $B$» es de exactamente uno de los dos tipos, y las repeticiones se reparten sin contarse dos veces: $n_{A\cup B}=n_A+n_B$. Divide por $n$. $\blacksquare$
+**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html#prob01-prop-frecuencia).** (a) $n_A$ cuenta repeticiones, así que $0\le n_A\le n$; divide por $n$. (b) En cada repetición ocurre algún resultado, así que $n_\Omega=n$. (c) Si $A$ y $B$ no ocurren juntos, cada repetición en que ocurre «$A$ o $B$» es de exactamente uno de los dos tipos, y las repeticiones se reparten sin contarse dos veces: $n_{A\cup B}=n_A+n_B$. Divide por $n$.
 
 ∎
 
@@ -265,7 +265,7 @@ $$
 \Bigl(\bigcap_{i\in I}A_i\Bigr)^c=\bigcup_{i\in I}A_i^c.\tag{1.2}
 $$
 
-**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html#prob01-de-morgan).** Un resultado $\omega$ está en $\bigl(\bigcup_iA_i\bigr)^c$ si y solo si no está en ningún $A_i$, es decir, si y solo si $\omega\in A_i^c$ para todo $i$, que es estar en $\bigcap_iA_i^c$. Para la segunda, aplica la primera a la familia $(A_i^c)$: $\bigl(\bigcup_iA_i^c\bigr)^c=\bigcap_iA_i$, y toma complementos en los dos lados, usando $(E^c)^c=E$. $\blacksquare$
+**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html#prob01-de-morgan).** Un resultado $\omega$ está en $\bigl(\bigcup_iA_i\bigr)^c$ si y solo si no está en ningún $A_i$, es decir, si y solo si $\omega\in A_i^c$ para todo $i$, que es estar en $\bigcap_iA_i^c$. Para la segunda, aplica la primera a la familia $(A_i^c)$: $\bigl(\bigcup_iA_i^c\bigr)^c=\bigcap_iA_i$, y toma complementos en los dos lados, usando $(E^c)^c=E$.
 
 ∎
 

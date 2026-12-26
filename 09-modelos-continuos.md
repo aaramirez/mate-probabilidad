@@ -29,7 +29,7 @@ $$
 
 **Proposición 9.2** (momentos y condicionamiento de la uniforme). Si $X\sim U(a,b)$, entonces $E(X)=\frac{a+b}{2}$, $\operatorname{Var}(X)=\frac{(b-a)^2}{12}$ y $M_X(t)=\frac{e^{tb}-e^{ta}}{t(b-a)}$ para $t\ne0$. Si $a\le c<d\le b$, la ley de $X$ condicionada a $X\in(c,d)$ es $U(c,d)$.
 
-**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-unif-props).** $E(X)=\frac1{b-a}\int_a^bx\,dx=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}2$ y $E(X^2)=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}3$, así que $\operatorname{Var}(X)=\frac{a^2+ab+b^2}3-\frac{(a+b)^2}4=\frac{(b-a)^2}{12}$. La generatriz es $\frac1{b-a}\int_a^be^{tx}dx$. Para $x\in(c,d)$, $P(X\le x\mid X\in(c,d))=\frac{P(c<X\le x)}{P(c<X<d)}=\frac{(x-c)/(b-a)}{(d-c)/(b-a)}=\frac{x-c}{d-c}$, la función de distribución de $U(c,d)$. $\blacksquare$
+**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-unif-props).** $E(X)=\frac1{b-a}\int_a^bx\,dx=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}2$ y $E(X^2)=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}3$, así que $\operatorname{Var}(X)=\frac{a^2+ab+b^2}3-\frac{(a+b)^2}4=\frac{(b-a)^2}{12}$. La generatriz es $\frac1{b-a}\int_a^be^{tx}dx$. Para $x\in(c,d)$, $P(X\le x\mid X\in(c,d))=\frac{P(c<X\le x)}{P(c<X<d)}=\frac{(x-c)/(b-a)}{(d-c)/(b-a)}=\frac{x-c}{d-c}$, la función de distribución de $U(c,d)$.
 
 ∎
 
@@ -53,7 +53,7 @@ La tasa $\lambda$ es el número medio de sucesos por unidad de tiempo; su invers
 
 **Proposición 9.5** (momentos de la exponencial). Si $X\sim\text{Exp}(\lambda)$: $E(X^n)=\frac{n!}{\lambda^n}$ para $n\ge1$, $E(X)=\frac1\lambda$, $\operatorname{Var}(X)=\frac1{\lambda^2}$ y $M_X(t)=\frac{\lambda}{\lambda-t}$ para $t<\lambda$.
 
-**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-exp-mom).** $M_X(t)=\int_0^\infty\lambda e^{-(\lambda-t)x}dx=\frac{\lambda}{\lambda-t}$ si $t<\lambda$ (para $t\ge\lambda$ la integral diverge). Para $|t|<\lambda$, $\frac{\lambda}{\lambda-t}=\sum_{n\ge0}\frac{t^n}{\lambda^n}$, y comparando con $M_X(t)=\sum_nE(X^n)\frac{t^n}{n!}$ ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)) sale $E(X^n)=n!/\lambda^n$. Con $n=1,2$: $\operatorname{Var}(X)=\frac2{\lambda^2}-\frac1{\lambda^2}$. $\blacksquare$
+**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-exp-mom).** $M_X(t)=\int_0^\infty\lambda e^{-(\lambda-t)x}dx=\frac{\lambda}{\lambda-t}$ si $t<\lambda$ (para $t\ge\lambda$ la integral diverge). Para $|t|<\lambda$, $\frac{\lambda}{\lambda-t}=\sum_{n\ge0}\frac{t^n}{\lambda^n}$, y comparando con $M_X(t)=\sum_nE(X^n)\frac{t^n}{n!}$ ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)) sale $E(X^n)=n!/\lambda^n$. Con $n=1,2$: $\operatorname{Var}(X)=\frac2{\lambda^2}-\frac1{\lambda^2}$.
 
 ∎
 
@@ -81,7 +81,7 @@ $$
 
 *Paso 3: $0<c<1$.* Si $c=0$, $G(1/n)=0$ para todo $n$ y, por la continuidad por la derecha, $G(0)=\lim_nG(1/n)=0$, contra el paso 1. Si $c=1$, $G(n)=1$ para todo $n$, contra $G(t)\to0$. Sea $\lambda=-\ln c>0$, de modo que $G(q)=e^{-\lambda q}$ para todo racional $q\ge0$.
 
-*Paso 4: reales.* Dado $t\ge0$, sea $q_k$ una sucesión de racionales que decrece a $t$. Por la continuidad por la derecha, $G(t)=\lim_kG(q_k)=\lim_ke^{-\lambda q_k}=e^{-\lambda t}$. Entonces $F_X(t)=1-e^{-\lambda t}$ para $t\ge0$ y, como $X\ge0$, $F_X(t)=0$ para $t<0$: es la función de distribución de $\text{Exp}(\lambda)$. $\blacksquare$
+*Paso 4: reales.* Dado $t\ge0$, sea $q_k$ una sucesión de racionales que decrece a $t$. Por la continuidad por la derecha, $G(t)=\lim_kG(q_k)=\lim_ke^{-\lambda q_k}=e^{-\lambda t}$. Entonces $F_X(t)=1-e^{-\lambda t}$ para $t\ge0$ y, como $X\ge0$, $F_X(t)=0$ para $t<0$: es la función de distribución de $\text{Exp}(\lambda)$.
 
 ∎
 
@@ -113,7 +113,7 @@ La integral converge: cerca de $0$, $x^{\alpha-1}e^{-x}\le x^{\alpha-1}$, integr
 
 **Proposición 9.10** (propiedades de Γ). $\Gamma(1)=1$, $\Gamma(\alpha+1)=\alpha\,\Gamma(\alpha)$ para $\alpha>0$, y por lo tanto $\Gamma(n)=(n-1)!$ para $n\in\mathbb N$.
 
-**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-props).** $\Gamma(1)=\int_0^\infty e^{-x}dx=1$. Integrando por partes en $[\varepsilon,M]$ con $u=x^\alpha$ y $dv=e^{-x}dx$: $\int_\varepsilon^Mx^\alpha e^{-x}dx=\big[-x^\alpha e^{-x}\big]_\varepsilon^M+\alpha\int_\varepsilon^Mx^{\alpha-1}e^{-x}dx$. El corchete tiende a $0$ cuando $\varepsilon\to0$ y $M\to\infty$, porque $\alpha>0$. Queda $\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$, y la inducción da $\Gamma(n)=(n-1)!$. $\blacksquare$
+**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-props).** $\Gamma(1)=\int_0^\infty e^{-x}dx=1$. Integrando por partes en $[\varepsilon,M]$ con $u=x^\alpha$ y $dv=e^{-x}dx$: $\int_\varepsilon^Mx^\alpha e^{-x}dx=\big[-x^\alpha e^{-x}\big]_\varepsilon^M+\alpha\int_\varepsilon^Mx^{\alpha-1}e^{-x}dx$. El corchete tiende a $0$ cuando $\varepsilon\to0$ y $M\to\infty$, porque $\alpha>0$. Queda $\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$, y la inducción da $\Gamma(n)=(n-1)!$.
 
 ∎
 
@@ -131,13 +131,13 @@ Con el cambio $y=\lambda x$, la integral de [(9.6)](https://aaramirez.github.io/
 
 **Proposición 9.12** (momentos de la gamma). Si $X\sim\text{Gamma}(\alpha,\lambda)$: $E(X^r)=\dfrac{\Gamma(\alpha+r)}{\Gamma(\alpha)\lambda^r}$ para $r>-\alpha$; $E(X)=\dfrac\alpha\lambda$, $\operatorname{Var}(X)=\dfrac{\alpha}{\lambda^2}$, y $M_X(t)=\Big(\dfrac{\lambda}{\lambda-t}\Big)^\alpha$ para $t<\lambda$. Si $\alpha>1$, la moda es $(\alpha-1)/\lambda$. Además, $cX\sim\text{Gamma}(\alpha,\lambda/c)$ para $c>0$.
 
-**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-mom).** $E(X^r)=\frac{\lambda^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha+r-1}e^{-\lambda x}dx=\frac{\lambda^\alpha}{\Gamma(\alpha)}\cdot\frac{\Gamma(\alpha+r)}{\lambda^{\alpha+r}}$, con la integral de [(9.6)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-gamma) para la forma $\alpha+r$. Con $r=1$, $\frac{\alpha\Gamma(\alpha)}{\Gamma(\alpha)\lambda}=\frac\alpha\lambda$; con $r=2$, $E(X^2)=\frac{\alpha(\alpha+1)}{\lambda^2}$, y se resta $\frac{\alpha^2}{\lambda^2}$. La generatriz: $\frac{\lambda^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{-(\lambda-t)x}dx=\frac{\lambda^\alpha}{(\lambda-t)^\alpha}$. Derivando $\ln f_X$, $\frac{\alpha-1}{x}-\lambda=0$ en $x=(\alpha-1)/\lambda$, un máximo. La escala sale del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html): $f_{cX}(y)=\frac1cf_X(y/c)$, que es la densidad gamma con tasa $\lambda/c$. $\blacksquare$
+**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-mom).** $E(X^r)=\frac{\lambda^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha+r-1}e^{-\lambda x}dx=\frac{\lambda^\alpha}{\Gamma(\alpha)}\cdot\frac{\Gamma(\alpha+r)}{\lambda^{\alpha+r}}$, con la integral de [(9.6)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-gamma) para la forma $\alpha+r$. Con $r=1$, $\frac{\alpha\Gamma(\alpha)}{\Gamma(\alpha)\lambda}=\frac\alpha\lambda$; con $r=2$, $E(X^2)=\frac{\alpha(\alpha+1)}{\lambda^2}$, y se resta $\frac{\alpha^2}{\lambda^2}$. La generatriz: $\frac{\lambda^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{-(\lambda-t)x}dx=\frac{\lambda^\alpha}{(\lambda-t)^\alpha}$. Derivando $\ln f_X$, $\frac{\alpha-1}{x}-\lambda=0$ en $x=(\alpha-1)/\lambda$, un máximo. La escala sale del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html): $f_{cX}(y)=\frac1cf_X(y/c)$, que es la densidad gamma con tasa $\lambda/c$.
 
 ∎
 
 **Teorema 9.13** (suma de gammas independientes). Si $X_1,\dots,X_k$ son independientes y $X_i\sim\text{Gamma}(\alpha_i,\lambda)$, con la misma tasa, entonces $X_1+\dots+X_k\sim\text{Gamma}(\alpha_1+\dots+\alpha_k,\lambda)$. En particular, la suma de $k$ exponenciales independientes de tasa $\lambda$ es $\text{Gamma}(k,\lambda)$.
 
-**Demostración · [Teorema 9.13](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-suma-gammas).** Para variables independientes, la generatriz de la suma es el producto de las generatrices; ese hecho se demuestra en el [cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html), con la independencia de variables del [cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html). Aquí da, para $t<\lambda$, $M_{X_1+\dots+X_k}(t)=\prod_i\big(\frac{\lambda}{\lambda-t}\big)^{\alpha_i}=\big(\frac{\lambda}{\lambda-t}\big)^{\sum\alpha_i}$, la generatriz de $\text{Gamma}(\sum\alpha_i,\lambda)$, finita en un intervalo alrededor de $0$. Por la unicidad de la generatriz de momentos ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)), las leyes coinciden. Con $\alpha_i=1$ se tiene la suma de exponenciales. $\blacksquare$
+**Demostración · [Teorema 9.13](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-suma-gammas).** Para variables independientes, la generatriz de la suma es el producto de las generatrices; ese hecho se demuestra en el [cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html), con la independencia de variables del [cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html). Aquí da, para $t<\lambda$, $M_{X_1+\dots+X_k}(t)=\prod_i\big(\frac{\lambda}{\lambda-t}\big)^{\alpha_i}=\big(\frac{\lambda}{\lambda-t}\big)^{\sum\alpha_i}$, la generatriz de $\text{Gamma}(\sum\alpha_i,\lambda)$, finita en un intervalo alrededor de $0$. Por la unicidad de la generatriz de momentos ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)), las leyes coinciden. Con $\alpha_i=1$ se tiene la suma de exponenciales.
 
 ∎
 
@@ -251,7 +251,7 @@ $$
 \Gamma(\alpha)\Gamma(\beta)=\int_0^\infty\!\!\int_0^1(uv)^{\alpha-1}\big(u(1-v)\big)^{\beta-1}e^{-u}\,u\,dv\,du=\int_0^\infty u^{\alpha+\beta-1}e^{-u}du\int_0^1v^{\alpha-1}(1-v)^{\beta-1}dv,
 $$
 
-que es $\Gamma(\alpha+\beta)\,B(\alpha,\beta)$. $\blacksquare$
+que es $\Gamma(\alpha+\beta)\,B(\alpha,\beta)$.
 
 ∎
 
@@ -297,7 +297,7 @@ $$
 \pi\big(1-e^{-R^2}\big)\le I_R^2\le\pi\big(1-e^{-2R^2}\big).
 $$
 
-Las dos cotas tienden a $\pi$ cuando $R\to\infty$, así que $I_R^2\to\pi$ e $\int_{-\infty}^\infty e^{-x^2}dx=\lim_RI_R=\sqrt\pi$. Con $x=u/\sqrt2$ sale la segunda forma. $\blacksquare$
+Las dos cotas tienden a $\pi$ cuando $R\to\infty$, así que $I_R^2\to\pi$ e $\int_{-\infty}^\infty e^{-x^2}dx=\lim_RI_R=\sqrt\pi$. Con $x=u/\sqrt2$ sale la segunda forma.
 
 ∎
 
@@ -311,7 +311,7 @@ Las dos cotas tienden a $\pi$ cuando $R\to\infty$, así que $I_R^2\to\pi$ e $\in
 
 **Corolario 9.20** (Γ(1/2)). $\Gamma\big(\tfrac12\big)=\sqrt\pi$.
 
-**Demostración · [Corolario 9.20](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-medio).** Con $x=u^2$, $dx=2u\,du$: $\Gamma(\frac12)=\int_0^\infty x^{-1/2}e^{-x}dx=\int_0^\infty\frac{1}{u}e^{-u^2}2u\,du=2\int_0^\infty e^{-u^2}du=\sqrt\pi$, por la simetría del integrando de [(9.9)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-gauss). $\blacksquare$
+**Demostración · [Corolario 9.20](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-medio).** Con $x=u^2$, $dx=2u\,du$: $\Gamma(\frac12)=\int_0^\infty x^{-1/2}e^{-x}dx=\int_0^\infty\frac{1}{u}e^{-u^2}2u\,du=2\int_0^\infty e^{-u^2}du=\sqrt\pi$, por la simetría del integrando de [(9.9)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-gauss).
 
 ∎
 
@@ -327,7 +327,7 @@ Por el [Teorema 9.19](https://aaramirez.github.io/mate-probabilidad/09-modelos-c
 
 **Proposición 9.22** (estandarizar y momentos). (a) $X\sim N(\mu,\sigma^2)$ si y solo si $Z=(X-\mu)/\sigma\sim N(0,1)$; en general, $aX+b\sim N(a\mu+b,a^2\sigma^2)$ para $a\ne0$. (b) $E(X)=\mu$, $\operatorname{Var}(X)=\sigma^2$ y $M_X(t)=\exp\big(\mu t+\tfrac12\sigma^2t^2\big)$ para todo $t$. (c) $\Phi(-z)=1-\Phi(z)$, y $F_X(x)=\Phi\big(\frac{x-\mu}{\sigma}\big)$.
 
-**Demostración · [Proposición 9.22](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-normal-props).** (a) Por el cambio de variable para $g$ monótona del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html), $Y=aX+b$ tiene densidad $\frac1{|a|}f_X\big(\frac{y-b}{a}\big)$, que es [(9.10)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-normal) con media $a\mu+b$ y desviación $|a|\sigma$. Con $a=1/\sigma$ y $b=-\mu/\sigma$ sale $Z$, y la recíproca es $X=\mu+\sigma Z$. (b) Para $Z$, completando el cuadrado, $tz-\frac{z^2}2=\frac{t^2}2-\frac{(z-t)^2}2$, así que $M_Z(t)=e^{t^2/2}\int\varphi(z-t)\,dz=e^{t^2/2}$. Entonces $M_X(t)=E(e^{t(\mu+\sigma Z)})=e^{\mu t}M_Z(\sigma t)$. Derivando en $0$: $M_Z'(0)=0$ y $M_Z''(0)=1$, así que $E(Z)=0$ y $\operatorname{Var}(Z)=1$, y por linealidad $E(X)=\mu$ y $\operatorname{Var}(X)=\sigma^2$. (c) $\varphi$ es par, y $F_X(x)=P(Z\le\frac{x-\mu}\sigma)$. $\blacksquare$
+**Demostración · [Proposición 9.22](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-normal-props).** (a) Por el cambio de variable para $g$ monótona del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html), $Y=aX+b$ tiene densidad $\frac1{|a|}f_X\big(\frac{y-b}{a}\big)$, que es [(9.10)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-normal) con media $a\mu+b$ y desviación $|a|\sigma$. Con $a=1/\sigma$ y $b=-\mu/\sigma$ sale $Z$, y la recíproca es $X=\mu+\sigma Z$. (b) Para $Z$, completando el cuadrado, $tz-\frac{z^2}2=\frac{t^2}2-\frac{(z-t)^2}2$, así que $M_Z(t)=e^{t^2/2}\int\varphi(z-t)\,dz=e^{t^2/2}$. Entonces $M_X(t)=E(e^{t(\mu+\sigma Z)})=e^{\mu t}M_Z(\sigma t)$. Derivando en $0$: $M_Z'(0)=0$ y $M_Z''(0)=1$, así que $E(Z)=0$ y $\operatorname{Var}(Z)=1$, y por linealidad $E(X)=\mu$ y $\operatorname{Var}(X)=\sigma^2$. (c) $\varphi$ es par, y $F_X(x)=P(Z\le\frac{x-\mu}\sigma)$.
 
 ∎
 
@@ -357,7 +357,7 @@ $x_0$ es la mediana y $x_0\pm\gamma$ son los cuartiles. El faro es la $\text{Cau
 
 **Proposición 9.25** (la Cauchy no tiene media). Si $X\sim\text{Cauchy}(0,1)$, entonces $E|X|=\infty$: la esperanza de $X$ no existe.
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-cauchy-sin-media).** $E|X|=2\int_0^\infty\frac{x}{\pi(1+x^2)}dx=\lim_{M\to\infty}\frac{\ln(1+M^2)}{\pi}=\infty$. Por la definición del [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html), $E(X)$ existe solo si $E|X|<\infty$. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-cauchy-sin-media).** $E|X|=2\int_0^\infty\frac{x}{\pi(1+x^2)}dx=\lim_{M\to\infty}\frac{\ln(1+M^2)}{\pi}=\infty$. Por la definición del [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html), $E(X)$ existe solo si $E|X|<\infty$.
 
 ∎
 

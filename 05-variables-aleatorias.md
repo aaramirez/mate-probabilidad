@@ -41,7 +41,7 @@ La definición pide solo las semirrectas $(-\infty,x]$, pero con eso alcanza par
 
 La idea: los conjuntos cuya preimagen es un suceso forman una σ-álgebra, y una σ-álgebra que contiene a las semirrectas contiene a todos los borelianos. Es el **principio de los buenos conjuntos** (*good sets principle*).
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-borel).** Si las preimágenes de todos los borelianos son sucesos, en particular lo son las de las semirrectas $(-\infty,x]$, que son borelianas. Al revés, sea $\mathcal G=\{B\subseteq\mathbb R: X^{-1}(B)\in\mathcal F\}$. La preimagen respeta las operaciones de conjuntos: $X^{-1}(\mathbb R)=\Omega$, $X^{-1}(B^c)=\bigl(X^{-1}(B)\bigr)^c$ y $X^{-1}\bigl(\bigcup_nB_n\bigr)=\bigcup_nX^{-1}(B_n)$. Como $\mathcal F$ es una σ-álgebra, $\mathcal G$ también lo es. Por hipótesis contiene a todas las semirrectas $(-\infty,x]$, que generan $\mathcal B(\mathbb R)$ ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)). Como $\sigma(\mathcal C)$ es la menor σ-álgebra que contiene a $\mathcal C$, $\mathcal B(\mathbb R)\subseteq\mathcal G$. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-borel).** Si las preimágenes de todos los borelianos son sucesos, en particular lo son las de las semirrectas $(-\infty,x]$, que son borelianas. Al revés, sea $\mathcal G=\{B\subseteq\mathbb R: X^{-1}(B)\in\mathcal F\}$. La preimagen respeta las operaciones de conjuntos: $X^{-1}(\mathbb R)=\Omega$, $X^{-1}(B^c)=\bigl(X^{-1}(B)\bigr)^c$ y $X^{-1}\bigl(\bigcup_nB_n\bigr)=\bigcup_nX^{-1}(B_n)$. Como $\mathcal F$ es una σ-álgebra, $\mathcal G$ también lo es. Por hipótesis contiene a todas las semirrectas $(-\infty,x]$, que generan $\mathcal B(\mathbb R)$ ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)). Como $\sigma(\mathcal C)$ es la menor σ-álgebra que contiene a $\mathcal C$, $\mathcal B(\mathbb R)\subseteq\mathcal G$.
 
 ∎
 
@@ -60,7 +60,7 @@ También se la llama **probabilidad inducida** (*induced probability*) por $X$.
 **Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-inducida).** $P_X(B)=P(X^{-1}(B))\ge0$, y $P_X(\mathbb R)=P(\Omega)=1$. Si $B_1,B_2,\dots$ son borelianos disjuntos, sus preimágenes son sucesos disjuntos (un $\omega$ en dos de ellas tendría $X(\omega)$ en dos de los $B_n$), y por la σ-aditividad de $P$,
 
 $$
-P_X\Bigl(\bigcup_nB_n\Bigr)=P\Bigl(\bigcup_nX^{-1}(B_n)\Bigr)=\sum_nP\bigl(X^{-1}(B_n)\bigr)=\sum_nP_X(B_n).\qquad\blacksquare
+P_X\Bigl(\bigcup_nB_n\Bigr)=P\Bigl(\bigcup_nX^{-1}(B_n)\Bigr)=\sum_nP\bigl(X^{-1}(B_n)\bigr)=\sum_nP_X(B_n).
 $$
 
 ∎
@@ -111,7 +111,7 @@ Si $X(\omega)<q$ y $Y(\omega)<x-q$, sumando, $X(\omega)+Y(\omega)<x$. Al revés,
 
 (c) $\{X^2\le x\}$ es $\varnothing$ si $x<0$ y, si $x\ge0$, es $\{X\le\sqrt x\}\cap\{X\ge-\sqrt x\}$. Para el producto, $XY=\tfrac14\bigl((X+Y)^2-(X-Y)^2\bigr)$, que se arma con (b) y con el cuadrado.
 
-(d) $\{\sup_nX_n\le x\}=\bigcap_n\{X_n\le x\}$: el supremo es a lo sumo $x$ si y solo si cada término lo es. Para el ínfimo, $\inf_nX_n=-\sup_n(-X_n)$. $\blacksquare$
+(d) $\{\sup_nX_n\le x\}=\bigcap_n\{X_n\le x\}$: el supremo es a lo sumo $x$ si y solo si cada término lo es. Para el ínfimo, $\inf_nX_n=-\sup_n(-X_n)$.
 
 ∎
 
@@ -167,7 +167,7 @@ La idea: todo sale de la continuidad de la probabilidad del [cap. 2](https://aar
 
 (c) Como $F$ es monótona, basta la sucesión $x+1/n$. Los sucesos $\{X\le x+1/n\}$ decrecen y su intersección es $\{X\le x\}$: si $X(\omega)\le x+1/n$ para todo $n$, entonces $X(\omega)\le x$. Por la continuidad por arriba, $F(x+1/n)\to F(x)$.
 
-(d) Los sucesos $\{X\le x-1/n\}$ crecen y su unión es $\{X<x\}$. Por la continuidad por abajo, $F(x-1/n)\to P(X<x)$, y por la monotonía ese es el límite por la izquierda. Finalmente, $\{X\le x\}$ es la unión disjunta de $\{X<x\}$ y $\{X=x\}$, y $P(X=x)=F(x)-F(x^-)$. $\blacksquare$
+(d) Los sucesos $\{X\le x-1/n\}$ crecen y su unión es $\{X<x\}$. Por la continuidad por abajo, $F(x-1/n)\to P(X<x)$, y por la monotonía ese es el límite por la izquierda. Finalmente, $\{X\le x\}$ es la unión disjunta de $\{X<x\}$ y $\{X=x\}$, y $P(X=x)=F(x)-F(x^-)$.
 
 ∎
 
@@ -179,7 +179,7 @@ Un salto de $F$ es un valor que $X$ toma con probabilidad positiva, un **átomo*
 
 **Proposición 5.13** (los saltos son numerables). El conjunto de puntos donde $F$ es discontinua es finito o numerable.
 
-**Demostración · [Proposición 5.13](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-saltos).** Por el teorema, $F$ es discontinua en $x$ exactamente cuando $P(X=x)>0$. Sea $D_n=\{x: P(X=x)>1/n\}$. Si $D_n$ tuviera $n$ puntos distintos $x_1,\dots,x_n$, los sucesos disjuntos $\{X=x_i\}$ sumarían más que $n\cdot\frac1n=1$, imposible; así que $D_n$ tiene menos de $n$ puntos. El conjunto de discontinuidades es $\bigcup_nD_n$, una unión numerable de conjuntos finitos. $\blacksquare$
+**Demostración · [Proposición 5.13](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-saltos).** Por el teorema, $F$ es discontinua en $x$ exactamente cuando $P(X=x)>0$. Sea $D_n=\{x: P(X=x)>1/n\}$. Si $D_n$ tuviera $n$ puntos distintos $x_1,\dots,x_n$, los sucesos disjuntos $\{X=x_i\}$ sumarían más que $n\cdot\frac1n=1$, imposible; así que $D_n$ tiene menos de $n$ puntos. El conjunto de discontinuidades es $\bigcup_nD_n$, una unión numerable de conjuntos finitos.
 
 ∎
 
@@ -187,7 +187,7 @@ El teorema que sigue es el que da su nombre a la idea clave del capítulo: $F$ n
 
 **Teorema 5.14** (la función de distribución determina la ley). Si $F_X=F_Y$, entonces $P_X(B)=P_Y(B)$ para todo $B\in\mathcal B(\mathbb R)$.
 
-**Demostración · [Teorema 5.14](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-determina).** Las semirrectas $(-\infty,x]$ forman un **π-sistema** (*π-system*): la intersección de dos es otra, $(-\infty,\min(x,y)]$. Generan $\mathcal B(\mathbb R)$, y $P_X$ y $P_Y$ coinciden en ellas, porque $F_X=F_Y$. El teorema de unicidad de [Teoría de la medida](https://aaramirez.github.io/medida/03-medidas.html), que sale del teorema π-λ de Dynkin, dice que dos probabilidades que coinciden en un π-sistema coinciden en la σ-álgebra que genera. $\blacksquare$
+**Demostración · [Teorema 5.14](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-determina).** Las semirrectas $(-\infty,x]$ forman un **π-sistema** (*π-system*): la intersección de dos es otra, $(-\infty,\min(x,y)]$. Generan $\mathcal B(\mathbb R)$, y $P_X$ y $P_Y$ coinciden en ellas, porque $F_X=F_Y$. El teorema de unicidad de [Teoría de la medida](https://aaramirez.github.io/medida/03-medidas.html), que sale del teorema π-λ de Dynkin, dice que dos probabilidades que coinciden en un π-sistema coinciden en la σ-álgebra que genera.
 
 ∎
 
@@ -205,7 +205,7 @@ $$
 
 Al revés, toda función $p\ge0$ sobre un conjunto numerable $S$ con $\sum_Sp=1$ es la masa de alguna variable discreta.
 
-**Demostración · [Proposición 5.16](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-masa).** El soporte es numerable, porque está dentro de $S$. $B\cap S$ es numerable y $\{X\in B\}$ difiere de la unión disjunta de los sucesos $\{X=x\}$, con $x\in B\cap S$, en un suceso contenido en $\{X\notin S\}$, de probabilidad cero. La σ-aditividad da la primera fórmula; con $B=\mathbb R$ sale que la masa suma 1, y con $B=(-\infty,x]$, la fórmula de $F$. Para el recíproco, toma $\Omega=S$, $\mathcal F$ todas las partes, $P(A)=\sum_{s\in A}p(s)$, que es una probabilidad por la σ-aditividad de las series de términos positivos, y $X(s)=s$. $\blacksquare$
+**Demostración · [Proposición 5.16](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-masa).** El soporte es numerable, porque está dentro de $S$. $B\cap S$ es numerable y $\{X\in B\}$ difiere de la unión disjunta de los sucesos $\{X=x\}$, con $x\in B\cap S$, en un suceso contenido en $\{X\notin S\}$, de probabilidad cero. La σ-aditividad da la primera fórmula; con $B=\mathbb R$ sale que la masa suma 1, y con $B=(-\infty,x]$, la fórmula de $F$. Para el recíproco, toma $\Omega=S$, $\mathcal F$ todas las partes, $P(A)=\sum_{s\in A}p(s)$, que es una probabilidad por la σ-aditividad de las series de términos positivos, y $X(s)=s$.
 
 ∎
 
@@ -247,7 +247,7 @@ Una tal $f=f_X$ es una **densidad** (*probability density function*, PDF) de $X$
 
 (c) $B\mapsto\int_Bf$ es una probabilidad sobre $\mathcal B(\mathbb R)$ que coincide con $P_X$ en las semirrectas; por el [Teorema 5.14](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-determina), coinciden en todo boreliano. Como los puntos tienen probabilidad cero, incluir o no los extremos no cambia nada.
 
-(d) Es el teorema fundamental del cálculo aplicado a [(5.4)](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#eq:prob05-densidad). $\blacksquare$
+(d) Es el teorema fundamental del cálculo aplicado a [(5.4)](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#eq:prob05-densidad).
 
 ∎
 
@@ -303,7 +303,7 @@ $$
 F_Y(y)=F_X(d)+\int_0^{y}f_X(t+d)\,dt=a\cdot1+(1-a)\int_0^{y}\frac{f_X(t+d)}{1-F_X(d)}\,dt,
 $$
 
-y la última integral es la función de distribución de una variable con esa densidad, que integra $\frac{1-F_X(d)}{1-F_X(d)}=1$. $\blacksquare$
+y la última integral es la función de distribución de una variable con esa densidad, que integra $\frac{1-F_X(d)}{1-F_X(d)}=1$.
 
 ∎
 
@@ -417,7 +417,7 @@ En un salto de $F$, muchos $u$ dan el mismo cuantil: el punto del salto. En un t
 
 **Lema 5.26** (la equivalencia del cuantil). Para $u\in(0,1)$ y $x\in\mathbb R$: $F^{-1}(u)\le x$ si y solo si $u\le F(x)$. En particular, $F\bigl(F^{-1}(u)\bigr)\ge u$.
 
-**Demostración · [Lema 5.26](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-galois).** Sea $A_u=\{x: F(x)\ge u\}$. No es vacío, porque $F\to1>u$, y está acotado por abajo, porque $F\to0<u$; así que $F^{-1}(u)=\inf A_u$ es un número real. Por la monotonía, si $x\in A_u$ y $x'>x$, también $x'\in A_u$: $A_u$ es una semirrecta. Contiene a su ínfimo: hay $x_n\in A_u$ con $x_n\downarrow F^{-1}(u)$, y por la continuidad por la derecha $F\bigl(F^{-1}(u)\bigr)=\lim F(x_n)\ge u$. Luego $A_u=[F^{-1}(u),\infty)$, y $u\le F(x)$, que es $x\in A_u$, equivale a $x\ge F^{-1}(u)$. $\blacksquare$
+**Demostración · [Lema 5.26](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-galois).** Sea $A_u=\{x: F(x)\ge u\}$. No es vacío, porque $F\to1>u$, y está acotado por abajo, porque $F\to0<u$; así que $F^{-1}(u)=\inf A_u$ es un número real. Por la monotonía, si $x\in A_u$ y $x'>x$, también $x'\in A_u$: $A_u$ es una semirrecta. Contiene a su ínfimo: hay $x_n\in A_u$ con $x_n\downarrow F^{-1}(u)$, y por la continuidad por la derecha $F\bigl(F^{-1}(u)\bigr)=\lim F(x_n)\ge u$. Luego $A_u=[F^{-1}(u),\infty)$, y $u\le F(x)$, que es $x\in A_u$, equivale a $x\ge F^{-1}(u)$.
 
 ∎
 
@@ -425,7 +425,7 @@ Con el lema se cierra lo que quedó pendiente: cualquier función con las tres p
 
 **Teorema 5.27** (toda F es una función de distribución). Sea $F:\mathbb R\to[0,1]$ no decreciente, continua por la derecha, con límites 0 en $-\infty$ y 1 en $+\infty$. En $\Omega=(0,1)$ con sus borelianos y $P$ la longitud, $X(\omega)=F^{-1}(\omega)$ es una variable aleatoria con $F_X=F$.
 
-**Demostración · [Teorema 5.27](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-existe).** Por el [Lema 5.26](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-galois), $\{X\le x\}=\{\omega\in(0,1):\omega\le F(x)\}$, que es $(0,F(x)]\cap(0,1)$: un intervalo, luego un suceso, de longitud $F(x)$. Así $X$ es variable aleatoria y $P(X\le x)=F(x)$. Que la longitud sea una probabilidad sobre los borelianos de $(0,1)$ es la existencia de la medida de Lebesgue ([Teoría de la medida](https://aaramirez.github.io/medida/04-medida-de-lebesgue.html)). $\blacksquare$
+**Demostración · [Teorema 5.27](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-existe).** Por el [Lema 5.26](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-galois), $\{X\le x\}=\{\omega\in(0,1):\omega\le F(x)\}$, que es $(0,F(x)]\cap(0,1)$: un intervalo, luego un suceso, de longitud $F(x)$. Así $X$ es variable aleatoria y $P(X\le x)=F(x)$. Que la longitud sea una probabilidad sobre los borelianos de $(0,1)$ es la existencia de la medida de Lebesgue ([Teoría de la medida](https://aaramirez.github.io/medida/04-medida-de-lebesgue.html)).
 
 ∎
 

@@ -33,7 +33,7 @@ $$
 
 En particular, la ley de $Y$ depende solo de la ley de $X$ y de $g$.
 
-**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-ley).** Para todo boreliano $B$, $\{g(X)\in B\}=\{\omega: X(\omega)\in g^{-1}(B)\}=X^{-1}\bigl(g^{-1}(B)\bigr)$. Como $g^{-1}(B)$ es boreliano y $X$ es variable aleatoria, ese conjunto está en $\mathcal F$, y su probabilidad es $P_X(g^{-1}(B))$. $\blacksquare$
+**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-ley).** Para todo boreliano $B$, $\{g(X)\in B\}=\{\omega: X(\omega)\in g^{-1}(B)\}=X^{-1}\bigl(g^{-1}(B)\bigr)$. Como $g^{-1}(B)$ es boreliano y $X$ es variable aleatoria, ese conjunto está en $\mathcal F$, y su probabilidad es $P_X(g^{-1}(B))$.
 
 ∎
 
@@ -43,7 +43,7 @@ Casi todas las funciones que aparecen en la práctica son de Borel.
 
 **Proposición 6.3** (continuas y monótonas son de Borel). Toda función continua $g:\mathbb R\to\mathbb R$ es de Borel, y también toda función monótona.
 
-**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-continuas).** Si $g$ es continua, la preimagen de un abierto es abierta, y los abiertos son borelianos. Los abiertos $(-\infty,y)$ generan $\mathcal B(\mathbb R)$ ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)), y el principio de los buenos conjuntos hace el resto. Si $g$ es no decreciente, $\{x: g(x)\le y\}$ es un intervalo: si contiene a $x$ y $x'<x$, entonces $g(x')\le g(x)\le y$, así que contiene a $x'$. Un intervalo, abierto, cerrado o semiabierto, es boreliano. Si $g$ es no creciente, se aplica lo anterior a $-g$, porque $\{g\le y\}=\{-g\ge-y\}$ es el complemento de $\{-g<-y\}=\bigcup_n\{-g\le-y-1/n\}$. $\blacksquare$
+**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-continuas).** Si $g$ es continua, la preimagen de un abierto es abierta, y los abiertos son borelianos. Los abiertos $(-\infty,y)$ generan $\mathcal B(\mathbb R)$ ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)), y el principio de los buenos conjuntos hace el resto. Si $g$ es no decreciente, $\{x: g(x)\le y\}$ es un intervalo: si contiene a $x$ y $x'<x$, entonces $g(x')\le g(x)\le y$, así que contiene a $x'$. Un intervalo, abierto, cerrado o semiabierto, es boreliano. Si $g$ es no creciente, se aplica lo anterior a $-g$, porque $\{g\le y\}=\{-g\ge-y\}$ es el complemento de $\{-g<-y\}=\bigcup_n\{-g\le-y-1/n\}$.
 
 ∎
 
@@ -61,7 +61,7 @@ $$
 p_Y(y)=\sum_{x\in S:\ g(x)=y}p_X(x).\tag{6.2}
 $$
 
-**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-caso1).** $P(Y\in g(S))\ge P(X\in S)=1$, y $g(S)$ es numerable. Fuera de un suceso de probabilidad cero, $\{Y=y\}$ es la unión disjunta de los $\{X=x\}$ con $x\in S$ y $g(x)=y$, una unión numerable. La σ-aditividad da la fórmula. $\blacksquare$
+**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-caso1).** $P(Y\in g(S))\ge P(X\in S)=1$, y $g(S)$ es numerable. Fuera de un suceso de probabilidad cero, $\{Y=y\}$ es la unión disjunta de los $\{X=x\}$ con $x\in S$ y $g(x)=y$, una unión numerable. La σ-aditividad da la fórmula.
 
 ∎
 
@@ -89,7 +89,7 @@ $$
 p_Y(y_k)=\int_{g^{-1}(\{y_k\})}f_X(x)\,dx.\tag{6.3}
 $$
 
-**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-caso2).** $P(Y=y_k)=P_X\bigl(g^{-1}(\{y_k\})\bigr)$ por [(6.1)](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#eq:prob06-ley), y la probabilidad de un boreliano es la integral de la densidad sobre él ([cap. 5](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html)). Los $y_k$ agotan los valores de $Y$, así que $Y$ es discreta. $\blacksquare$
+**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-caso2).** $P(Y=y_k)=P_X\bigl(g^{-1}(\{y_k\})\bigr)$ por [(6.1)](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#eq:prob06-ley), y la probabilidad de un boreliano es la integral de la densidad sobre él ([cap. 5](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html)). Los $y_k$ agotan los valores de $Y$, así que $Y$ es discreta.
 
 ∎
 
@@ -153,7 +153,7 @@ $$
 F_Y(y)=\int_{h(y)}^{b}f_X(x)\,dx=\int_{y}^{c}f_X\bigl(h(t)\bigr)\,h'(t)\,dt=\int_c^yf_X\bigl(h(t)\bigr)\,\bigl(-h'(t)\bigr)\,dt,
 $$
 
-porque la sustitución $x=h(t)$ lleva $x=h(y)$ a $t=y$ y $x\to b$ a $t\to c$. Como $h'<0$, $-h'=|h'|$, y se concluye igual. $\blacksquare$
+porque la sustitución $x=h(t)$ lleva $x=h(y)$ a $t=y$ y $x\to b$ a $t\to c$. Como $h'<0$, $-h'=|h'|$, y se concluye igual.
 
 ∎
 
@@ -211,7 +211,7 @@ $$
 P\bigl(X\in I_k,\ g(X)\le y\bigr)=\int_{-\infty}^{y}f_X\bigl(h_k(t)\bigr)\,\bigl|h_k'(t)\bigr|\,\mathbf 1_{J_k}(t)\,dt.
 $$
 
-Sumando las $m$ integrales sale $F_Y(y)=\int_{-\infty}^yf_Y$, con $f_Y$ dada por [(6.6)](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#eq:prob06-ramas). $\blacksquare$
+Sumando las $m$ integrales sale $F_Y(y)=\int_{-\infty}^yf_Y$, con $f_Y$ dada por [(6.6)](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#eq:prob06-ramas).
 
 ∎
 
@@ -257,7 +257,7 @@ La idea: $F(X)\le u$ ocurre exactamente cuando $X$ no pasa del último punto don
 
 **Demostración · [Teorema 6.16](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-pit).** Sea $u\in(0,1)$. Como $F$ es continua y va de 0 a 1, el conjunto $\{x: F(x)=u\}$ no es vacío, por el teorema del valor intermedio; es cerrado, por la continuidad, y acotado por arriba, porque $F\to1>u$. Sea $x^*$ su máximo. Si $X(\omega)\le x^*$, entonces $F(X(\omega))\le F(x^*)=u$. Si $X(\omega)>x^*$, entonces $F(X(\omega))\ge u$ y no vale $u$, porque $x^*$ es el mayor punto con ese valor, así que $F(X(\omega))>u$. Luego $\{U\le u\}=\{X\le x^*\}$, y $P(U\le u)=F(x^*)=u$.
 
-Para $u=0$: si $F>0$ en toda la recta, $\{U\le0\}=\varnothing$; si no, sea $x_0$ el máximo de $\{F=0\}$, y $\{U\le0\}=\{X\le x_0\}$, de probabilidad $F(x_0)=0$. Para $u=1$, $P(U\le1)=1$. $\blacksquare$
+Para $u=0$: si $F>0$ en toda la recta, $\{U\le0\}=\varnothing$; si no, sea $x_0$ el máximo de $\{F=0\}$, y $\{U\le0\}=\{X\le x_0\}$, de probabilidad $F(x_0)=0$. Para $u=1$, $P(U\le1)=1$.
 
 ∎
 

@@ -27,7 +27,7 @@ El [cap. 5](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatoria
 
 **Proposición 8.2** (momentos de la uniforme y de la Bernoulli). Si $X$ es uniforme en $\{1,\dots,n\}$, $E(X)=\frac{n+1}2$ y $\operatorname{Var}(X)=\frac{n^2-1}{12}$. Si $X\sim\text{Ber}(p)$, $E(X)=p$, $\operatorname{Var}(X)=p(1-p)$ y $G_X(s)=1-p+ps$.
 
-**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-unif-mom).** Con $\sum_{k=1}^nk=\frac{n(n+1)}2$ y $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$, $E(X)=\frac{n+1}2$ y $E(X^2)=\frac{(n+1)(2n+1)}6$, así que $\operatorname{Var}(X)=\frac{(n+1)(2n+1)}6-\frac{(n+1)^2}4=\frac{(n+1)(n-1)}{12}$. Para la Bernoulli, $X^2=X$, así que $E(X^2)=E(X)=p$ y $\operatorname{Var}(X)=p-p^2$; $G_X(s)=(1-p)s^0+ps^1$. $\blacksquare$
+**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-unif-mom).** Con $\sum_{k=1}^nk=\frac{n(n+1)}2$ y $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$, $E(X)=\frac{n+1}2$ y $E(X^2)=\frac{(n+1)(2n+1)}6$, así que $\operatorname{Var}(X)=\frac{(n+1)(2n+1)}6-\frac{(n+1)^2}4=\frac{(n+1)(n-1)}{12}$. Para la Bernoulli, $X^2=X$, así que $E(X^2)=E(X)=p$ y $\operatorname{Var}(X)=p-p^2$; $G_X(s)=(1-p)s^0+ps^1$.
 
 ∎
 
@@ -47,7 +47,7 @@ $$
 
 **Proposición 8.5** (la binomial cuenta éxitos en ensayos independientes). Si $I_1,\dots,I_n$ son ensayos de Bernoulli independientes con probabilidad $p$, entonces $X=I_1+\dots+I_n\sim\text{Bin}(n,p)$. Además $G_X(s)=(1-p+ps)^n$, $E(X)=np$ y $\operatorname{Var}(X)=np(1-p)$.
 
-**Demostración · [Proposición 8.5](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-bin-mec).** Cada sucesión de resultados con exactamente $k$ éxitos tiene, por la independencia ([cap. 4](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html)), probabilidad $p^k(1-p)^{n-k}$, y hay $\binom nk$ sucesiones así: las maneras de elegir qué $k$ ensayos son éxitos ([Matemáticas discretas, cap. 2](https://aaramirez.github.io/matematicas-discretas/02-conteo.html)). Como son incompatibles, se suman y sale [(8.1)](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#eq:prob08-bin); por el teorema del binomio, las masas suman $(p+1-p)^n=1$. La generatriz sale de la propiedad (d) de la generatriz de probabilidades del [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html): el producto de $n$ factores $1-p+ps$. Derivando, $G'(1)=np$ y $G''(1)=n(n-1)p^2$, así que $\operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np(1-p)$. $\blacksquare$
+**Demostración · [Proposición 8.5](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-bin-mec).** Cada sucesión de resultados con exactamente $k$ éxitos tiene, por la independencia ([cap. 4](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html)), probabilidad $p^k(1-p)^{n-k}$, y hay $\binom nk$ sucesiones así: las maneras de elegir qué $k$ ensayos son éxitos ([Matemáticas discretas, cap. 2](https://aaramirez.github.io/matematicas-discretas/02-conteo.html)). Como son incompatibles, se suman y sale [(8.1)](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#eq:prob08-bin); por el teorema del binomio, las masas suman $(p+1-p)^n=1$. La generatriz sale de la propiedad (d) de la generatriz de probabilidades del [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html): el producto de $n$ factores $1-p+ps$. Derivando, $G'(1)=np$ y $G''(1)=n(n-1)p^2$, así que $\operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np(1-p)$.
 
 ∎
 
@@ -91,7 +91,7 @@ $$
 \operatorname{Var}(X)=nq\Bigl[\frac{(n-1)(K-1)}{N-1}+1-nq\Bigr]=nq\,\frac{(n-1)(K-1)+(N-1)-nq(N-1)}{N-1}.
 $$
 
-El numerador es $nK-n-K+N-nqN+nq=N-n-K+nq=(N-n)(1-q)$, porque $K=qN$. $\blacksquare$
+El numerador es $nK-n-K+N-nqN+nq=N-n-K+nq=(N-n)(1-q)$, porque $K=qN$.
 
 ∎
 
@@ -105,7 +105,7 @@ $$
 P(X_N=k)=\binom nk\,\frac{K(K-1)\cdots(K-k+1)\cdot(N-K)(N-K-1)\cdots(N-K-n+k+1)}{N(N-1)\cdots(N-n+1)}.
 $$
 
-Hay $n$ factores arriba y $n$ abajo. Divide cada uno por $N$: los $k$ primeros de arriba son $\frac{K-j}N\to q$, los $n-k$ siguientes son $\frac{N-K-j}N\to1-q$, y los de abajo, $\frac{N-j}N\to1$. Como $n$ está fijo, el límite de un producto de $n$ factores es el producto de los límites. $\blacksquare$
+Hay $n$ factores arriba y $n$ abajo. Divide cada uno por $N$: los $k$ primeros de arriba son $\frac{K-j}N\to q$, los $n-k$ siguientes son $\frac{N-K-j}N\to1-q$, y los de abajo, $\frac{N-j}N\to1$. Como $n$ está fijo, el límite de un producto de $n$ factores es el producto de los límites.
 
 ∎
 
@@ -145,7 +145,7 @@ La idea: (a) dice que la función $g(n)=P(X>n)$ convierte sumas en productos, y 
 
 **Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-memoria).** (b) ⇒ (a): por [(8.4)](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#eq:prob08-geo), $(1-p)^{m+n}=(1-p)^m(1-p)^n$.
 
-(a) ⇒ (b): sea $g(n)=P(X>n)$, con $g(0)=1$ porque $X\ge1$. Sea $q=g(1)$. Por (a) con $m=1$ e inducción, $g(n+1)=g(n)\,q$, así que $g(n)=q^n$ para todo $n$. Como $\{X>n\}$ decrece hacia el vacío, la continuidad de la probabilidad del [cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html) da $g(n)\to0$, de modo que $q<1$. Con $p=1-q\in(0,1]$, $P(X=k)=g(k-1)-g(k)=q^{k-1}(1-q)=(1-p)^{k-1}p$. $\blacksquare$
+(a) ⇒ (b): sea $g(n)=P(X>n)$, con $g(0)=1$ porque $X\ge1$. Sea $q=g(1)$. Por (a) con $m=1$ e inducción, $g(n+1)=g(n)\,q$, así que $g(n)=q^n$ para todo $n$. Como $\{X>n\}$ decrece hacia el vacío, la continuidad de la probabilidad del [cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html) da $g(n)\to0$, de modo que $q<1$. Con $p=1-q\in(0,1]$, $P(X=k)=g(k-1)-g(k)=q^{k-1}(1-q)=(1-p)^{k-1}p$.
 
 ∎
 
@@ -181,7 +181,7 @@ La fórmula sale del mecanismo: $Y=k$ quiere decir que el ensayo $k+r$ es un éx
 
 **Proposición 8.14** (la binomial negativa como suma de geométricas). $Y\sim\text{BinNeg}(r,p)$ tiene la ley de la suma de $r$ geométricas desde cero independientes. Por lo tanto $G_Y(s)=\Bigl(\dfrac{p}{1-(1-p)s}\Bigr)^r$, $E(Y)=\dfrac{r(1-p)}p$ y $\operatorname{Var}(Y)=\dfrac{r(1-p)}{p^2}$.
 
-**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-binneg-mom).** Los fracasos antes del primer éxito, los que hay entre el primero y el segundo, y así hasta el $r$-ésimo, son $r$ bloques de ensayos disjuntos; por la independencia de los ensayos, son geométricas desde cero independientes, y su suma es $Y$. La generatriz es el producto de las $r$ generatrices $G(s)=\frac p{1-(1-p)s}$ ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)). Con $G_Y=G^r$ y $G(1)=1$, $G_Y'(1)=rG'(1)$ y $G_Y''(1)=r(r-1)G'(1)^2+rG''(1)$, así que $G_Y''(1)+G_Y'(1)-G_Y'(1)^2=r\bigl[G''(1)+G'(1)-G'(1)^2\bigr]$: la media y la varianza son $r$ veces las de la geométrica desde cero, $\frac{1-p}p$ y $\frac{1-p}{p^2}$. $\blacksquare$
+**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-binneg-mom).** Los fracasos antes del primer éxito, los que hay entre el primero y el segundo, y así hasta el $r$-ésimo, son $r$ bloques de ensayos disjuntos; por la independencia de los ensayos, son geométricas desde cero independientes, y su suma es $Y$. La generatriz es el producto de las $r$ generatrices $G(s)=\frac p{1-(1-p)s}$ ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)). Con $G_Y=G^r$ y $G(1)=1$, $G_Y'(1)=rG'(1)$ y $G_Y''(1)=r(r-1)G'(1)^2+rG''(1)$, así que $G_Y''(1)+G_Y'(1)-G_Y'(1)^2=r\bigl[G''(1)+G'(1)-G'(1)^2\bigr]$: la media y la varianza son $r$ veces las de la geométrica desde cero, $\frac{1-p}p$ y $\frac{1-p}{p^2}$.
 
 ∎
 
@@ -221,7 +221,7 @@ $$
 -np_n-np_n^2\le n\log(1-p_n)\le-np_n.
 $$
 
-Como $np_n\to\lambda$ y $np_n^2=(np_n)^2/n\to0$, los dos extremos tienden a $-\lambda$, y por la continuidad de la exponencial el tercer factor tiende a $e^{-\lambda}$. El límite del producto es el producto de los límites. $\blacksquare$
+Como $np_n\to\lambda$ y $np_n^2=(np_n)^2/n\to0$, los dos extremos tienden a $-\lambda$, y por la continuidad de la exponencial el tercer factor tiende a $e^{-\lambda}$. El límite del producto es el producto de los límites.
 
 ∎
 
@@ -305,7 +305,7 @@ Con la propiedad del producto también se reconocen sumas de independientes, por
 
 **Proposición 8.19** (sumas de independientes). Si los sumandos son independientes: $\text{Bin}(n,p)+\text{Bin}(m,p)=\text{Bin}(n+m,p)$; $\text{Poi}(\lambda)+\text{Poi}(\mu)=\text{Poi}(\lambda+\mu)$; $\text{BinNeg}(r,p)+\text{BinNeg}(t,p)=\text{BinNeg}(r+t,p)$.
 
-**Demostración · [Proposición 8.19](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-sumas).** Multiplica las generatrices: $(1-p+ps)^n(1-p+ps)^m=(1-p+ps)^{n+m}$; $e^{\lambda(s-1)}e^{\mu(s-1)}=e^{(\lambda+\mu)(s-1)}$; $\bigl(\frac p{1-(1-p)s}\bigr)^r\bigl(\frac p{1-(1-p)s}\bigr)^t=\bigl(\frac p{1-(1-p)s}\bigr)^{r+t}$. En cada caso, el producto es la generatriz del modelo de la derecha, y la generatriz determina la distribución. $\blacksquare$
+**Demostración · [Proposición 8.19](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-sumas).** Multiplica las generatrices: $(1-p+ps)^n(1-p+ps)^m=(1-p+ps)^{n+m}$; $e^{\lambda(s-1)}e^{\mu(s-1)}=e^{(\lambda+\mu)(s-1)}$; $\bigl(\frac p{1-(1-p)s}\bigr)^r\bigl(\frac p{1-(1-p)s}\bigr)^t=\bigl(\frac p{1-(1-p)s}\bigr)^{r+t}$. En cada caso, el producto es la generatriz del modelo de la derecha, y la generatriz determina la distribución.
 
 ∎
 

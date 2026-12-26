@@ -71,7 +71,7 @@ y la misma cuenta con $|g|$ da la convergencia absoluta que pide la definición 
 
 **Caso continuo con $g$ monótona y derivable, con $g'\ne0$.** Por el [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html), $f_Y(y)=f_X(g^{-1}(y))\,|(g^{-1})'(y)|$ en la imagen de $g$. El cambio de variable $y=g(x)$ en la integral da $\int y\,f_Y(y)\,dy=\int g(x)\,f_X(x)\,dx$.
 
-**Caso general.** $P_X$ es la medida imagen de $P$ por $X$, y el teorema de cambio de variable para medidas imagen dice que $\int_\Omega g(X)\,dP=\int_{\mathbb R}g\,dP_X$; la demostración, que aproxima $g$ por funciones simples, está en [Teoría de la medida, cap. 6](https://aaramirez.github.io/medida/06-integral-de-lebesgue.html). $\blacksquare$
+**Caso general.** $P_X$ es la medida imagen de $P$ por $X$, y el teorema de cambio de variable para medidas imagen dice que $\int_\Omega g(X)\,dP=\int_{\mathbb R}g\,dP_X$; la demostración, que aproxima $g$ por funciones simples, está en [Teoría de la medida, cap. 6](https://aaramirez.github.io/medida/06-integral-de-lebesgue.html).
 
 ∎
 
@@ -79,7 +79,7 @@ y la misma cuenta con $|g|$ da la convergencia absoluta que pide la definición 
 
 **Proposición 7.5** (linealidad y monotonía). Si $X$ e $Y$ tienen esperanza y $a,b\in\mathbb R$: (a) $E(aX+b)=aE(X)+b$; (b) $E(X+Y)=E(X)+E(Y)$; (c) si $X\le Y$, entonces $E(X)\le E(Y)$; (d) $|E(X)|\le E|X|$.
 
-**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lineal).** (a) Por el [Teorema 7.4](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lotus) con $g(x)=ax+b$: $\sum(ax+b)p_X(x)=a\sum x\,p_X(x)+b\sum p_X(x)=aE(X)+b$, y lo mismo con integrales. (b) En el caso discreto, con la masa conjunta $p(x,y)$ del [cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html), $\sum_{x,y}(x+y)p(x,y)=\sum_x x\sum_yp(x,y)+\sum_y y\sum_xp(x,y)$, y las sumas interiores son las masas de $X$ y de $Y$; la reordenación vale por la convergencia absoluta. En general, (b), (c) y (d) son la linealidad y la monotonía de la integral de Lebesgue. $\blacksquare$
+**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lineal).** (a) Por el [Teorema 7.4](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lotus) con $g(x)=ax+b$: $\sum(ax+b)p_X(x)=a\sum x\,p_X(x)+b\sum p_X(x)=aE(X)+b$, y lo mismo con integrales. (b) En el caso discreto, con la masa conjunta $p(x,y)$ del [cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html), $\sum_{x,y}(x+y)p(x,y)=\sum_x x\sum_yp(x,y)+\sum_y y\sum_xp(x,y)$, y las sumas interiores son las masas de $X$ y de $Y$; la reordenación vale por la convergencia absoluta. En general, (b), (c) y (d) son la linealidad y la monotonía de la integral de Lebesgue.
 
 ∎
 
@@ -95,7 +95,7 @@ $$
 E(X)=E\int_0^\infty\mathbf 1\{x<X\}\,dx=\int_0^\infty E(\mathbf 1\{X>x\})\,dx=\int_0^\infty P(X>x)\,dx.
 $$
 
-Si $X$ es entera, $P(X>x)=P(X\ge k)$ para $x\in[k-1,k)$, y la integral es la suma. $\blacksquare$
+Si $X$ es entera, $P(X>x)=P(X\ge k)$ para $x\in[k-1,k)$, y la integral es la suma.
 
 ∎
 
@@ -115,7 +115,7 @@ Con el [Teorema 7.4](https://aaramirez.github.io/mate-probabilidad/07-esperanza-
 
 **Proposición 7.9** (los momentos menores existen). Si $E|X|^r<\infty$ y $0<s<r$, entonces $E|X|^s<\infty$.
 
-**Demostración · [Proposición 7.9](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-menores).** Si $|x|\le1$, $|x|^s\le1$; si $|x|>1$, $|x|^s\le|x|^r$. Así $|X|^s\le1+|X|^r$, y por la monotonía $E|X|^s\le1+E|X|^r<\infty$. $\blacksquare$
+**Demostración · [Proposición 7.9](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-menores).** Si $|x|\le1$, $|x|^s\le1$; si $|x|>1$, $|x|^s\le|x|^r$. Así $|X|^s\le1+|X|^r$, y por la monotonía $E|X|^s\le1+E|X|^r<\infty$.
 
 ∎
 
@@ -123,7 +123,7 @@ En particular, si $X$ tiene varianza finita, tiene media. El recíproco es falso
 
 **Proposición 7.10** (propiedades de la varianza). Si $E(X^2)<\infty$ y $\mu=E(X)$: (a) $\operatorname{Var}(X)=E(X^2)-\mu^2$; (b) $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$; (c) $\operatorname{Var}(X)=0$ si y solo si $P(X=\mu)=1$; (d) para todo $c\in\mathbb R$, $E(X-c)^2=\operatorname{Var}(X)+(\mu-c)^2$, que es mínimo en $c=\mu$.
 
-**Demostración · [Proposición 7.10](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-var).** (d) Desarrolla $(X-c)^2=(X-\mu)^2+2(X-\mu)(\mu-c)+(\mu-c)^2$ y toma esperanzas: el término del medio vale $2(\mu-c)E(X-\mu)=0$. (a) es (d) con $c=0$. (b) $aX+b$ tiene media $a\mu+b$, así que $\operatorname{Var}(aX+b)=E(aX-a\mu)^2=a^2\operatorname{Var}(X)$. (c) Si $P(X=\mu)=1$, $(X-\mu)^2=0$ casi seguro y su esperanza es 0. El recíproco sale de la desigualdad de Chebyshev de la sección siguiente: $P(|X-\mu|\ge1/n)\le n^2\operatorname{Var}(X)=0$ para cada $n$, y por la continuidad de la probabilidad del [cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html), $P(X\ne\mu)=\lim_nP(|X-\mu|\ge1/n)=0$. $\blacksquare$
+**Demostración · [Proposición 7.10](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-var).** (d) Desarrolla $(X-c)^2=(X-\mu)^2+2(X-\mu)(\mu-c)+(\mu-c)^2$ y toma esperanzas: el término del medio vale $2(\mu-c)E(X-\mu)=0$. (a) es (d) con $c=0$. (b) $aX+b$ tiene media $a\mu+b$, así que $\operatorname{Var}(aX+b)=E(aX-a\mu)^2=a^2\operatorname{Var}(X)$. (c) Si $P(X=\mu)=1$, $(X-\mu)^2=0$ casi seguro y su esperanza es 0. El recíproco sale de la desigualdad de Chebyshev de la sección siguiente: $P(|X-\mu|\ge1/n)\le n^2\operatorname{Var}(X)=0$ para cada $n$, y por la continuidad de la probabilidad del [cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html), $P(X\ne\mu)=\lim_nP(|X-\mu|\ge1/n)=0$.
 
 ∎
 
@@ -141,7 +141,7 @@ Una desigualdad más compara una función convexa de la media con la media de la
 
 **Proposición 7.12** (desigualdad de Jensen). Si $\phi:\mathbb R\to\mathbb R$ es convexa y $X$ y $\phi(X)$ tienen esperanza, entonces $\phi(E(X))\le E(\phi(X))$.
 
-**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-jensen).** Sea $\mu=E(X)$. Una función convexa tiene en cada punto una recta de apoyo: existe $m$ con $\phi(x)\ge\phi(\mu)+m(x-\mu)$ para todo $x$ (sirve cualquier $m$ entre las derivadas laterales en $\mu$). Con $x=X$ y tomando esperanzas, $E(\phi(X))\ge\phi(\mu)+m\,E(X-\mu)=\phi(\mu)$. $\blacksquare$
+**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-jensen).** Sea $\mu=E(X)$. Una función convexa tiene en cada punto una recta de apoyo: existe $m$ con $\phi(x)\ge\phi(\mu)+m(x-\mu)$ para todo $x$ (sirve cualquier $m$ entre las derivadas laterales en $\mu$). Con $x=X$ y tomando esperanzas, $E(\phi(X))\ge\phi(\mu)+m\,E(X-\mu)=\phi(\mu)$.
 
 ∎
 
@@ -155,7 +155,7 @@ Conocer la media y la varianza ya dice algo sobre las colas, sin saber nada más
 
 La idea: la variable $a\,\mathbf 1\{X\ge a\}$ vale $a$ donde $X\ge a$ y 0 en el resto, así que nunca supera a $X$.
 
-**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-markov).** Como $X\ge0$, en todo $\omega$ se cumple $a\,\mathbf 1\{X\ge a\}\le X$: si $X\ge a$, el lado izquierdo es $a\le X$, y si no, es $0\le X$. Por la monotonía y por el [Ejemplo 7.2](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-ej-primeros) (b), $a\,P(X\ge a)=E(a\,\mathbf 1\{X\ge a\})\le E(X)$. $\blacksquare$
+**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-markov).** Como $X\ge0$, en todo $\omega$ se cumple $a\,\mathbf 1\{X\ge a\}\le X$: si $X\ge a$, el lado izquierdo es $a\le X$, y si no, es $0\le X$. Por la monotonía y por el [Ejemplo 7.2](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-ej-primeros) (b), $a\,P(X\ge a)=E(a\,\mathbf 1\{X\ge a\})\le E(X)$.
 
 ∎
 
@@ -167,7 +167,7 @@ $$
 P(|X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{\varepsilon^2},\qquad\text{y con }\varepsilon=k\sigma:\quad P(|X-\mu|\ge k\sigma)\le\frac1{k^2}.\tag{7.3}
 $$
 
-**Demostración · [Corolario 7.14](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-chebyshev).** $|X-\mu|\ge\varepsilon$ equivale a $(X-\mu)^2\ge\varepsilon^2$. Aplica el [Teorema 7.13](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-markov) a la variable no negativa $(X-\mu)^2$ con $a=\varepsilon^2$: $P\bigl((X-\mu)^2\ge\varepsilon^2\bigr)\le E(X-\mu)^2/\varepsilon^2=\sigma^2/\varepsilon^2$. $\blacksquare$
+**Demostración · [Corolario 7.14](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-chebyshev).** $|X-\mu|\ge\varepsilon$ equivale a $(X-\mu)^2\ge\varepsilon^2$. Aplica el [Teorema 7.13](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-markov) a la variable no negativa $(X-\mu)^2$ con $a=\varepsilon^2$: $P\bigl((X-\mu)^2\ge\varepsilon^2\bigr)\le E(X-\mu)^2/\varepsilon^2=\sigma^2/\varepsilon^2$.
 
 ∎
 
@@ -245,7 +245,7 @@ Es la función generadora de la sucesión $(p_k)$ que se estudia como serie form
 
 (d) Si $X$ e $Y$ son independientes, $G_{X+Y}=G_X\,G_Y$.
 
-**Demostración · [Proposición 7.19](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-prop-fgp).** (a) $\sum|p_ks^k|\le\sum p_k=1$. (b) Una serie de potencias con radio de convergencia al menos 1 se deriva término a término en $|s|<1$ ([Sucesiones y series, cap. 9](https://aaramirez.github.io/mate-sucesiones-y-series/09-series-de-potencias.html)), y su coeficiente $k$ es la derivada $k$-ésima en 0 dividida por $k!$. (c) Para $0\le s<1$, $G_X'(s)=\sum_kk\,p_ks^{k-1}$. Los términos son no negativos y crecen con $s$, así que por el teorema de convergencia monótona aplicado a la serie la suma tiende, cuando $s\uparrow1$, a $\sum_kk\,p_k=E(X)$. Con la derivada $k$-ésima, los coeficientes son $j(j-1)\cdots(j-k+1)p_j$. Para la varianza, $E(X^2)=E[X(X-1)]+E(X)=G''(1)+G'(1)$. (d) Con independencia, $P(X+Y=n)=\sum_{k=0}^nP(X=k)P(Y=n-k)$, que es el coeficiente de $s^n$ en el producto de Cauchy de las dos series, absolutamente convergentes. $\blacksquare$
+**Demostración · [Proposición 7.19](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-prop-fgp).** (a) $\sum|p_ks^k|\le\sum p_k=1$. (b) Una serie de potencias con radio de convergencia al menos 1 se deriva término a término en $|s|<1$ ([Sucesiones y series, cap. 9](https://aaramirez.github.io/mate-sucesiones-y-series/09-series-de-potencias.html)), y su coeficiente $k$ es la derivada $k$-ésima en 0 dividida por $k!$. (c) Para $0\le s<1$, $G_X'(s)=\sum_kk\,p_ks^{k-1}$. Los términos son no negativos y crecen con $s$, así que por el teorema de convergencia monótona aplicado a la serie la suma tiende, cuando $s\uparrow1$, a $\sum_kk\,p_k=E(X)$. Con la derivada $k$-ésima, los coeficientes son $j(j-1)\cdots(j-k+1)p_j$. Para la varianza, $E(X^2)=E[X(X-1)]+E(X)=G''(1)+G'(1)$. (d) Con independencia, $P(X+Y=n)=\sum_{k=0}^nP(X=k)P(Y=n-k)$, que es el coeficiente de $s^n$ en el producto de Cauchy de las dos series, absolutamente convergentes.
 
 ∎
 
@@ -275,7 +275,7 @@ $$
 
 La idea: $e^{tX}=\sum(tX)^k/k!$, y la hipótesis permite intercambiar la esperanza con la suma.
 
-**Demostración · [Teorema 7.22](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-fgm-momentos).** Sea $|t|<h$. Como $e^{|tx|}\le e^{tx}+e^{-tx}$, se tiene $E(e^{|t||X|})\le M_X(t)+M_X(-t)<\infty$. Para cada $k$, $\frac{|t|^k|x|^k}{k!}\le e^{|t||x|}$, así que $E|X|^k\le k!\,|t|^{-k}E(e^{|t||X|})<\infty$ si $t\ne0$: todos los momentos son finitos. Las sumas parciales de $\sum_k(tX)^k/k!$ convergen a $e^{tX}$ y están acotadas en valor absoluto por $e^{|t||X|}$, que es integrable. Por el teorema de convergencia dominada ([Teoría de la medida, cap. 7](https://aaramirez.github.io/medida/07-teoremas-de-convergencia.html)), $M_X(t)=E\sum_k\frac{(tX)^k}{k!}=\sum_k\frac{t^kE(X^k)}{k!}$. Una serie de potencias que converge en $(-h,h)$ tiene como coeficiente $k$ a su derivada $k$-ésima en 0 dividida por $k!$, de donde $M_X^{(k)}(0)=E(X^k)$. $\blacksquare$
+**Demostración · [Teorema 7.22](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-fgm-momentos).** Sea $|t|<h$. Como $e^{|tx|}\le e^{tx}+e^{-tx}$, se tiene $E(e^{|t||X|})\le M_X(t)+M_X(-t)<\infty$. Para cada $k$, $\frac{|t|^k|x|^k}{k!}\le e^{|t||x|}$, así que $E|X|^k\le k!\,|t|^{-k}E(e^{|t||X|})<\infty$ si $t\ne0$: todos los momentos son finitos. Las sumas parciales de $\sum_k(tX)^k/k!$ convergen a $e^{tX}$ y están acotadas en valor absoluto por $e^{|t||X|}$, que es integrable. Por el teorema de convergencia dominada ([Teoría de la medida, cap. 7](https://aaramirez.github.io/medida/07-teoremas-de-convergencia.html)), $M_X(t)=E\sum_k\frac{(tX)^k}{k!}=\sum_k\frac{t^kE(X^k)}{k!}$. Una serie de potencias que converge en $(-h,h)$ tiene como coeficiente $k$ a su derivada $k$-ésima en 0 dividida por $k!$, de donde $M_X^{(k)}(0)=E(X^k)$.
 
 ∎
 
@@ -392,7 +392,7 @@ La generatriz de momentos puede no existir. Con un exponente imaginario, la espe
 
 **Proposición 7.28** (primeras propiedades). (a) $\varphi_X(t)$ existe para todo $t$, $|\varphi_X(t)|\le1$ y $\varphi_X(0)=1$. (b) $\varphi_X(-t)=\overline{\varphi_X(t)}$. (c) $\varphi_X$ es uniformemente continua en $\mathbb R$. (d) $\varphi_{aX+b}(t)=e^{ibt}\varphi_X(at)$. (e) Si $M_X$ es finita en $(-h,h)$, $\varphi_X(t)=M_X(it)$ en el sentido de la extensión analítica; si $X$ es entera, $\varphi_X(t)=G_X(e^{it})$.
 
-**Demostración · [Proposición 7.28](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-prop-caract).** (a) $|e^{itx}|=1$, así que coseno y seno son acotados, sus esperanzas existen y $|\varphi_X(t)|\le E|e^{itX}|=1$ por la [Proposición 7.5](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lineal) (d), que vale también para variables complejas. (b) $e^{-itx}$ es el conjugado de $e^{itx}$, y la esperanza conmuta con la conjugación. (c) $|\varphi_X(t+u)-\varphi_X(t)|=|E(e^{itX}(e^{iuX}-1))|\le E|e^{iuX}-1|$, una cota que no depende de $t$. Cuando $u\to0$, $|e^{iuX}-1|\to0$ en cada $\omega$ y está acotado por 2; por convergencia dominada, la cota tiende a 0. (d) $E(e^{it(aX+b)})=e^{itb}E(e^{i(at)X})$. (e) Es la definición evaluada en $s=e^{it}$, que cumple $|s|=1$. $\blacksquare$
+**Demostración · [Proposición 7.28](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-prop-caract).** (a) $|e^{itx}|=1$, así que coseno y seno son acotados, sus esperanzas existen y $|\varphi_X(t)|\le E|e^{itX}|=1$ por la [Proposición 7.5](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lineal) (d), que vale también para variables complejas. (b) $e^{-itx}$ es el conjugado de $e^{itx}$, y la esperanza conmuta con la conjugación. (c) $|\varphi_X(t+u)-\varphi_X(t)|=|E(e^{itX}(e^{iuX}-1))|\le E|e^{iuX}-1|$, una cota que no depende de $t$. Cuando $u\to0$, $|e^{iuX}-1|\to0$ en cada $\omega$ y está acotado por 2; por convergencia dominada, la cota tiende a 0. (d) $E(e^{it(aX+b)})=e^{itb}E(e^{i(at)X})$. (e) Es la definición evaluada en $s=e^{it}$, que cumple $|s|=1$.
 
 ∎
 

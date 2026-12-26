@@ -51,7 +51,7 @@ $$
 P_B\Bigl(\bigcup_iA_i\Bigr)=\frac{\sum_iP(A_i\cap B)}{P(B)}=\sum_iP_B(A_i).
 $$
 
-Por último, $P_B(B)=P(B)/P(B)=1$, y si $A\cap B=\varnothing$, $P_B(A)=P(\varnothing)/P(B)=0$. $\blacksquare$
+Por último, $P_B(B)=P(B)/P(B)=1$, y si $A\cap B=\varnothing$, $P_B(A)=P(\varnothing)/P(B)=0$.
 
 ∎
 
@@ -87,7 +87,7 @@ $$
 P(A_1)\cdot\frac{P(A_1\cap A_2)}{P(A_1)}\cdot\frac{P(A_1\cap A_2\cap A_3)}{P(A_1\cap A_2)}\cdots\frac{P(A_1\cap\dots\cap A_n)}{P(A_1\cap\dots\cap A_{n-1})}=P(A_1\cap\dots\cap A_n).
 $$
 
-Cada numerador se cancela con el denominador siguiente. $\blacksquare$
+Cada numerador se cancela con el denominador siguiente.
 
 ∎
 
@@ -124,7 +124,7 @@ $$
 **Demostración · [Teorema 4.8](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-total).** Los sucesos $A\cap B_i$ son disjuntos, porque los $B_i$ lo son, y su unión es $A\cap\bigcup_iB_i=A\cap\Omega=A$. Por la aditividad numerable y el teorema del producto,
 
 $$
-P(A)=\sum_iP(A\cap B_i)=\sum_iP(A\mid B_i)\,P(B_i).\qquad\blacksquare
+P(A)=\sum_iP(A\cap B_i)=\sum_iP(A\mid B_i)\,P(B_i).
 $$
 
 ∎
@@ -151,7 +151,7 @@ $$
 P(B_j\mid A)=\frac{P(A\mid B_j)\,P(B_j)}{\sum_iP(A\mid B_i)\,P(B_i)}.\tag{4.4}
 $$
 
-**Demostración · [Teorema 4.10](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-bayes).** Por la definición, $P(B_j\mid A)=P(A\cap B_j)/P(A)$. El numerador es $P(A\mid B_j)P(B_j)$, por el teorema del producto, y el denominador es $\sum_iP(A\mid B_i)P(B_i)$, por la probabilidad total. $\blacksquare$
+**Demostración · [Teorema 4.10](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-bayes).** Por la definición, $P(B_j\mid A)=P(A\cap B_j)/P(A)$. El numerador es $P(A\mid B_j)P(B_j)$, por el teorema del producto, y el denominador es $\sum_iP(A\mid B_i)P(B_i)$, por la probabilidad total.
 
 ∎
 
@@ -171,7 +171,7 @@ $$
 
 La chance a posteriori es la chance a priori multiplicada por la **razón de verosimilitudes** (*likelihood ratio*).
 
-**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-chances).** Escribe [(4.4)](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#eq:prob04-bayes) para $B$ y para $B^c$ y divide: el denominador común se cancela. $\blacksquare$
+**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-chances).** Escribe [(4.4)](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#eq:prob04-bayes) para $B$ y para $B^c$ y divide: el denominador común se cancela.
 
 ∎
 
@@ -197,7 +197,7 @@ La definición con el producto es simétrica en $A$ y $B$ y no pide $P(B)>0$; po
 
 **Proposición 4.14** (la independencia pasa a los complementos). Si $A$ y $B$ son independientes, también lo son $A$ y $B^c$, $A^c$ y $B$, y $A^c$ y $B^c$. Un suceso con $P(A)=0$ o $P(A)=1$ es independiente de cualquier otro.
 
-**Demostración · [Proposición 4.14](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-indep-complementos).** $A$ es la unión disjunta de $A\cap B$ y $A\cap B^c$, así que $P(A\cap B^c)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(B^c)$. Con los papeles cambiados sale el segundo par, y aplicando lo mismo a $A^c$ y $B$, el tercero. Si $P(A)=0$, entonces $0\le P(A\cap B)\le P(A)=0$ por la monotonía, y $P(A\cap B)=0=P(A)P(B)$. Si $P(A)=1$, $A^c$ tiene probabilidad $0$ y es independiente de $B$; por la primera parte, también lo es $A$. $\blacksquare$
+**Demostración · [Proposición 4.14](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-indep-complementos).** $A$ es la unión disjunta de $A\cap B$ y $A\cap B^c$, así que $P(A\cap B^c)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(B^c)$. Con los papeles cambiados sale el segundo par, y aplicando lo mismo a $A^c$ y $B$, el tercero. Si $P(A)=0$, entonces $0\le P(A\cap B)\le P(A)=0$ por la monotonía, y $P(A\cap B)=0=P(A)P(B)$. Si $P(A)=1$, $A^c$ tiene probabilidad $0$ y es independiente de $B$; por la primera parte, también lo es $A$.
 
 ∎
 
@@ -257,7 +257,7 @@ $$
 P(A_1^c\cap D)=P(D)-P(A_1\cap D)=P(D)\bigl(1-P(A_1)\bigr)=P(A_1^c)\prod_{j\ge2}P(A_{i_j}).
 $$
 
-Para la fórmula del final: el complemento de $\bigcup_iA_i$ es $\bigcap_iA_i^c$, y los $A_i^c$ son mutuamente independientes, así que $P\bigl(\bigcap_iA_i^c\bigr)=\prod_i\bigl(1-P(A_i)\bigr)$. $\blacksquare$
+Para la fórmula del final: el complemento de $\bigcup_iA_i$ es $\bigcap_iA_i^c$, y los $A_i^c$ son mutuamente independientes, así que $P\bigl(\bigcap_iA_i^c\bigr)=\prod_i\bigl(1-P(A_i)\bigr)$.
 
 ∎
 
@@ -388,7 +388,7 @@ $$
 P(B_2\mid A)=\frac{1\cdot\frac13}{\frac12\cdot\frac13+1\cdot\frac13+0\cdot\frac13}=\frac{1/3}{1/2}=\frac23,
 $$
 
-y $P(B_1\mid A)=\frac{(1/2)(1/3)}{1/2}=\frac13$. $\blacksquare$
+y $P(B_1\mid A)=\frac{(1/2)(1/3)}{1/2}=\frac13$.
 
 ∎
 

@@ -512,7 +512,7 @@ $$
 \sum_j q_jg_j=\sum_j q_jc_j-\Bigl(\sum_j q_j\Bigr)\Bigl(\sum_i c_iq_i\Bigr)=\sum_j q_jc_j-\sum_i c_iq_i=0.
 $$
 
-Si los precios son no negativos y suman 1, un promedio ponderado igual a 0 no puede venir de números todos negativos: algún $g_j\ge0$, y la pérdida no está garantizada. $\blacksquare$
+Si los precios son no negativos y suman 1, un promedio ponderado igual a 0 no puede venir de números todos negativos: algún $g_j\ge0$, y la pérdida no está garantizada.
 
 ∎
 
@@ -544,7 +544,7 @@ La concepción frecuencial no sirve como definición, pero describe un hecho de 
 
 (c) si $A$ y $B$ no pueden ocurrir a la vez, $f_n(A\cup B)=f_n(A)+f_n(B)$.
 
-**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html#prob01-prop-frecuencia).** (a) $n_A$ cuenta repeticiones, así que $0\le n_A\le n$; divide por $n$. (b) En cada repetición ocurre algún resultado, así que $n_\Omega=n$. (c) Si $A$ y $B$ no ocurren juntos, cada repetición en que ocurre «$A$ o $B$» es de exactamente uno de los dos tipos, y las repeticiones se reparten sin contarse dos veces: $n_{A\cup B}=n_A+n_B$. Divide por $n$. $\blacksquare$
+**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html#prob01-prop-frecuencia).** (a) $n_A$ cuenta repeticiones, así que $0\le n_A\le n$; divide por $n$. (b) En cada repetición ocurre algún resultado, así que $n_\Omega=n$. (c) Si $A$ y $B$ no ocurren juntos, cada repetición en que ocurre «$A$ o $B$» es de exactamente uno de los dos tipos, y las repeticiones se reparten sin contarse dos veces: $n_{A\cup B}=n_A+n_B$. Divide por $n$.
 
 ∎
 
@@ -710,7 +710,7 @@ $$
 \Bigl(\bigcap_{i\in I}A_i\Bigr)^c=\bigcup_{i\in I}A_i^c.\tag{1.2}
 $$
 
-**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html#prob01-de-morgan).** Un resultado $\omega$ está en $\bigl(\bigcup_iA_i\bigr)^c$ si y solo si no está en ningún $A_i$, es decir, si y solo si $\omega\in A_i^c$ para todo $i$, que es estar en $\bigcap_iA_i^c$. Para la segunda, aplica la primera a la familia $(A_i^c)$: $\bigl(\bigcup_iA_i^c\bigr)^c=\bigcap_iA_i$, y toma complementos en los dos lados, usando $(E^c)^c=E$. $\blacksquare$
+**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html#prob01-de-morgan).** Un resultado $\omega$ está en $\bigl(\bigcup_iA_i\bigr)^c$ si y solo si no está en ningún $A_i$, es decir, si y solo si $\omega\in A_i^c$ para todo $i$, que es estar en $\bigcap_iA_i^c$. Para la segunda, aplica la primera a la familia $(A_i^c)$: $\bigl(\bigcup_iA_i^c\bigr)^c=\bigcap_iA_i$, y toma complementos en los dos lados, usando $(E^c)^c=E$.
 
 ∎
 
@@ -914,7 +914,7 @@ Si en (S3) solo se piden uniones finitas, $\mathcal F$ es un **álgebra** (*alge
 
 (d) $A\setminus B\in\mathcal F$ y $A\,\triangle\,B\in\mathcal F$.
 
-**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-cerrada).** (a) $\varnothing=\Omega^c$, por (S1) y (S2). (b) La sucesión $A,B,\varnothing,\varnothing,\dots$ está en $\mathcal F$ por (a), y su unión es $A\cup B$, que está en $\mathcal F$ por (S3); lo mismo con $n$ sucesos seguidos de vacíos. (c) Por De Morgan ([cap. 1](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html)), $\bigcap_nA_n=\bigl(\bigcup_nA_n^c\bigr)^c$; cada $A_n^c$ está por (S2), su unión por (S3) y el complemento otra vez por (S2). La intersección de dos es el caso $A,B,\Omega,\Omega,\dots$ (d) $A\setminus B=A\cap B^c$, por (S2) y (c), y $A\triangle B=(A\setminus B)\cup(B\setminus A)$, por (b). $\blacksquare$
+**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-cerrada).** (a) $\varnothing=\Omega^c$, por (S1) y (S2). (b) La sucesión $A,B,\varnothing,\varnothing,\dots$ está en $\mathcal F$ por (a), y su unión es $A\cup B$, que está en $\mathcal F$ por (S3); lo mismo con $n$ sucesos seguidos de vacíos. (c) Por De Morgan ([cap. 1](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html)), $\bigcap_nA_n=\bigl(\bigcup_nA_n^c\bigr)^c$; cada $A_n^c$ está por (S2), su unión por (S3) y el complemento otra vez por (S2). La intersección de dos es el caso $A,B,\Omega,\Omega,\dots$ (d) $A\setminus B=A\cap B^c$, por (S2) y (c), y $A\triangle B=(A\setminus B)\cup(B\setminus A)$, por (b).
 
 ∎
 
@@ -944,7 +944,7 @@ En un conjunto finito, (S3) se reduce a uniones finitas, así que las álgebras 
 
 **Proposición 2.4** (intersección de σ-álgebras). Si $(\mathcal F_i)_{i\in I}$ es una familia cualquiera de σ-álgebras sobre $\Omega$, entonces $\bigcap_{i\in I}\mathcal F_i$ (los conjuntos que están en todas) es una σ-álgebra.
 
-**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-interseccion).** $\Omega$ está en cada $\mathcal F_i$. Si $A$ está en todas, $A^c$ está en todas, porque cada una cumple (S2). Si cada $A_n$ está en todas, su unión está en todas, porque cada una cumple (S3). $\blacksquare$
+**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-interseccion).** $\Omega$ está en cada $\mathcal F_i$. Si $A$ está en todas, $A^c$ está en todas, porque cada una cumple (S2). Si cada $A_n$ está en todas, su unión está en todas, porque cada una cumple (S3).
 
 ∎
 
@@ -964,7 +964,7 @@ La intersección no es vacía, porque $2^\Omega$ es una de esas σ-álgebras, y 
 
 **Proposición 2.6** (la σ-álgebra de una partición). Si $\{B_1,B_2,\dots\}$ es una partición finita o numerable de $\Omega$, entonces $\sigma(\{B_1,B_2,\dots\})$ es la familia de las uniones $\bigcup_{j\in J}B_j$, con $J$ un conjunto cualquiera de índices. Si la partición tiene $k$ bloques, la σ-álgebra tiene $2^k$ sucesos.
 
-**Demostración · [Proposición 2.6](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-particion).** Sea $\mathcal G$ la familia de esas uniones. Toda σ-álgebra que contenga a los bloques contiene sus uniones numerables, así que $\mathcal G\subseteq\sigma(\{B_j\})$. Al revés, basta ver que $\mathcal G$ es una σ-álgebra, porque contiene a cada bloque. $\Omega$ es la unión de todos los bloques. El complemento de $\bigcup_{j\in J}B_j$ es $\bigcup_{j\notin J}B_j$, porque los bloques son disjuntos y cubren $\Omega$. Una unión de uniones de bloques es la unión de los bloques de la unión de los conjuntos de índices. Distintos $J$ dan uniones distintas, porque los bloques no son vacíos y son disjuntos; con $k$ bloques hay $2^k$ conjuntos $J$. $\blacksquare$
+**Demostración · [Proposición 2.6](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-particion).** Sea $\mathcal G$ la familia de esas uniones. Toda σ-álgebra que contenga a los bloques contiene sus uniones numerables, así que $\mathcal G\subseteq\sigma(\{B_j\})$. Al revés, basta ver que $\mathcal G$ es una σ-álgebra, porque contiene a cada bloque. $\Omega$ es la unión de todos los bloques. El complemento de $\bigcup_{j\in J}B_j$ es $\bigcup_{j\notin J}B_j$, porque los bloques son disjuntos y cubren $\Omega$. Una unión de uniones de bloques es la unión de los bloques de la unión de los conjuntos de índices. Distintos $J$ dan uniones distintas, porque los bloques no son vacíos y son disjuntos; con $k$ bloques hay $2^k$ conjuntos $J$.
 
 ∎
 
@@ -1004,7 +1004,7 @@ En cada paso basta ver que los generadores de la izquierda están en la σ-álge
 
 **Cuarto paso.** $(-\infty,r]$ es cerrado, complemento del abierto $(r,\infty)$.
 
-Así las cuatro σ-álgebras son iguales. Para las familias con extremos reales, cada una contiene a su versión racional y está formada por borelianos ($(a,b)$ es abierto, $(-\infty,x]$ es cerrado y $(a,b]=(a,\infty)\cap(-\infty,b]$), así que su σ-álgebra generada queda entre $\sigma$ de la versión racional, que es $\mathcal B(\mathbb R)$, y $\mathcal B(\mathbb R)$. $\blacksquare$
+Así las cuatro σ-álgebras son iguales. Para las familias con extremos reales, cada una contiene a su versión racional y está formada por borelianos ($(a,b)$ es abierto, $(-\infty,x]$ es cerrado y $(a,b]=(a,\infty)\cap(-\infty,b]$), así que su σ-álgebra generada queda entre $\sigma$ de la versión racional, que es $\mathcal B(\mathbb R)$, y $\mathcal B(\mathbb R)$.
 
 ∎
 
@@ -1149,7 +1149,7 @@ La idea de todas: partir el suceso en pedazos incompatibles y sumar.
 
 (e) Por (A1) y por (d) con $B=\Omega$, $0\le P(A)\le P(\Omega)=1$.
 
-(f) $A\cup B=A\cup(B\setminus A)$, con $A$ y $B\setminus A$ incompatibles; y $B=(A\cap B)\cup(B\setminus A)$, también incompatibles. Por (b), $P(A\cup B)=P(A)+P(B\setminus A)$ y $P(B)=P(A\cap B)+P(B\setminus A)$. Resta: $P(A\cup B)-P(B)=P(A)-P(A\cap B)$. $\blacksquare$
+(f) $A\cup B=A\cup(B\setminus A)$, con $A$ y $B\setminus A$ incompatibles; y $B=(A\cap B)\cup(B\setminus A)$, también incompatibles. Por (b), $P(A\cup B)=P(A)+P(B\setminus A)$ y $P(B)=P(A\cap B)+P(B\setminus A)$. Resta: $P(A\cup B)-P(B)=P(A)-P(A\cap B)$.
 
 ∎
 
@@ -1180,7 +1180,7 @@ La idea: se parte $\Omega$ en los átomos de los $n$ sucesos y se mira cuántas 
 **Demostración · [Lema 2.16](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-lema-binom).** Por inducción en $m$. Para $m=0$ los dos lados valen 1. Si vale para $m$, la regla de Pascal $\binom r{m+1}=\binom{r-1}{m+1}+\binom{r-1}m$ da
 
 $$
-\sum_{k=0}^{m+1}(-1)^k\binom rk=(-1)^m\binom{r-1}m+(-1)^{m+1}\Bigl[\binom{r-1}{m+1}+\binom{r-1}m\Bigr]=(-1)^{m+1}\binom{r-1}{m+1}.\ \blacksquare
+\sum_{k=0}^{m+1}(-1)^k\binom rk=(-1)^m\binom{r-1}m+(-1)^{m+1}\Bigl[\binom{r-1}{m+1}+\binom{r-1}m\Bigr]=(-1)^{m+1}\binom{r-1}{m+1}.
 $$
 
 ∎
@@ -1203,7 +1203,7 @@ $$
 T_m-P(U)=(-1)^{m+1}\sum_{J\ne\varnothing}\binom{|J|-1}{m}P(E_J).\tag{2.3}
 $$
 
-La suma es no negativa: si $m$ es impar, $T_m\ge P(U)$, y si es par, $T_m\le P(U)$. Para $m=n$, cada $\binom{|J|-1}n$ vale 0 porque $|J|-1<n$, y $T_n=P(U)$. $\blacksquare$
+La suma es no negativa: si $m$ es impar, $T_m\ge P(U)$, y si es par, $T_m\le P(U)$. Para $m=n$, cada $\binom{|J|-1}n$ vale 0 porque $|J|-1<n$, y $T_n=P(U)$.
 
 ∎
 
@@ -1223,7 +1223,7 @@ El caso $m=1$ de Bonferroni vale también para infinitos sucesos, y es la desigu
 
 La idea: se reemplaza cada $A_n$ por la parte que no estaba en los anteriores; los pedazos son incompatibles, tienen la misma unión y son más chicos.
 
-**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-boole).** Sea $B_1=A_1$ y $B_n=A_n\setminus(A_1\cup\dots\cup A_{n-1})$ para $n\ge2$. Cada $B_n$ es un suceso, $B_n\subseteq A_n$, y los $B_n$ son incompatibles dos a dos: si $m<n$, $B_m\subseteq A_m$ y $B_n$ no corta a $A_m$. Además $\bigcup_nB_n=\bigcup_nA_n$: si $\omega$ está en algún $A_n$, y $n$ es el primero, entonces $\omega\in B_n$. Por (A3) y la monotonía, $P\bigl(\bigcup_nA_n\bigr)=\sum_nP(B_n)\le\sum_nP(A_n)$. $\blacksquare$
+**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-boole).** Sea $B_1=A_1$ y $B_n=A_n\setminus(A_1\cup\dots\cup A_{n-1})$ para $n\ge2$. Cada $B_n$ es un suceso, $B_n\subseteq A_n$, y los $B_n$ son incompatibles dos a dos: si $m<n$, $B_m\subseteq A_m$ y $B_n$ no corta a $A_m$. Además $\bigcup_nB_n=\bigcup_nA_n$: si $\omega$ está en algún $A_n$, y $n$ es el primero, entonces $\omega\in B_n$. Por (A3) y la monotonía, $P\bigl(\bigcup_nA_n\bigr)=\sum_nP(B_n)\le\sum_nP(A_n)$.
 
 ∎
 
@@ -1263,7 +1263,7 @@ $$
 
 La sucesión $P(A_n)$ crece por la monotonía.
 
-**Decreciente.** Si $A_n\downarrow A$, entonces $A_n^c\uparrow A^c$, porque $\bigl(\bigcap_nA_n\bigr)^c=\bigcup_nA_n^c$ por De Morgan. Por la parte anterior, $1-P(A_n)=P(A_n^c)\to P(A^c)=1-P(A)$, y $P(A_n)\to P(A)$, decreciendo. $\blacksquare$
+**Decreciente.** Si $A_n\downarrow A$, entonces $A_n^c\uparrow A^c$, porque $\bigl(\bigcap_nA_n\bigr)^c=\bigcup_nA_n^c$ por De Morgan. Por la parte anterior, $1-P(A_n)=P(A_n^c)\to P(A^c)=1-P(A)$, y $P(A_n)\to P(A)$, decreciendo.
 
 ∎
 
@@ -1271,7 +1271,7 @@ La continuidad no es una propiedad extra: equivale a la aditividad numerable, si
 
 **Proposición 2.21** (aditividad numerable y continuidad). Sea $P:\mathcal F\to[0,1]$ finitamente aditiva con $P(\Omega)=1$. Si $P(C_n)\to0$ para toda sucesión $C_n\downarrow\varnothing$, entonces $P$ cumple (A3).
 
-**Demostración · [Proposición 2.21](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-equivalencia).** Sean $A_1,A_2,\dots$ incompatibles, $A=\bigcup_kA_k$ y $C_n=A\setminus(A_1\cup\dots\cup A_n)=\bigcup_{k>n}A_k$. Los $C_n$ decrecen, y su intersección es vacía, porque cada punto de $A$ está en algún $A_k$ y deja de estar en $C_n$ desde $n=k$. Por la aditividad finita, $P(A)=\sum_{k=1}^nP(A_k)+P(C_n)$, y como $P(C_n)\to0$, $P(A)=\sum_{k=1}^\infty P(A_k)$. $\blacksquare$
+**Demostración · [Proposición 2.21](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-equivalencia).** Sean $A_1,A_2,\dots$ incompatibles, $A=\bigcup_kA_k$ y $C_n=A\setminus(A_1\cup\dots\cup A_n)=\bigcup_{k>n}A_k$. Los $C_n$ decrecen, y su intersección es vacía, porque cada punto de $A$ está en algún $A_k$ y deja de estar en $C_n$ desde $n=k$. Por la aditividad finita, $P(A)=\sum_{k=1}^nP(A_k)+P(C_n)$, y como $P(C_n)\to0$, $P(A)=\sum_{k=1}^\infty P(A_k)$.
 
 ∎
 
@@ -1465,7 +1465,7 @@ $$
 P(A)=\sum_{\omega\in A}p_\omega=\sum_{i}\sum_{\omega\in A_i}p_\omega=\sum_iP(A_i).
 $$
 
-Los tres axiomas se cumplen. $\blacksquare$
+Los tres axiomas se cumplen.
 
 ∎
 
@@ -1505,7 +1505,7 @@ La herramienta de base es la **regla del producto** (*rule of product*): si un r
 
 (d) sin orden y con reemplazo (**combinaciones con repetición**, *multisets*): $\dbinom{n+k-1}{k}$.
 
-**Demostración · [Proposición 3.6](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-extracciones).** (a) y (b) son la regla del producto: $n$ opciones en cada etapa, o $n,n-1,\dots,n-k+1$ si los objetos no vuelven. (c) Cada subconjunto de $k$ objetos se puede ordenar de $k!$ maneras, y cada lista sin repeticiones sale de exactamente un subconjunto; luego $(n)_k=k!\binom nk$. (d) Un multiconjunto de tamaño $k$ queda determinado por cuántas veces se elige cada objeto, y eso se codifica como una fila de $k$ estrellas y $n-1$ barras que separan los objetos: elegir las posiciones de las $k$ estrellas entre $n+k-1$ lugares da $\binom{n+k-1}k$. $\blacksquare$
+**Demostración · [Proposición 3.6](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-extracciones).** (a) y (b) son la regla del producto: $n$ opciones en cada etapa, o $n,n-1,\dots,n-k+1$ si los objetos no vuelven. (c) Cada subconjunto de $k$ objetos se puede ordenar de $k!$ maneras, y cada lista sin repeticiones sale de exactamente un subconjunto; luego $(n)_k=k!\binom nk$. (d) Un multiconjunto de tamaño $k$ queda determinado por cuántas veces se elige cada objeto, y eso se codifica como una fila de $k$ estrellas y $n-1$ barras que separan los objetos: elegir las posiciones de las $k$ estrellas entre $n+k-1$ lugares da $\binom{n+k-1}k$.
 
 ∎
 
@@ -1523,7 +1523,7 @@ Sin reemplazo, da lo mismo contar con orden o sin orden, siempre que se cuente i
 
 **Proposición 3.7** (el orden no cambia la probabilidad). Sea $A$ un suceso de una extracción de $k$ objetos sin reemplazo que solo depende de **qué** objetos salieron. Su probabilidad es la misma en el espacio de las $(n)_k$ listas equiprobables que en el de los $\binom nk$ subconjuntos equiprobables.
 
-**Demostración · [Proposición 3.7](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-orden).** Cada subconjunto corresponde a exactamente $k!$ listas, y si el subconjunto está en $A$ también lo están sus $k!$ listas. Así, $|A_{\text{listas}}|=k!\,|A_{\text{subconj}}|$ y $(n)_k=k!\binom nk$, y los cocientes de [(3.2)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-laplace) coinciden. $\blacksquare$
+**Demostración · [Proposición 3.7](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-orden).** Cada subconjunto corresponde a exactamente $k!$ listas, y si el subconjunto está en $A$ también lo están sus $k!$ listas. Así, $|A_{\text{listas}}|=k!\,|A_{\text{subconj}}|$ y $(n)_k=k!\binom nk$, y los cocientes de [(3.2)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-laplace) coinciden.
 
 ∎
 
@@ -1541,7 +1541,7 @@ $$
 
 Estas probabilidades suman $1$.
 
-**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-hiper).** Por la regla del producto, un subconjunto con exactamente $j$ marcados se arma eligiendo $j$ de los $K$ marcados y $n-j$ de los $N-K$ sin marcar: hay $\binom Kj\binom{N-K}{n-j}$. La regla de Laplace da [(3.3)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-hiper). Los sucesos $\{X=j\}$ son disjuntos y cubren $\Omega$, porque cada muestra tiene algún número de marcados; por la aditividad, sus probabilidades suman $P(\Omega)=1$. Leído al revés, esto demuestra la **identidad de Vandermonde** (*Vandermonde's identity*) $\sum_j\binom Kj\binom{N-K}{n-j}=\binom Nn$. $\blacksquare$
+**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-hiper).** Por la regla del producto, un subconjunto con exactamente $j$ marcados se arma eligiendo $j$ de los $K$ marcados y $n-j$ de los $N-K$ sin marcar: hay $\binom Kj\binom{N-K}{n-j}$. La regla de Laplace da [(3.3)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-hiper). Los sucesos $\{X=j\}$ son disjuntos y cubren $\Omega$, porque cada muestra tiene algún número de marcados; por la aditividad, sus probabilidades suman $P(\Omega)=1$. Leído al revés, esto demuestra la **identidad de Vandermonde** (*Vandermonde's identity*) $\sum_j\binom Kj\binom{N-K}{n-j}=\binom Nn$.
 
 ∎
 
@@ -1559,7 +1559,7 @@ $$
 P(X=j)=\binom nj p^j(1-p)^{n-j},\qquad p=\frac{K}{N},\quad j=0,1,\dots,n.\tag{3.4}
 $$
 
-**Demostración · [Teorema 3.10](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-binom).** Una lista con exactamente $j$ marcados se arma eligiendo las $j$ posiciones de los marcados, de $\binom nj$ maneras, después un objeto marcado para cada una de esas posiciones, de $K^j$ maneras, y uno sin marcar para cada una de las otras, de $(N-K)^{n-j}$ maneras. Al dividir entre $N^n$ queda $\binom nj(K/N)^j\bigl((N-K)/N\bigr)^{n-j}$. $\blacksquare$
+**Demostración · [Teorema 3.10](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-binom).** Una lista con exactamente $j$ marcados se arma eligiendo las $j$ posiciones de los marcados, de $\binom nj$ maneras, después un objeto marcado para cada una de esas posiciones, de $K^j$ maneras, y uno sin marcar para cada una de las otras, de $(N-K)^{n-j}$ maneras. Al dividir entre $N^n$ queda $\binom nj(K/N)^j\bigl((N-K)/N\bigr)^{n-j}$.
 
 ∎
 
@@ -1582,7 +1582,7 @@ $$
 =\binom nj\prod_{i=0}^{j-1}\frac{K-i}{N-i}\cdot\prod_{i=0}^{n-j-1}\frac{N-K-i}{N-j-i},
 $$
 
-donde el denominador $(N)_n=N(N-1)\cdots(N-n+1)$ se repartió entre los dos productos. Para $i$ fijo, $\frac{K_N-i}{N-i}=\frac{K_N/N-i/N}{1-i/N}\to p$ y $\frac{N-K_N-i}{N-j-i}\to1-p$. Hay $j$ factores del primer tipo y $n-j$ del segundo, un número fijo, así que el producto converge a $p^j(1-p)^{n-j}$. $\blacksquare$
+donde el denominador $(N)_n=N(N-1)\cdots(N-n+1)$ se repartió entre los dos productos. Para $i$ fijo, $\frac{K_N-i}{N-i}=\frac{K_N/N-i/N}{1-i/N}\to p$ y $\frac{N-K_N-i}{N-j-i}\to1-p$. Hay $j$ factores del primer tipo y $n-j$ del segundo, un número fijo, así que el producto converge a $p^j(1-p)^{n-j}$.
 
 ∎
 
@@ -1659,7 +1659,7 @@ $$
 P(N_1=n_1,\dots,N_r=n_r)=\frac{n!}{n_1!\,n_2!\cdots n_r!}\,p_1^{n_1}p_2^{n_2}\cdots p_r^{n_r}.\tag{3.5}
 $$
 
-**Demostración · [Teorema 3.12](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-multinomial).** Los pesos son no negativos y suman $\sum_\omega\prod_ip_{\omega_i}=(p_1+\dots+p_r)^n=1$, al desarrollar el producto de $n$ factores iguales; por la [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-pesos), definen una probabilidad. Todas las listas con $n_i$ resultados $i$ para cada $i$ tienen el mismo peso, $\prod_ip_i^{n_i}$, porque el producto no depende del orden. Cuántas son: hay que elegir las $n_1$ posiciones del resultado $1$, de $\binom n{n_1}$ maneras, después las $n_2$ del resultado $2$ entre las $n-n_1$ que quedan, y así sucesivamente; el producto de los combinatorios se simplifica en el **coeficiente multinomial** (*multinomial coefficient*) $\frac{n!}{n_1!\cdots n_r!}$. La aditividad suma los pesos iguales. $\blacksquare$
+**Demostración · [Teorema 3.12](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-multinomial).** Los pesos son no negativos y suman $\sum_\omega\prod_ip_{\omega_i}=(p_1+\dots+p_r)^n=1$, al desarrollar el producto de $n$ factores iguales; por la [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-pesos), definen una probabilidad. Todas las listas con $n_i$ resultados $i$ para cada $i$ tienen el mismo peso, $\prod_ip_i^{n_i}$, porque el producto no depende del orden. Cuántas son: hay que elegir las $n_1$ posiciones del resultado $1$, de $\binom n{n_1}$ maneras, después las $n_2$ del resultado $2$ entre las $n-n_1$ que quedan, y así sucesivamente; el producto de los combinatorios se simplifica en el **coeficiente multinomial** (*multinomial coefficient*) $\frac{n!}{n_1!\cdots n_r!}$. La aditividad suma los pesos iguales.
 
 ∎
 
@@ -1687,7 +1687,7 @@ La [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-
 
 **Proposición 3.14** (no hay probabilidad uniforme en los naturales). Si $\Omega$ es infinito numerable, ninguna probabilidad sobre $\mathcal P(\Omega)$ da el mismo peso a todos los puntos.
 
-**Demostración · [Proposición 3.14](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-no-uniforme).** Si $p_\omega=c$ para todo $\omega$, la [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-pesos) da $1=\sum_{\omega\in\Omega}c$. Si $c=0$, la suma vale $0$; si $c>0$, la serie de infinitos términos iguales a $c$ diverge. Ninguno de los dos casos da $1$. $\blacksquare$
+**Demostración · [Proposición 3.14](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-no-uniforme).** Si $p_\omega=c$ para todo $\omega$, la [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-pesos) da $1=\sum_{\omega\in\Omega}c$. Si $c=0$, la suma vale $0$; si $c>0$, la serie de infinitos términos iguales a $c$ diverge. Ninguno de los dos casos da $1$.
 
 ∎
 
@@ -1761,7 +1761,7 @@ $$
 \int_0^{\pi/2}\frac\ell2\operatorname{sen}\theta\,d\theta=\frac\ell2\Bigl[-\cos\theta\Bigr]_0^{\pi/2}=\frac\ell2,
 $$
 
-y el área del rectángulo es $\frac d2\cdot\frac\pi2=\frac{\pi d}4$. Por [(3.7)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-geom), $P(\text{cruza})=\frac{\ell/2}{\pi d/4}=\frac{2\ell}{\pi d}$. $\blacksquare$
+y el área del rectángulo es $\frac d2\cdot\frac\pi2=\frac{\pi d}4$. Por [(3.7)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-geom), $P(\text{cruza})=\frac{\ell/2}{\pi d/4}=\frac{2\ell}{\pi d}$.
 
 ∎
 
@@ -1793,7 +1793,7 @@ En su *Calcul des probabilités* de 1889, Joseph Bertrand propuso un problema de
 
 (b) La distancia $\rho$ es uniforme en $[0,r]$, y $\rho<r/2$ tiene probabilidad $1/2$.
 
-(c) El punto medio cae en el disco de radio $r/2$, de área $\pi r^2/4$, con probabilidad $\frac{\pi r^2/4}{\pi r^2}=1/4$. $\blacksquare$
+(c) El punto medio cae en el disco de radio $r/2$, de área $\pi r^2/4$, con probabilidad $\frac{\pi r^2/4}{\pi r^2}=1/4$.
 
 ∎
 
@@ -1975,7 +1975,7 @@ $$
 P_B\Bigl(\bigcup_iA_i\Bigr)=\frac{\sum_iP(A_i\cap B)}{P(B)}=\sum_iP_B(A_i).
 $$
 
-Por último, $P_B(B)=P(B)/P(B)=1$, y si $A\cap B=\varnothing$, $P_B(A)=P(\varnothing)/P(B)=0$. $\blacksquare$
+Por último, $P_B(B)=P(B)/P(B)=1$, y si $A\cap B=\varnothing$, $P_B(A)=P(\varnothing)/P(B)=0$.
 
 ∎
 
@@ -2011,7 +2011,7 @@ $$
 P(A_1)\cdot\frac{P(A_1\cap A_2)}{P(A_1)}\cdot\frac{P(A_1\cap A_2\cap A_3)}{P(A_1\cap A_2)}\cdots\frac{P(A_1\cap\dots\cap A_n)}{P(A_1\cap\dots\cap A_{n-1})}=P(A_1\cap\dots\cap A_n).
 $$
 
-Cada numerador se cancela con el denominador siguiente. $\blacksquare$
+Cada numerador se cancela con el denominador siguiente.
 
 ∎
 
@@ -2048,7 +2048,7 @@ $$
 **Demostración · [Teorema 4.8](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-total).** Los sucesos $A\cap B_i$ son disjuntos, porque los $B_i$ lo son, y su unión es $A\cap\bigcup_iB_i=A\cap\Omega=A$. Por la aditividad numerable y el teorema del producto,
 
 $$
-P(A)=\sum_iP(A\cap B_i)=\sum_iP(A\mid B_i)\,P(B_i).\qquad\blacksquare
+P(A)=\sum_iP(A\cap B_i)=\sum_iP(A\mid B_i)\,P(B_i).
 $$
 
 ∎
@@ -2075,7 +2075,7 @@ $$
 P(B_j\mid A)=\frac{P(A\mid B_j)\,P(B_j)}{\sum_iP(A\mid B_i)\,P(B_i)}.\tag{4.4}
 $$
 
-**Demostración · [Teorema 4.10](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-bayes).** Por la definición, $P(B_j\mid A)=P(A\cap B_j)/P(A)$. El numerador es $P(A\mid B_j)P(B_j)$, por el teorema del producto, y el denominador es $\sum_iP(A\mid B_i)P(B_i)$, por la probabilidad total. $\blacksquare$
+**Demostración · [Teorema 4.10](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-bayes).** Por la definición, $P(B_j\mid A)=P(A\cap B_j)/P(A)$. El numerador es $P(A\mid B_j)P(B_j)$, por el teorema del producto, y el denominador es $\sum_iP(A\mid B_i)P(B_i)$, por la probabilidad total.
 
 ∎
 
@@ -2095,7 +2095,7 @@ $$
 
 La chance a posteriori es la chance a priori multiplicada por la **razón de verosimilitudes** (*likelihood ratio*).
 
-**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-chances).** Escribe [(4.4)](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#eq:prob04-bayes) para $B$ y para $B^c$ y divide: el denominador común se cancela. $\blacksquare$
+**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-chances).** Escribe [(4.4)](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#eq:prob04-bayes) para $B$ y para $B^c$ y divide: el denominador común se cancela.
 
 ∎
 
@@ -2121,7 +2121,7 @@ La definición con el producto es simétrica en $A$ y $B$ y no pide $P(B)>0$; po
 
 **Proposición 4.14** (la independencia pasa a los complementos). Si $A$ y $B$ son independientes, también lo son $A$ y $B^c$, $A^c$ y $B$, y $A^c$ y $B^c$. Un suceso con $P(A)=0$ o $P(A)=1$ es independiente de cualquier otro.
 
-**Demostración · [Proposición 4.14](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-indep-complementos).** $A$ es la unión disjunta de $A\cap B$ y $A\cap B^c$, así que $P(A\cap B^c)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(B^c)$. Con los papeles cambiados sale el segundo par, y aplicando lo mismo a $A^c$ y $B$, el tercero. Si $P(A)=0$, entonces $0\le P(A\cap B)\le P(A)=0$ por la monotonía, y $P(A\cap B)=0=P(A)P(B)$. Si $P(A)=1$, $A^c$ tiene probabilidad $0$ y es independiente de $B$; por la primera parte, también lo es $A$. $\blacksquare$
+**Demostración · [Proposición 4.14](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html#prob04-indep-complementos).** $A$ es la unión disjunta de $A\cap B$ y $A\cap B^c$, así que $P(A\cap B^c)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(B^c)$. Con los papeles cambiados sale el segundo par, y aplicando lo mismo a $A^c$ y $B$, el tercero. Si $P(A)=0$, entonces $0\le P(A\cap B)\le P(A)=0$ por la monotonía, y $P(A\cap B)=0=P(A)P(B)$. Si $P(A)=1$, $A^c$ tiene probabilidad $0$ y es independiente de $B$; por la primera parte, también lo es $A$.
 
 ∎
 
@@ -2181,7 +2181,7 @@ $$
 P(A_1^c\cap D)=P(D)-P(A_1\cap D)=P(D)\bigl(1-P(A_1)\bigr)=P(A_1^c)\prod_{j\ge2}P(A_{i_j}).
 $$
 
-Para la fórmula del final: el complemento de $\bigcup_iA_i$ es $\bigcap_iA_i^c$, y los $A_i^c$ son mutuamente independientes, así que $P\bigl(\bigcap_iA_i^c\bigr)=\prod_i\bigl(1-P(A_i)\bigr)$. $\blacksquare$
+Para la fórmula del final: el complemento de $\bigcup_iA_i$ es $\bigcap_iA_i^c$, y los $A_i^c$ son mutuamente independientes, así que $P\bigl(\bigcap_iA_i^c\bigr)=\prod_i\bigl(1-P(A_i)\bigr)$.
 
 ∎
 
@@ -2312,7 +2312,7 @@ $$
 P(B_2\mid A)=\frac{1\cdot\frac13}{\frac12\cdot\frac13+1\cdot\frac13+0\cdot\frac13}=\frac{1/3}{1/2}=\frac23,
 $$
 
-y $P(B_1\mid A)=\frac{(1/2)(1/3)}{1/2}=\frac13$. $\blacksquare$
+y $P(B_1\mid A)=\frac{(1/2)(1/3)}{1/2}=\frac13$.
 
 ∎
 
@@ -2494,7 +2494,7 @@ La definición pide solo las semirrectas $(-\infty,x]$, pero con eso alcanza par
 
 La idea: los conjuntos cuya preimagen es un suceso forman una σ-álgebra, y una σ-álgebra que contiene a las semirrectas contiene a todos los borelianos. Es el **principio de los buenos conjuntos** (*good sets principle*).
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-borel).** Si las preimágenes de todos los borelianos son sucesos, en particular lo son las de las semirrectas $(-\infty,x]$, que son borelianas. Al revés, sea $\mathcal G=\{B\subseteq\mathbb R: X^{-1}(B)\in\mathcal F\}$. La preimagen respeta las operaciones de conjuntos: $X^{-1}(\mathbb R)=\Omega$, $X^{-1}(B^c)=\bigl(X^{-1}(B)\bigr)^c$ y $X^{-1}\bigl(\bigcup_nB_n\bigr)=\bigcup_nX^{-1}(B_n)$. Como $\mathcal F$ es una σ-álgebra, $\mathcal G$ también lo es. Por hipótesis contiene a todas las semirrectas $(-\infty,x]$, que generan $\mathcal B(\mathbb R)$ ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)). Como $\sigma(\mathcal C)$ es la menor σ-álgebra que contiene a $\mathcal C$, $\mathcal B(\mathbb R)\subseteq\mathcal G$. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-borel).** Si las preimágenes de todos los borelianos son sucesos, en particular lo son las de las semirrectas $(-\infty,x]$, que son borelianas. Al revés, sea $\mathcal G=\{B\subseteq\mathbb R: X^{-1}(B)\in\mathcal F\}$. La preimagen respeta las operaciones de conjuntos: $X^{-1}(\mathbb R)=\Omega$, $X^{-1}(B^c)=\bigl(X^{-1}(B)\bigr)^c$ y $X^{-1}\bigl(\bigcup_nB_n\bigr)=\bigcup_nX^{-1}(B_n)$. Como $\mathcal F$ es una σ-álgebra, $\mathcal G$ también lo es. Por hipótesis contiene a todas las semirrectas $(-\infty,x]$, que generan $\mathcal B(\mathbb R)$ ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)). Como $\sigma(\mathcal C)$ es la menor σ-álgebra que contiene a $\mathcal C$, $\mathcal B(\mathbb R)\subseteq\mathcal G$.
 
 ∎
 
@@ -2513,7 +2513,7 @@ También se la llama **probabilidad inducida** (*induced probability*) por $X$.
 **Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-inducida).** $P_X(B)=P(X^{-1}(B))\ge0$, y $P_X(\mathbb R)=P(\Omega)=1$. Si $B_1,B_2,\dots$ son borelianos disjuntos, sus preimágenes son sucesos disjuntos (un $\omega$ en dos de ellas tendría $X(\omega)$ en dos de los $B_n$), y por la σ-aditividad de $P$,
 
 $$
-P_X\Bigl(\bigcup_nB_n\Bigr)=P\Bigl(\bigcup_nX^{-1}(B_n)\Bigr)=\sum_nP\bigl(X^{-1}(B_n)\bigr)=\sum_nP_X(B_n).\qquad\blacksquare
+P_X\Bigl(\bigcup_nB_n\Bigr)=P\Bigl(\bigcup_nX^{-1}(B_n)\Bigr)=\sum_nP\bigl(X^{-1}(B_n)\bigr)=\sum_nP_X(B_n).
 $$
 
 ∎
@@ -2564,7 +2564,7 @@ Si $X(\omega)<q$ y $Y(\omega)<x-q$, sumando, $X(\omega)+Y(\omega)<x$. Al revés,
 
 (c) $\{X^2\le x\}$ es $\varnothing$ si $x<0$ y, si $x\ge0$, es $\{X\le\sqrt x\}\cap\{X\ge-\sqrt x\}$. Para el producto, $XY=\tfrac14\bigl((X+Y)^2-(X-Y)^2\bigr)$, que se arma con (b) y con el cuadrado.
 
-(d) $\{\sup_nX_n\le x\}=\bigcap_n\{X_n\le x\}$: el supremo es a lo sumo $x$ si y solo si cada término lo es. Para el ínfimo, $\inf_nX_n=-\sup_n(-X_n)$. $\blacksquare$
+(d) $\{\sup_nX_n\le x\}=\bigcap_n\{X_n\le x\}$: el supremo es a lo sumo $x$ si y solo si cada término lo es. Para el ínfimo, $\inf_nX_n=-\sup_n(-X_n)$.
 
 ∎
 
@@ -2620,7 +2620,7 @@ La idea: todo sale de la continuidad de la probabilidad del [cap. 2](https://aar
 
 (c) Como $F$ es monótona, basta la sucesión $x+1/n$. Los sucesos $\{X\le x+1/n\}$ decrecen y su intersección es $\{X\le x\}$: si $X(\omega)\le x+1/n$ para todo $n$, entonces $X(\omega)\le x$. Por la continuidad por arriba, $F(x+1/n)\to F(x)$.
 
-(d) Los sucesos $\{X\le x-1/n\}$ crecen y su unión es $\{X<x\}$. Por la continuidad por abajo, $F(x-1/n)\to P(X<x)$, y por la monotonía ese es el límite por la izquierda. Finalmente, $\{X\le x\}$ es la unión disjunta de $\{X<x\}$ y $\{X=x\}$, y $P(X=x)=F(x)-F(x^-)$. $\blacksquare$
+(d) Los sucesos $\{X\le x-1/n\}$ crecen y su unión es $\{X<x\}$. Por la continuidad por abajo, $F(x-1/n)\to P(X<x)$, y por la monotonía ese es el límite por la izquierda. Finalmente, $\{X\le x\}$ es la unión disjunta de $\{X<x\}$ y $\{X=x\}$, y $P(X=x)=F(x)-F(x^-)$.
 
 ∎
 
@@ -2632,7 +2632,7 @@ Un salto de $F$ es un valor que $X$ toma con probabilidad positiva, un **átomo*
 
 **Proposición 5.13** (los saltos son numerables). El conjunto de puntos donde $F$ es discontinua es finito o numerable.
 
-**Demostración · [Proposición 5.13](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-saltos).** Por el teorema, $F$ es discontinua en $x$ exactamente cuando $P(X=x)>0$. Sea $D_n=\{x: P(X=x)>1/n\}$. Si $D_n$ tuviera $n$ puntos distintos $x_1,\dots,x_n$, los sucesos disjuntos $\{X=x_i\}$ sumarían más que $n\cdot\frac1n=1$, imposible; así que $D_n$ tiene menos de $n$ puntos. El conjunto de discontinuidades es $\bigcup_nD_n$, una unión numerable de conjuntos finitos. $\blacksquare$
+**Demostración · [Proposición 5.13](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-saltos).** Por el teorema, $F$ es discontinua en $x$ exactamente cuando $P(X=x)>0$. Sea $D_n=\{x: P(X=x)>1/n\}$. Si $D_n$ tuviera $n$ puntos distintos $x_1,\dots,x_n$, los sucesos disjuntos $\{X=x_i\}$ sumarían más que $n\cdot\frac1n=1$, imposible; así que $D_n$ tiene menos de $n$ puntos. El conjunto de discontinuidades es $\bigcup_nD_n$, una unión numerable de conjuntos finitos.
 
 ∎
 
@@ -2640,7 +2640,7 @@ El teorema que sigue es el que da su nombre a la idea clave del capítulo: $F$ n
 
 **Teorema 5.14** (la función de distribución determina la ley). Si $F_X=F_Y$, entonces $P_X(B)=P_Y(B)$ para todo $B\in\mathcal B(\mathbb R)$.
 
-**Demostración · [Teorema 5.14](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-determina).** Las semirrectas $(-\infty,x]$ forman un **π-sistema** (*π-system*): la intersección de dos es otra, $(-\infty,\min(x,y)]$. Generan $\mathcal B(\mathbb R)$, y $P_X$ y $P_Y$ coinciden en ellas, porque $F_X=F_Y$. El teorema de unicidad de [Teoría de la medida](https://aaramirez.github.io/medida/03-medidas.html), que sale del teorema π-λ de Dynkin, dice que dos probabilidades que coinciden en un π-sistema coinciden en la σ-álgebra que genera. $\blacksquare$
+**Demostración · [Teorema 5.14](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-determina).** Las semirrectas $(-\infty,x]$ forman un **π-sistema** (*π-system*): la intersección de dos es otra, $(-\infty,\min(x,y)]$. Generan $\mathcal B(\mathbb R)$, y $P_X$ y $P_Y$ coinciden en ellas, porque $F_X=F_Y$. El teorema de unicidad de [Teoría de la medida](https://aaramirez.github.io/medida/03-medidas.html), que sale del teorema π-λ de Dynkin, dice que dos probabilidades que coinciden en un π-sistema coinciden en la σ-álgebra que genera.
 
 ∎
 
@@ -2658,7 +2658,7 @@ $$
 
 Al revés, toda función $p\ge0$ sobre un conjunto numerable $S$ con $\sum_Sp=1$ es la masa de alguna variable discreta.
 
-**Demostración · [Proposición 5.16](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-masa).** El soporte es numerable, porque está dentro de $S$. $B\cap S$ es numerable y $\{X\in B\}$ difiere de la unión disjunta de los sucesos $\{X=x\}$, con $x\in B\cap S$, en un suceso contenido en $\{X\notin S\}$, de probabilidad cero. La σ-aditividad da la primera fórmula; con $B=\mathbb R$ sale que la masa suma 1, y con $B=(-\infty,x]$, la fórmula de $F$. Para el recíproco, toma $\Omega=S$, $\mathcal F$ todas las partes, $P(A)=\sum_{s\in A}p(s)$, que es una probabilidad por la σ-aditividad de las series de términos positivos, y $X(s)=s$. $\blacksquare$
+**Demostración · [Proposición 5.16](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-masa).** El soporte es numerable, porque está dentro de $S$. $B\cap S$ es numerable y $\{X\in B\}$ difiere de la unión disjunta de los sucesos $\{X=x\}$, con $x\in B\cap S$, en un suceso contenido en $\{X\notin S\}$, de probabilidad cero. La σ-aditividad da la primera fórmula; con $B=\mathbb R$ sale que la masa suma 1, y con $B=(-\infty,x]$, la fórmula de $F$. Para el recíproco, toma $\Omega=S$, $\mathcal F$ todas las partes, $P(A)=\sum_{s\in A}p(s)$, que es una probabilidad por la σ-aditividad de las series de términos positivos, y $X(s)=s$.
 
 ∎
 
@@ -2700,7 +2700,7 @@ Una tal $f=f_X$ es una **densidad** (*probability density function*, PDF) de $X$
 
 (c) $B\mapsto\int_Bf$ es una probabilidad sobre $\mathcal B(\mathbb R)$ que coincide con $P_X$ en las semirrectas; por el [Teorema 5.14](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-determina), coinciden en todo boreliano. Como los puntos tienen probabilidad cero, incluir o no los extremos no cambia nada.
 
-(d) Es el teorema fundamental del cálculo aplicado a [(5.4)](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#eq:prob05-densidad). $\blacksquare$
+(d) Es el teorema fundamental del cálculo aplicado a [(5.4)](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#eq:prob05-densidad).
 
 ∎
 
@@ -2756,7 +2756,7 @@ $$
 F_Y(y)=F_X(d)+\int_0^{y}f_X(t+d)\,dt=a\cdot1+(1-a)\int_0^{y}\frac{f_X(t+d)}{1-F_X(d)}\,dt,
 $$
 
-y la última integral es la función de distribución de una variable con esa densidad, que integra $\frac{1-F_X(d)}{1-F_X(d)}=1$. $\blacksquare$
+y la última integral es la función de distribución de una variable con esa densidad, que integra $\frac{1-F_X(d)}{1-F_X(d)}=1$.
 
 ∎
 
@@ -2870,7 +2870,7 @@ En un salto de $F$, muchos $u$ dan el mismo cuantil: el punto del salto. En un t
 
 **Lema 5.26** (la equivalencia del cuantil). Para $u\in(0,1)$ y $x\in\mathbb R$: $F^{-1}(u)\le x$ si y solo si $u\le F(x)$. En particular, $F\bigl(F^{-1}(u)\bigr)\ge u$.
 
-**Demostración · [Lema 5.26](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-galois).** Sea $A_u=\{x: F(x)\ge u\}$. No es vacío, porque $F\to1>u$, y está acotado por abajo, porque $F\to0<u$; así que $F^{-1}(u)=\inf A_u$ es un número real. Por la monotonía, si $x\in A_u$ y $x'>x$, también $x'\in A_u$: $A_u$ es una semirrecta. Contiene a su ínfimo: hay $x_n\in A_u$ con $x_n\downarrow F^{-1}(u)$, y por la continuidad por la derecha $F\bigl(F^{-1}(u)\bigr)=\lim F(x_n)\ge u$. Luego $A_u=[F^{-1}(u),\infty)$, y $u\le F(x)$, que es $x\in A_u$, equivale a $x\ge F^{-1}(u)$. $\blacksquare$
+**Demostración · [Lema 5.26](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-galois).** Sea $A_u=\{x: F(x)\ge u\}$. No es vacío, porque $F\to1>u$, y está acotado por abajo, porque $F\to0<u$; así que $F^{-1}(u)=\inf A_u$ es un número real. Por la monotonía, si $x\in A_u$ y $x'>x$, también $x'\in A_u$: $A_u$ es una semirrecta. Contiene a su ínfimo: hay $x_n\in A_u$ con $x_n\downarrow F^{-1}(u)$, y por la continuidad por la derecha $F\bigl(F^{-1}(u)\bigr)=\lim F(x_n)\ge u$. Luego $A_u=[F^{-1}(u),\infty)$, y $u\le F(x)$, que es $x\in A_u$, equivale a $x\ge F^{-1}(u)$.
 
 ∎
 
@@ -2878,7 +2878,7 @@ Con el lema se cierra lo que quedó pendiente: cualquier función con las tres p
 
 **Teorema 5.27** (toda F es una función de distribución). Sea $F:\mathbb R\to[0,1]$ no decreciente, continua por la derecha, con límites 0 en $-\infty$ y 1 en $+\infty$. En $\Omega=(0,1)$ con sus borelianos y $P$ la longitud, $X(\omega)=F^{-1}(\omega)$ es una variable aleatoria con $F_X=F$.
 
-**Demostración · [Teorema 5.27](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-existe).** Por el [Lema 5.26](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-galois), $\{X\le x\}=\{\omega\in(0,1):\omega\le F(x)\}$, que es $(0,F(x)]\cap(0,1)$: un intervalo, luego un suceso, de longitud $F(x)$. Así $X$ es variable aleatoria y $P(X\le x)=F(x)$. Que la longitud sea una probabilidad sobre los borelianos de $(0,1)$ es la existencia de la medida de Lebesgue ([Teoría de la medida](https://aaramirez.github.io/medida/04-medida-de-lebesgue.html)). $\blacksquare$
+**Demostración · [Teorema 5.27](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-existe).** Por el [Lema 5.26](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html#prob05-galois), $\{X\le x\}=\{\omega\in(0,1):\omega\le F(x)\}$, que es $(0,F(x)]\cap(0,1)$: un intervalo, luego un suceso, de longitud $F(x)$. Así $X$ es variable aleatoria y $P(X\le x)=F(x)$. Que la longitud sea una probabilidad sobre los borelianos de $(0,1)$ es la existencia de la medida de Lebesgue ([Teoría de la medida](https://aaramirez.github.io/medida/04-medida-de-lebesgue.html)).
 
 ∎
 
@@ -3045,7 +3045,7 @@ $$
 
 En particular, la ley de $Y$ depende solo de la ley de $X$ y de $g$.
 
-**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-ley).** Para todo boreliano $B$, $\{g(X)\in B\}=\{\omega: X(\omega)\in g^{-1}(B)\}=X^{-1}\bigl(g^{-1}(B)\bigr)$. Como $g^{-1}(B)$ es boreliano y $X$ es variable aleatoria, ese conjunto está en $\mathcal F$, y su probabilidad es $P_X(g^{-1}(B))$. $\blacksquare$
+**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-ley).** Para todo boreliano $B$, $\{g(X)\in B\}=\{\omega: X(\omega)\in g^{-1}(B)\}=X^{-1}\bigl(g^{-1}(B)\bigr)$. Como $g^{-1}(B)$ es boreliano y $X$ es variable aleatoria, ese conjunto está en $\mathcal F$, y su probabilidad es $P_X(g^{-1}(B))$.
 
 ∎
 
@@ -3055,7 +3055,7 @@ Casi todas las funciones que aparecen en la práctica son de Borel.
 
 **Proposición 6.3** (continuas y monótonas son de Borel). Toda función continua $g:\mathbb R\to\mathbb R$ es de Borel, y también toda función monótona.
 
-**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-continuas).** Si $g$ es continua, la preimagen de un abierto es abierta, y los abiertos son borelianos. Los abiertos $(-\infty,y)$ generan $\mathcal B(\mathbb R)$ ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)), y el principio de los buenos conjuntos hace el resto. Si $g$ es no decreciente, $\{x: g(x)\le y\}$ es un intervalo: si contiene a $x$ y $x'<x$, entonces $g(x')\le g(x)\le y$, así que contiene a $x'$. Un intervalo, abierto, cerrado o semiabierto, es boreliano. Si $g$ es no creciente, se aplica lo anterior a $-g$, porque $\{g\le y\}=\{-g\ge-y\}$ es el complemento de $\{-g<-y\}=\bigcup_n\{-g\le-y-1/n\}$. $\blacksquare$
+**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-continuas).** Si $g$ es continua, la preimagen de un abierto es abierta, y los abiertos son borelianos. Los abiertos $(-\infty,y)$ generan $\mathcal B(\mathbb R)$ ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)), y el principio de los buenos conjuntos hace el resto. Si $g$ es no decreciente, $\{x: g(x)\le y\}$ es un intervalo: si contiene a $x$ y $x'<x$, entonces $g(x')\le g(x)\le y$, así que contiene a $x'$. Un intervalo, abierto, cerrado o semiabierto, es boreliano. Si $g$ es no creciente, se aplica lo anterior a $-g$, porque $\{g\le y\}=\{-g\ge-y\}$ es el complemento de $\{-g<-y\}=\bigcup_n\{-g\le-y-1/n\}$.
 
 ∎
 
@@ -3073,7 +3073,7 @@ $$
 p_Y(y)=\sum_{x\in S:\ g(x)=y}p_X(x).\tag{6.2}
 $$
 
-**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-caso1).** $P(Y\in g(S))\ge P(X\in S)=1$, y $g(S)$ es numerable. Fuera de un suceso de probabilidad cero, $\{Y=y\}$ es la unión disjunta de los $\{X=x\}$ con $x\in S$ y $g(x)=y$, una unión numerable. La σ-aditividad da la fórmula. $\blacksquare$
+**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-caso1).** $P(Y\in g(S))\ge P(X\in S)=1$, y $g(S)$ es numerable. Fuera de un suceso de probabilidad cero, $\{Y=y\}$ es la unión disjunta de los $\{X=x\}$ con $x\in S$ y $g(x)=y$, una unión numerable. La σ-aditividad da la fórmula.
 
 ∎
 
@@ -3101,7 +3101,7 @@ $$
 p_Y(y_k)=\int_{g^{-1}(\{y_k\})}f_X(x)\,dx.\tag{6.3}
 $$
 
-**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-caso2).** $P(Y=y_k)=P_X\bigl(g^{-1}(\{y_k\})\bigr)$ por [(6.1)](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#eq:prob06-ley), y la probabilidad de un boreliano es la integral de la densidad sobre él ([cap. 5](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html)). Los $y_k$ agotan los valores de $Y$, así que $Y$ es discreta. $\blacksquare$
+**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-caso2).** $P(Y=y_k)=P_X\bigl(g^{-1}(\{y_k\})\bigr)$ por [(6.1)](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#eq:prob06-ley), y la probabilidad de un boreliano es la integral de la densidad sobre él ([cap. 5](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatorias.html)). Los $y_k$ agotan los valores de $Y$, así que $Y$ es discreta.
 
 ∎
 
@@ -3165,7 +3165,7 @@ $$
 F_Y(y)=\int_{h(y)}^{b}f_X(x)\,dx=\int_{y}^{c}f_X\bigl(h(t)\bigr)\,h'(t)\,dt=\int_c^yf_X\bigl(h(t)\bigr)\,\bigl(-h'(t)\bigr)\,dt,
 $$
 
-porque la sustitución $x=h(t)$ lleva $x=h(y)$ a $t=y$ y $x\to b$ a $t\to c$. Como $h'<0$, $-h'=|h'|$, y se concluye igual. $\blacksquare$
+porque la sustitución $x=h(t)$ lleva $x=h(y)$ a $t=y$ y $x\to b$ a $t\to c$. Como $h'<0$, $-h'=|h'|$, y se concluye igual.
 
 ∎
 
@@ -3223,7 +3223,7 @@ $$
 P\bigl(X\in I_k,\ g(X)\le y\bigr)=\int_{-\infty}^{y}f_X\bigl(h_k(t)\bigr)\,\bigl|h_k'(t)\bigr|\,\mathbf 1_{J_k}(t)\,dt.
 $$
 
-Sumando las $m$ integrales sale $F_Y(y)=\int_{-\infty}^yf_Y$, con $f_Y$ dada por [(6.6)](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#eq:prob06-ramas). $\blacksquare$
+Sumando las $m$ integrales sale $F_Y(y)=\int_{-\infty}^yf_Y$, con $f_Y$ dada por [(6.6)](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#eq:prob06-ramas).
 
 ∎
 
@@ -3269,7 +3269,7 @@ La idea: $F(X)\le u$ ocurre exactamente cuando $X$ no pasa del último punto don
 
 **Demostración · [Teorema 6.16](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html#prob06-pit).** Sea $u\in(0,1)$. Como $F$ es continua y va de 0 a 1, el conjunto $\{x: F(x)=u\}$ no es vacío, por el teorema del valor intermedio; es cerrado, por la continuidad, y acotado por arriba, porque $F\to1>u$. Sea $x^*$ su máximo. Si $X(\omega)\le x^*$, entonces $F(X(\omega))\le F(x^*)=u$. Si $X(\omega)>x^*$, entonces $F(X(\omega))\ge u$ y no vale $u$, porque $x^*$ es el mayor punto con ese valor, así que $F(X(\omega))>u$. Luego $\{U\le u\}=\{X\le x^*\}$, y $P(U\le u)=F(x^*)=u$.
 
-Para $u=0$: si $F>0$ en toda la recta, $\{U\le0\}=\varnothing$; si no, sea $x_0$ el máximo de $\{F=0\}$, y $\{U\le0\}=\{X\le x_0\}$, de probabilidad $F(x_0)=0$. Para $u=1$, $P(U\le1)=1$. $\blacksquare$
+Para $u=0$: si $F>0$ en toda la recta, $\{U\le0\}=\varnothing$; si no, sea $x_0$ el máximo de $\{F=0\}$, y $\{U\le0\}=\{X\le x_0\}$, de probabilidad $F(x_0)=0$. Para $u=1$, $P(U\le1)=1$.
 
 ∎
 
@@ -3541,7 +3541,7 @@ y la misma cuenta con $|g|$ da la convergencia absoluta que pide la definición 
 
 **Caso continuo con $g$ monótona y derivable, con $g'\ne0$.** Por el [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html), $f_Y(y)=f_X(g^{-1}(y))\,|(g^{-1})'(y)|$ en la imagen de $g$. El cambio de variable $y=g(x)$ en la integral da $\int y\,f_Y(y)\,dy=\int g(x)\,f_X(x)\,dx$.
 
-**Caso general.** $P_X$ es la medida imagen de $P$ por $X$, y el teorema de cambio de variable para medidas imagen dice que $\int_\Omega g(X)\,dP=\int_{\mathbb R}g\,dP_X$; la demostración, que aproxima $g$ por funciones simples, está en [Teoría de la medida, cap. 6](https://aaramirez.github.io/medida/06-integral-de-lebesgue.html). $\blacksquare$
+**Caso general.** $P_X$ es la medida imagen de $P$ por $X$, y el teorema de cambio de variable para medidas imagen dice que $\int_\Omega g(X)\,dP=\int_{\mathbb R}g\,dP_X$; la demostración, que aproxima $g$ por funciones simples, está en [Teoría de la medida, cap. 6](https://aaramirez.github.io/medida/06-integral-de-lebesgue.html).
 
 ∎
 
@@ -3549,7 +3549,7 @@ y la misma cuenta con $|g|$ da la convergencia absoluta que pide la definición 
 
 **Proposición 7.5** (linealidad y monotonía). Si $X$ e $Y$ tienen esperanza y $a,b\in\mathbb R$: (a) $E(aX+b)=aE(X)+b$; (b) $E(X+Y)=E(X)+E(Y)$; (c) si $X\le Y$, entonces $E(X)\le E(Y)$; (d) $|E(X)|\le E|X|$.
 
-**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lineal).** (a) Por el [Teorema 7.4](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lotus) con $g(x)=ax+b$: $\sum(ax+b)p_X(x)=a\sum x\,p_X(x)+b\sum p_X(x)=aE(X)+b$, y lo mismo con integrales. (b) En el caso discreto, con la masa conjunta $p(x,y)$ del [cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html), $\sum_{x,y}(x+y)p(x,y)=\sum_x x\sum_yp(x,y)+\sum_y y\sum_xp(x,y)$, y las sumas interiores son las masas de $X$ y de $Y$; la reordenación vale por la convergencia absoluta. En general, (b), (c) y (d) son la linealidad y la monotonía de la integral de Lebesgue. $\blacksquare$
+**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lineal).** (a) Por el [Teorema 7.4](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lotus) con $g(x)=ax+b$: $\sum(ax+b)p_X(x)=a\sum x\,p_X(x)+b\sum p_X(x)=aE(X)+b$, y lo mismo con integrales. (b) En el caso discreto, con la masa conjunta $p(x,y)$ del [cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html), $\sum_{x,y}(x+y)p(x,y)=\sum_x x\sum_yp(x,y)+\sum_y y\sum_xp(x,y)$, y las sumas interiores son las masas de $X$ y de $Y$; la reordenación vale por la convergencia absoluta. En general, (b), (c) y (d) son la linealidad y la monotonía de la integral de Lebesgue.
 
 ∎
 
@@ -3565,7 +3565,7 @@ $$
 E(X)=E\int_0^\infty\mathbf 1\{x<X\}\,dx=\int_0^\infty E(\mathbf 1\{X>x\})\,dx=\int_0^\infty P(X>x)\,dx.
 $$
 
-Si $X$ es entera, $P(X>x)=P(X\ge k)$ para $x\in[k-1,k)$, y la integral es la suma. $\blacksquare$
+Si $X$ es entera, $P(X>x)=P(X\ge k)$ para $x\in[k-1,k)$, y la integral es la suma.
 
 ∎
 
@@ -3585,7 +3585,7 @@ Con el [Teorema 7.4](https://aaramirez.github.io/mate-probabilidad/07-esperanza-
 
 **Proposición 7.9** (los momentos menores existen). Si $E|X|^r<\infty$ y $0<s<r$, entonces $E|X|^s<\infty$.
 
-**Demostración · [Proposición 7.9](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-menores).** Si $|x|\le1$, $|x|^s\le1$; si $|x|>1$, $|x|^s\le|x|^r$. Así $|X|^s\le1+|X|^r$, y por la monotonía $E|X|^s\le1+E|X|^r<\infty$. $\blacksquare$
+**Demostración · [Proposición 7.9](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-menores).** Si $|x|\le1$, $|x|^s\le1$; si $|x|>1$, $|x|^s\le|x|^r$. Así $|X|^s\le1+|X|^r$, y por la monotonía $E|X|^s\le1+E|X|^r<\infty$.
 
 ∎
 
@@ -3593,7 +3593,7 @@ En particular, si $X$ tiene varianza finita, tiene media. El recíproco es falso
 
 **Proposición 7.10** (propiedades de la varianza). Si $E(X^2)<\infty$ y $\mu=E(X)$: (a) $\operatorname{Var}(X)=E(X^2)-\mu^2$; (b) $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$; (c) $\operatorname{Var}(X)=0$ si y solo si $P(X=\mu)=1$; (d) para todo $c\in\mathbb R$, $E(X-c)^2=\operatorname{Var}(X)+(\mu-c)^2$, que es mínimo en $c=\mu$.
 
-**Demostración · [Proposición 7.10](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-var).** (d) Desarrolla $(X-c)^2=(X-\mu)^2+2(X-\mu)(\mu-c)+(\mu-c)^2$ y toma esperanzas: el término del medio vale $2(\mu-c)E(X-\mu)=0$. (a) es (d) con $c=0$. (b) $aX+b$ tiene media $a\mu+b$, así que $\operatorname{Var}(aX+b)=E(aX-a\mu)^2=a^2\operatorname{Var}(X)$. (c) Si $P(X=\mu)=1$, $(X-\mu)^2=0$ casi seguro y su esperanza es 0. El recíproco sale de la desigualdad de Chebyshev de la sección siguiente: $P(|X-\mu|\ge1/n)\le n^2\operatorname{Var}(X)=0$ para cada $n$, y por la continuidad de la probabilidad del [cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html), $P(X\ne\mu)=\lim_nP(|X-\mu|\ge1/n)=0$. $\blacksquare$
+**Demostración · [Proposición 7.10](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-var).** (d) Desarrolla $(X-c)^2=(X-\mu)^2+2(X-\mu)(\mu-c)+(\mu-c)^2$ y toma esperanzas: el término del medio vale $2(\mu-c)E(X-\mu)=0$. (a) es (d) con $c=0$. (b) $aX+b$ tiene media $a\mu+b$, así que $\operatorname{Var}(aX+b)=E(aX-a\mu)^2=a^2\operatorname{Var}(X)$. (c) Si $P(X=\mu)=1$, $(X-\mu)^2=0$ casi seguro y su esperanza es 0. El recíproco sale de la desigualdad de Chebyshev de la sección siguiente: $P(|X-\mu|\ge1/n)\le n^2\operatorname{Var}(X)=0$ para cada $n$, y por la continuidad de la probabilidad del [cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html), $P(X\ne\mu)=\lim_nP(|X-\mu|\ge1/n)=0$.
 
 ∎
 
@@ -3611,7 +3611,7 @@ Una desigualdad más compara una función convexa de la media con la media de la
 
 **Proposición 7.12** (desigualdad de Jensen). Si $\phi:\mathbb R\to\mathbb R$ es convexa y $X$ y $\phi(X)$ tienen esperanza, entonces $\phi(E(X))\le E(\phi(X))$.
 
-**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-jensen).** Sea $\mu=E(X)$. Una función convexa tiene en cada punto una recta de apoyo: existe $m$ con $\phi(x)\ge\phi(\mu)+m(x-\mu)$ para todo $x$ (sirve cualquier $m$ entre las derivadas laterales en $\mu$). Con $x=X$ y tomando esperanzas, $E(\phi(X))\ge\phi(\mu)+m\,E(X-\mu)=\phi(\mu)$. $\blacksquare$
+**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-jensen).** Sea $\mu=E(X)$. Una función convexa tiene en cada punto una recta de apoyo: existe $m$ con $\phi(x)\ge\phi(\mu)+m(x-\mu)$ para todo $x$ (sirve cualquier $m$ entre las derivadas laterales en $\mu$). Con $x=X$ y tomando esperanzas, $E(\phi(X))\ge\phi(\mu)+m\,E(X-\mu)=\phi(\mu)$.
 
 ∎
 
@@ -3625,7 +3625,7 @@ Conocer la media y la varianza ya dice algo sobre las colas, sin saber nada más
 
 La idea: la variable $a\,\mathbf 1\{X\ge a\}$ vale $a$ donde $X\ge a$ y 0 en el resto, así que nunca supera a $X$.
 
-**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-markov).** Como $X\ge0$, en todo $\omega$ se cumple $a\,\mathbf 1\{X\ge a\}\le X$: si $X\ge a$, el lado izquierdo es $a\le X$, y si no, es $0\le X$. Por la monotonía y por el [Ejemplo 7.2](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-ej-primeros) (b), $a\,P(X\ge a)=E(a\,\mathbf 1\{X\ge a\})\le E(X)$. $\blacksquare$
+**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-markov).** Como $X\ge0$, en todo $\omega$ se cumple $a\,\mathbf 1\{X\ge a\}\le X$: si $X\ge a$, el lado izquierdo es $a\le X$, y si no, es $0\le X$. Por la monotonía y por el [Ejemplo 7.2](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-ej-primeros) (b), $a\,P(X\ge a)=E(a\,\mathbf 1\{X\ge a\})\le E(X)$.
 
 ∎
 
@@ -3637,7 +3637,7 @@ $$
 P(|X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{\varepsilon^2},\qquad\text{y con }\varepsilon=k\sigma:\quad P(|X-\mu|\ge k\sigma)\le\frac1{k^2}.\tag{7.3}
 $$
 
-**Demostración · [Corolario 7.14](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-chebyshev).** $|X-\mu|\ge\varepsilon$ equivale a $(X-\mu)^2\ge\varepsilon^2$. Aplica el [Teorema 7.13](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-markov) a la variable no negativa $(X-\mu)^2$ con $a=\varepsilon^2$: $P\bigl((X-\mu)^2\ge\varepsilon^2\bigr)\le E(X-\mu)^2/\varepsilon^2=\sigma^2/\varepsilon^2$. $\blacksquare$
+**Demostración · [Corolario 7.14](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-chebyshev).** $|X-\mu|\ge\varepsilon$ equivale a $(X-\mu)^2\ge\varepsilon^2$. Aplica el [Teorema 7.13](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-markov) a la variable no negativa $(X-\mu)^2$ con $a=\varepsilon^2$: $P\bigl((X-\mu)^2\ge\varepsilon^2\bigr)\le E(X-\mu)^2/\varepsilon^2=\sigma^2/\varepsilon^2$.
 
 ∎
 
@@ -3715,7 +3715,7 @@ Es la función generadora de la sucesión $(p_k)$ que se estudia como serie form
 
 (d) Si $X$ e $Y$ son independientes, $G_{X+Y}=G_X\,G_Y$.
 
-**Demostración · [Proposición 7.19](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-prop-fgp).** (a) $\sum|p_ks^k|\le\sum p_k=1$. (b) Una serie de potencias con radio de convergencia al menos 1 se deriva término a término en $|s|<1$ ([Sucesiones y series, cap. 9](https://aaramirez.github.io/mate-sucesiones-y-series/09-series-de-potencias.html)), y su coeficiente $k$ es la derivada $k$-ésima en 0 dividida por $k!$. (c) Para $0\le s<1$, $G_X'(s)=\sum_kk\,p_ks^{k-1}$. Los términos son no negativos y crecen con $s$, así que por el teorema de convergencia monótona aplicado a la serie la suma tiende, cuando $s\uparrow1$, a $\sum_kk\,p_k=E(X)$. Con la derivada $k$-ésima, los coeficientes son $j(j-1)\cdots(j-k+1)p_j$. Para la varianza, $E(X^2)=E[X(X-1)]+E(X)=G''(1)+G'(1)$. (d) Con independencia, $P(X+Y=n)=\sum_{k=0}^nP(X=k)P(Y=n-k)$, que es el coeficiente de $s^n$ en el producto de Cauchy de las dos series, absolutamente convergentes. $\blacksquare$
+**Demostración · [Proposición 7.19](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-prop-fgp).** (a) $\sum|p_ks^k|\le\sum p_k=1$. (b) Una serie de potencias con radio de convergencia al menos 1 se deriva término a término en $|s|<1$ ([Sucesiones y series, cap. 9](https://aaramirez.github.io/mate-sucesiones-y-series/09-series-de-potencias.html)), y su coeficiente $k$ es la derivada $k$-ésima en 0 dividida por $k!$. (c) Para $0\le s<1$, $G_X'(s)=\sum_kk\,p_ks^{k-1}$. Los términos son no negativos y crecen con $s$, así que por el teorema de convergencia monótona aplicado a la serie la suma tiende, cuando $s\uparrow1$, a $\sum_kk\,p_k=E(X)$. Con la derivada $k$-ésima, los coeficientes son $j(j-1)\cdots(j-k+1)p_j$. Para la varianza, $E(X^2)=E[X(X-1)]+E(X)=G''(1)+G'(1)$. (d) Con independencia, $P(X+Y=n)=\sum_{k=0}^nP(X=k)P(Y=n-k)$, que es el coeficiente de $s^n$ en el producto de Cauchy de las dos series, absolutamente convergentes.
 
 ∎
 
@@ -3745,7 +3745,7 @@ $$
 
 La idea: $e^{tX}=\sum(tX)^k/k!$, y la hipótesis permite intercambiar la esperanza con la suma.
 
-**Demostración · [Teorema 7.22](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-fgm-momentos).** Sea $|t|<h$. Como $e^{|tx|}\le e^{tx}+e^{-tx}$, se tiene $E(e^{|t||X|})\le M_X(t)+M_X(-t)<\infty$. Para cada $k$, $\frac{|t|^k|x|^k}{k!}\le e^{|t||x|}$, así que $E|X|^k\le k!\,|t|^{-k}E(e^{|t||X|})<\infty$ si $t\ne0$: todos los momentos son finitos. Las sumas parciales de $\sum_k(tX)^k/k!$ convergen a $e^{tX}$ y están acotadas en valor absoluto por $e^{|t||X|}$, que es integrable. Por el teorema de convergencia dominada ([Teoría de la medida, cap. 7](https://aaramirez.github.io/medida/07-teoremas-de-convergencia.html)), $M_X(t)=E\sum_k\frac{(tX)^k}{k!}=\sum_k\frac{t^kE(X^k)}{k!}$. Una serie de potencias que converge en $(-h,h)$ tiene como coeficiente $k$ a su derivada $k$-ésima en 0 dividida por $k!$, de donde $M_X^{(k)}(0)=E(X^k)$. $\blacksquare$
+**Demostración · [Teorema 7.22](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-fgm-momentos).** Sea $|t|<h$. Como $e^{|tx|}\le e^{tx}+e^{-tx}$, se tiene $E(e^{|t||X|})\le M_X(t)+M_X(-t)<\infty$. Para cada $k$, $\frac{|t|^k|x|^k}{k!}\le e^{|t||x|}$, así que $E|X|^k\le k!\,|t|^{-k}E(e^{|t||X|})<\infty$ si $t\ne0$: todos los momentos son finitos. Las sumas parciales de $\sum_k(tX)^k/k!$ convergen a $e^{tX}$ y están acotadas en valor absoluto por $e^{|t||X|}$, que es integrable. Por el teorema de convergencia dominada ([Teoría de la medida, cap. 7](https://aaramirez.github.io/medida/07-teoremas-de-convergencia.html)), $M_X(t)=E\sum_k\frac{(tX)^k}{k!}=\sum_k\frac{t^kE(X^k)}{k!}$. Una serie de potencias que converge en $(-h,h)$ tiene como coeficiente $k$ a su derivada $k$-ésima en 0 dividida por $k!$, de donde $M_X^{(k)}(0)=E(X^k)$.
 
 ∎
 
@@ -3862,7 +3862,7 @@ La generatriz de momentos puede no existir. Con un exponente imaginario, la espe
 
 **Proposición 7.28** (primeras propiedades). (a) $\varphi_X(t)$ existe para todo $t$, $|\varphi_X(t)|\le1$ y $\varphi_X(0)=1$. (b) $\varphi_X(-t)=\overline{\varphi_X(t)}$. (c) $\varphi_X$ es uniformemente continua en $\mathbb R$. (d) $\varphi_{aX+b}(t)=e^{ibt}\varphi_X(at)$. (e) Si $M_X$ es finita en $(-h,h)$, $\varphi_X(t)=M_X(it)$ en el sentido de la extensión analítica; si $X$ es entera, $\varphi_X(t)=G_X(e^{it})$.
 
-**Demostración · [Proposición 7.28](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-prop-caract).** (a) $|e^{itx}|=1$, así que coseno y seno son acotados, sus esperanzas existen y $|\varphi_X(t)|\le E|e^{itX}|=1$ por la [Proposición 7.5](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lineal) (d), que vale también para variables complejas. (b) $e^{-itx}$ es el conjugado de $e^{itx}$, y la esperanza conmuta con la conjugación. (c) $|\varphi_X(t+u)-\varphi_X(t)|=|E(e^{itX}(e^{iuX}-1))|\le E|e^{iuX}-1|$, una cota que no depende de $t$. Cuando $u\to0$, $|e^{iuX}-1|\to0$ en cada $\omega$ y está acotado por 2; por convergencia dominada, la cota tiende a 0. (d) $E(e^{it(aX+b)})=e^{itb}E(e^{i(at)X})$. (e) Es la definición evaluada en $s=e^{it}$, que cumple $|s|=1$. $\blacksquare$
+**Demostración · [Proposición 7.28](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-prop-caract).** (a) $|e^{itx}|=1$, así que coseno y seno son acotados, sus esperanzas existen y $|\varphi_X(t)|\le E|e^{itX}|=1$ por la [Proposición 7.5](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html#prob07-lineal) (d), que vale también para variables complejas. (b) $e^{-itx}$ es el conjugado de $e^{itx}$, y la esperanza conmuta con la conjugación. (c) $|\varphi_X(t+u)-\varphi_X(t)|=|E(e^{itX}(e^{iuX}-1))|\le E|e^{iuX}-1|$, una cota que no depende de $t$. Cuando $u\to0$, $|e^{iuX}-1|\to0$ en cada $\omega$ y está acotado por 2; por convergencia dominada, la cota tiende a 0. (d) $E(e^{it(aX+b)})=e^{itb}E(e^{i(at)X})$. (e) Es la definición evaluada en $s=e^{it}$, que cumple $|s|=1$.
 
 ∎
 
@@ -4017,7 +4017,7 @@ El [cap. 5](https://aaramirez.github.io/mate-probabilidad/05-variables-aleatoria
 
 **Proposición 8.2** (momentos de la uniforme y de la Bernoulli). Si $X$ es uniforme en $\{1,\dots,n\}$, $E(X)=\frac{n+1}2$ y $\operatorname{Var}(X)=\frac{n^2-1}{12}$. Si $X\sim\text{Ber}(p)$, $E(X)=p$, $\operatorname{Var}(X)=p(1-p)$ y $G_X(s)=1-p+ps$.
 
-**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-unif-mom).** Con $\sum_{k=1}^nk=\frac{n(n+1)}2$ y $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$, $E(X)=\frac{n+1}2$ y $E(X^2)=\frac{(n+1)(2n+1)}6$, así que $\operatorname{Var}(X)=\frac{(n+1)(2n+1)}6-\frac{(n+1)^2}4=\frac{(n+1)(n-1)}{12}$. Para la Bernoulli, $X^2=X$, así que $E(X^2)=E(X)=p$ y $\operatorname{Var}(X)=p-p^2$; $G_X(s)=(1-p)s^0+ps^1$. $\blacksquare$
+**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-unif-mom).** Con $\sum_{k=1}^nk=\frac{n(n+1)}2$ y $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$, $E(X)=\frac{n+1}2$ y $E(X^2)=\frac{(n+1)(2n+1)}6$, así que $\operatorname{Var}(X)=\frac{(n+1)(2n+1)}6-\frac{(n+1)^2}4=\frac{(n+1)(n-1)}{12}$. Para la Bernoulli, $X^2=X$, así que $E(X^2)=E(X)=p$ y $\operatorname{Var}(X)=p-p^2$; $G_X(s)=(1-p)s^0+ps^1$.
 
 ∎
 
@@ -4037,7 +4037,7 @@ $$
 
 **Proposición 8.5** (la binomial cuenta éxitos en ensayos independientes). Si $I_1,\dots,I_n$ son ensayos de Bernoulli independientes con probabilidad $p$, entonces $X=I_1+\dots+I_n\sim\text{Bin}(n,p)$. Además $G_X(s)=(1-p+ps)^n$, $E(X)=np$ y $\operatorname{Var}(X)=np(1-p)$.
 
-**Demostración · [Proposición 8.5](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-bin-mec).** Cada sucesión de resultados con exactamente $k$ éxitos tiene, por la independencia ([cap. 4](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html)), probabilidad $p^k(1-p)^{n-k}$, y hay $\binom nk$ sucesiones así: las maneras de elegir qué $k$ ensayos son éxitos ([Matemáticas discretas, cap. 2](https://aaramirez.github.io/matematicas-discretas/02-conteo.html)). Como son incompatibles, se suman y sale [(8.1)](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#eq:prob08-bin); por el teorema del binomio, las masas suman $(p+1-p)^n=1$. La generatriz sale de la propiedad (d) de la generatriz de probabilidades del [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html): el producto de $n$ factores $1-p+ps$. Derivando, $G'(1)=np$ y $G''(1)=n(n-1)p^2$, así que $\operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np(1-p)$. $\blacksquare$
+**Demostración · [Proposición 8.5](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-bin-mec).** Cada sucesión de resultados con exactamente $k$ éxitos tiene, por la independencia ([cap. 4](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html)), probabilidad $p^k(1-p)^{n-k}$, y hay $\binom nk$ sucesiones así: las maneras de elegir qué $k$ ensayos son éxitos ([Matemáticas discretas, cap. 2](https://aaramirez.github.io/matematicas-discretas/02-conteo.html)). Como son incompatibles, se suman y sale [(8.1)](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#eq:prob08-bin); por el teorema del binomio, las masas suman $(p+1-p)^n=1$. La generatriz sale de la propiedad (d) de la generatriz de probabilidades del [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html): el producto de $n$ factores $1-p+ps$. Derivando, $G'(1)=np$ y $G''(1)=n(n-1)p^2$, así que $\operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np(1-p)$.
 
 ∎
 
@@ -4081,7 +4081,7 @@ $$
 \operatorname{Var}(X)=nq\Bigl[\frac{(n-1)(K-1)}{N-1}+1-nq\Bigr]=nq\,\frac{(n-1)(K-1)+(N-1)-nq(N-1)}{N-1}.
 $$
 
-El numerador es $nK-n-K+N-nqN+nq=N-n-K+nq=(N-n)(1-q)$, porque $K=qN$. $\blacksquare$
+El numerador es $nK-n-K+N-nqN+nq=N-n-K+nq=(N-n)(1-q)$, porque $K=qN$.
 
 ∎
 
@@ -4095,7 +4095,7 @@ $$
 P(X_N=k)=\binom nk\,\frac{K(K-1)\cdots(K-k+1)\cdot(N-K)(N-K-1)\cdots(N-K-n+k+1)}{N(N-1)\cdots(N-n+1)}.
 $$
 
-Hay $n$ factores arriba y $n$ abajo. Divide cada uno por $N$: los $k$ primeros de arriba son $\frac{K-j}N\to q$, los $n-k$ siguientes son $\frac{N-K-j}N\to1-q$, y los de abajo, $\frac{N-j}N\to1$. Como $n$ está fijo, el límite de un producto de $n$ factores es el producto de los límites. $\blacksquare$
+Hay $n$ factores arriba y $n$ abajo. Divide cada uno por $N$: los $k$ primeros de arriba son $\frac{K-j}N\to q$, los $n-k$ siguientes son $\frac{N-K-j}N\to1-q$, y los de abajo, $\frac{N-j}N\to1$. Como $n$ está fijo, el límite de un producto de $n$ factores es el producto de los límites.
 
 ∎
 
@@ -4135,7 +4135,7 @@ La idea: (a) dice que la función $g(n)=P(X>n)$ convierte sumas en productos, y 
 
 **Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-memoria).** (b) ⇒ (a): por [(8.4)](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#eq:prob08-geo), $(1-p)^{m+n}=(1-p)^m(1-p)^n$.
 
-(a) ⇒ (b): sea $g(n)=P(X>n)$, con $g(0)=1$ porque $X\ge1$. Sea $q=g(1)$. Por (a) con $m=1$ e inducción, $g(n+1)=g(n)\,q$, así que $g(n)=q^n$ para todo $n$. Como $\{X>n\}$ decrece hacia el vacío, la continuidad de la probabilidad del [cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html) da $g(n)\to0$, de modo que $q<1$. Con $p=1-q\in(0,1]$, $P(X=k)=g(k-1)-g(k)=q^{k-1}(1-q)=(1-p)^{k-1}p$. $\blacksquare$
+(a) ⇒ (b): sea $g(n)=P(X>n)$, con $g(0)=1$ porque $X\ge1$. Sea $q=g(1)$. Por (a) con $m=1$ e inducción, $g(n+1)=g(n)\,q$, así que $g(n)=q^n$ para todo $n$. Como $\{X>n\}$ decrece hacia el vacío, la continuidad de la probabilidad del [cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html) da $g(n)\to0$, de modo que $q<1$. Con $p=1-q\in(0,1]$, $P(X=k)=g(k-1)-g(k)=q^{k-1}(1-q)=(1-p)^{k-1}p$.
 
 ∎
 
@@ -4171,7 +4171,7 @@ La fórmula sale del mecanismo: $Y=k$ quiere decir que el ensayo $k+r$ es un éx
 
 **Proposición 8.14** (la binomial negativa como suma de geométricas). $Y\sim\text{BinNeg}(r,p)$ tiene la ley de la suma de $r$ geométricas desde cero independientes. Por lo tanto $G_Y(s)=\Bigl(\dfrac{p}{1-(1-p)s}\Bigr)^r$, $E(Y)=\dfrac{r(1-p)}p$ y $\operatorname{Var}(Y)=\dfrac{r(1-p)}{p^2}$.
 
-**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-binneg-mom).** Los fracasos antes del primer éxito, los que hay entre el primero y el segundo, y así hasta el $r$-ésimo, son $r$ bloques de ensayos disjuntos; por la independencia de los ensayos, son geométricas desde cero independientes, y su suma es $Y$. La generatriz es el producto de las $r$ generatrices $G(s)=\frac p{1-(1-p)s}$ ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)). Con $G_Y=G^r$ y $G(1)=1$, $G_Y'(1)=rG'(1)$ y $G_Y''(1)=r(r-1)G'(1)^2+rG''(1)$, así que $G_Y''(1)+G_Y'(1)-G_Y'(1)^2=r\bigl[G''(1)+G'(1)-G'(1)^2\bigr]$: la media y la varianza son $r$ veces las de la geométrica desde cero, $\frac{1-p}p$ y $\frac{1-p}{p^2}$. $\blacksquare$
+**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-binneg-mom).** Los fracasos antes del primer éxito, los que hay entre el primero y el segundo, y así hasta el $r$-ésimo, son $r$ bloques de ensayos disjuntos; por la independencia de los ensayos, son geométricas desde cero independientes, y su suma es $Y$. La generatriz es el producto de las $r$ generatrices $G(s)=\frac p{1-(1-p)s}$ ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)). Con $G_Y=G^r$ y $G(1)=1$, $G_Y'(1)=rG'(1)$ y $G_Y''(1)=r(r-1)G'(1)^2+rG''(1)$, así que $G_Y''(1)+G_Y'(1)-G_Y'(1)^2=r\bigl[G''(1)+G'(1)-G'(1)^2\bigr]$: la media y la varianza son $r$ veces las de la geométrica desde cero, $\frac{1-p}p$ y $\frac{1-p}{p^2}$.
 
 ∎
 
@@ -4211,7 +4211,7 @@ $$
 -np_n-np_n^2\le n\log(1-p_n)\le-np_n.
 $$
 
-Como $np_n\to\lambda$ y $np_n^2=(np_n)^2/n\to0$, los dos extremos tienden a $-\lambda$, y por la continuidad de la exponencial el tercer factor tiende a $e^{-\lambda}$. El límite del producto es el producto de los límites. $\blacksquare$
+Como $np_n\to\lambda$ y $np_n^2=(np_n)^2/n\to0$, los dos extremos tienden a $-\lambda$, y por la continuidad de la exponencial el tercer factor tiende a $e^{-\lambda}$. El límite del producto es el producto de los límites.
 
 ∎
 
@@ -4295,7 +4295,7 @@ Con la propiedad del producto también se reconocen sumas de independientes, por
 
 **Proposición 8.19** (sumas de independientes). Si los sumandos son independientes: $\text{Bin}(n,p)+\text{Bin}(m,p)=\text{Bin}(n+m,p)$; $\text{Poi}(\lambda)+\text{Poi}(\mu)=\text{Poi}(\lambda+\mu)$; $\text{BinNeg}(r,p)+\text{BinNeg}(t,p)=\text{BinNeg}(r+t,p)$.
 
-**Demostración · [Proposición 8.19](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-sumas).** Multiplica las generatrices: $(1-p+ps)^n(1-p+ps)^m=(1-p+ps)^{n+m}$; $e^{\lambda(s-1)}e^{\mu(s-1)}=e^{(\lambda+\mu)(s-1)}$; $\bigl(\frac p{1-(1-p)s}\bigr)^r\bigl(\frac p{1-(1-p)s}\bigr)^t=\bigl(\frac p{1-(1-p)s}\bigr)^{r+t}$. En cada caso, el producto es la generatriz del modelo de la derecha, y la generatriz determina la distribución. $\blacksquare$
+**Demostración · [Proposición 8.19](https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html#prob08-sumas).** Multiplica las generatrices: $(1-p+ps)^n(1-p+ps)^m=(1-p+ps)^{n+m}$; $e^{\lambda(s-1)}e^{\mu(s-1)}=e^{(\lambda+\mu)(s-1)}$; $\bigl(\frac p{1-(1-p)s}\bigr)^r\bigl(\frac p{1-(1-p)s}\bigr)^t=\bigl(\frac p{1-(1-p)s}\bigr)^{r+t}$. En cada caso, el producto es la generatriz del modelo de la derecha, y la generatriz determina la distribución.
 
 ∎
 
@@ -4479,7 +4479,7 @@ $$
 
 **Proposición 9.2** (momentos y condicionamiento de la uniforme). Si $X\sim U(a,b)$, entonces $E(X)=\frac{a+b}{2}$, $\operatorname{Var}(X)=\frac{(b-a)^2}{12}$ y $M_X(t)=\frac{e^{tb}-e^{ta}}{t(b-a)}$ para $t\ne0$. Si $a\le c<d\le b$, la ley de $X$ condicionada a $X\in(c,d)$ es $U(c,d)$.
 
-**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-unif-props).** $E(X)=\frac1{b-a}\int_a^bx\,dx=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}2$ y $E(X^2)=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}3$, así que $\operatorname{Var}(X)=\frac{a^2+ab+b^2}3-\frac{(a+b)^2}4=\frac{(b-a)^2}{12}$. La generatriz es $\frac1{b-a}\int_a^be^{tx}dx$. Para $x\in(c,d)$, $P(X\le x\mid X\in(c,d))=\frac{P(c<X\le x)}{P(c<X<d)}=\frac{(x-c)/(b-a)}{(d-c)/(b-a)}=\frac{x-c}{d-c}$, la función de distribución de $U(c,d)$. $\blacksquare$
+**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-unif-props).** $E(X)=\frac1{b-a}\int_a^bx\,dx=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}2$ y $E(X^2)=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}3$, así que $\operatorname{Var}(X)=\frac{a^2+ab+b^2}3-\frac{(a+b)^2}4=\frac{(b-a)^2}{12}$. La generatriz es $\frac1{b-a}\int_a^be^{tx}dx$. Para $x\in(c,d)$, $P(X\le x\mid X\in(c,d))=\frac{P(c<X\le x)}{P(c<X<d)}=\frac{(x-c)/(b-a)}{(d-c)/(b-a)}=\frac{x-c}{d-c}$, la función de distribución de $U(c,d)$.
 
 ∎
 
@@ -4503,7 +4503,7 @@ La tasa $\lambda$ es el número medio de sucesos por unidad de tiempo; su invers
 
 **Proposición 9.5** (momentos de la exponencial). Si $X\sim\text{Exp}(\lambda)$: $E(X^n)=\frac{n!}{\lambda^n}$ para $n\ge1$, $E(X)=\frac1\lambda$, $\operatorname{Var}(X)=\frac1{\lambda^2}$ y $M_X(t)=\frac{\lambda}{\lambda-t}$ para $t<\lambda$.
 
-**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-exp-mom).** $M_X(t)=\int_0^\infty\lambda e^{-(\lambda-t)x}dx=\frac{\lambda}{\lambda-t}$ si $t<\lambda$ (para $t\ge\lambda$ la integral diverge). Para $|t|<\lambda$, $\frac{\lambda}{\lambda-t}=\sum_{n\ge0}\frac{t^n}{\lambda^n}$, y comparando con $M_X(t)=\sum_nE(X^n)\frac{t^n}{n!}$ ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)) sale $E(X^n)=n!/\lambda^n$. Con $n=1,2$: $\operatorname{Var}(X)=\frac2{\lambda^2}-\frac1{\lambda^2}$. $\blacksquare$
+**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-exp-mom).** $M_X(t)=\int_0^\infty\lambda e^{-(\lambda-t)x}dx=\frac{\lambda}{\lambda-t}$ si $t<\lambda$ (para $t\ge\lambda$ la integral diverge). Para $|t|<\lambda$, $\frac{\lambda}{\lambda-t}=\sum_{n\ge0}\frac{t^n}{\lambda^n}$, y comparando con $M_X(t)=\sum_nE(X^n)\frac{t^n}{n!}$ ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)) sale $E(X^n)=n!/\lambda^n$. Con $n=1,2$: $\operatorname{Var}(X)=\frac2{\lambda^2}-\frac1{\lambda^2}$.
 
 ∎
 
@@ -4531,7 +4531,7 @@ $$
 
 *Paso 3: $0<c<1$.* Si $c=0$, $G(1/n)=0$ para todo $n$ y, por la continuidad por la derecha, $G(0)=\lim_nG(1/n)=0$, contra el paso 1. Si $c=1$, $G(n)=1$ para todo $n$, contra $G(t)\to0$. Sea $\lambda=-\ln c>0$, de modo que $G(q)=e^{-\lambda q}$ para todo racional $q\ge0$.
 
-*Paso 4: reales.* Dado $t\ge0$, sea $q_k$ una sucesión de racionales que decrece a $t$. Por la continuidad por la derecha, $G(t)=\lim_kG(q_k)=\lim_ke^{-\lambda q_k}=e^{-\lambda t}$. Entonces $F_X(t)=1-e^{-\lambda t}$ para $t\ge0$ y, como $X\ge0$, $F_X(t)=0$ para $t<0$: es la función de distribución de $\text{Exp}(\lambda)$. $\blacksquare$
+*Paso 4: reales.* Dado $t\ge0$, sea $q_k$ una sucesión de racionales que decrece a $t$. Por la continuidad por la derecha, $G(t)=\lim_kG(q_k)=\lim_ke^{-\lambda q_k}=e^{-\lambda t}$. Entonces $F_X(t)=1-e^{-\lambda t}$ para $t\ge0$ y, como $X\ge0$, $F_X(t)=0$ para $t<0$: es la función de distribución de $\text{Exp}(\lambda)$.
 
 ∎
 
@@ -4563,7 +4563,7 @@ La integral converge: cerca de $0$, $x^{\alpha-1}e^{-x}\le x^{\alpha-1}$, integr
 
 **Proposición 9.10** (propiedades de Γ). $\Gamma(1)=1$, $\Gamma(\alpha+1)=\alpha\,\Gamma(\alpha)$ para $\alpha>0$, y por lo tanto $\Gamma(n)=(n-1)!$ para $n\in\mathbb N$.
 
-**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-props).** $\Gamma(1)=\int_0^\infty e^{-x}dx=1$. Integrando por partes en $[\varepsilon,M]$ con $u=x^\alpha$ y $dv=e^{-x}dx$: $\int_\varepsilon^Mx^\alpha e^{-x}dx=\big[-x^\alpha e^{-x}\big]_\varepsilon^M+\alpha\int_\varepsilon^Mx^{\alpha-1}e^{-x}dx$. El corchete tiende a $0$ cuando $\varepsilon\to0$ y $M\to\infty$, porque $\alpha>0$. Queda $\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$, y la inducción da $\Gamma(n)=(n-1)!$. $\blacksquare$
+**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-props).** $\Gamma(1)=\int_0^\infty e^{-x}dx=1$. Integrando por partes en $[\varepsilon,M]$ con $u=x^\alpha$ y $dv=e^{-x}dx$: $\int_\varepsilon^Mx^\alpha e^{-x}dx=\big[-x^\alpha e^{-x}\big]_\varepsilon^M+\alpha\int_\varepsilon^Mx^{\alpha-1}e^{-x}dx$. El corchete tiende a $0$ cuando $\varepsilon\to0$ y $M\to\infty$, porque $\alpha>0$. Queda $\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$, y la inducción da $\Gamma(n)=(n-1)!$.
 
 ∎
 
@@ -4581,13 +4581,13 @@ Con el cambio $y=\lambda x$, la integral de [(9.6)](https://aaramirez.github.io/
 
 **Proposición 9.12** (momentos de la gamma). Si $X\sim\text{Gamma}(\alpha,\lambda)$: $E(X^r)=\dfrac{\Gamma(\alpha+r)}{\Gamma(\alpha)\lambda^r}$ para $r>-\alpha$; $E(X)=\dfrac\alpha\lambda$, $\operatorname{Var}(X)=\dfrac{\alpha}{\lambda^2}$, y $M_X(t)=\Big(\dfrac{\lambda}{\lambda-t}\Big)^\alpha$ para $t<\lambda$. Si $\alpha>1$, la moda es $(\alpha-1)/\lambda$. Además, $cX\sim\text{Gamma}(\alpha,\lambda/c)$ para $c>0$.
 
-**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-mom).** $E(X^r)=\frac{\lambda^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha+r-1}e^{-\lambda x}dx=\frac{\lambda^\alpha}{\Gamma(\alpha)}\cdot\frac{\Gamma(\alpha+r)}{\lambda^{\alpha+r}}$, con la integral de [(9.6)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-gamma) para la forma $\alpha+r$. Con $r=1$, $\frac{\alpha\Gamma(\alpha)}{\Gamma(\alpha)\lambda}=\frac\alpha\lambda$; con $r=2$, $E(X^2)=\frac{\alpha(\alpha+1)}{\lambda^2}$, y se resta $\frac{\alpha^2}{\lambda^2}$. La generatriz: $\frac{\lambda^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{-(\lambda-t)x}dx=\frac{\lambda^\alpha}{(\lambda-t)^\alpha}$. Derivando $\ln f_X$, $\frac{\alpha-1}{x}-\lambda=0$ en $x=(\alpha-1)/\lambda$, un máximo. La escala sale del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html): $f_{cX}(y)=\frac1cf_X(y/c)$, que es la densidad gamma con tasa $\lambda/c$. $\blacksquare$
+**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-mom).** $E(X^r)=\frac{\lambda^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha+r-1}e^{-\lambda x}dx=\frac{\lambda^\alpha}{\Gamma(\alpha)}\cdot\frac{\Gamma(\alpha+r)}{\lambda^{\alpha+r}}$, con la integral de [(9.6)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-gamma) para la forma $\alpha+r$. Con $r=1$, $\frac{\alpha\Gamma(\alpha)}{\Gamma(\alpha)\lambda}=\frac\alpha\lambda$; con $r=2$, $E(X^2)=\frac{\alpha(\alpha+1)}{\lambda^2}$, y se resta $\frac{\alpha^2}{\lambda^2}$. La generatriz: $\frac{\lambda^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha-1}e^{-(\lambda-t)x}dx=\frac{\lambda^\alpha}{(\lambda-t)^\alpha}$. Derivando $\ln f_X$, $\frac{\alpha-1}{x}-\lambda=0$ en $x=(\alpha-1)/\lambda$, un máximo. La escala sale del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html): $f_{cX}(y)=\frac1cf_X(y/c)$, que es la densidad gamma con tasa $\lambda/c$.
 
 ∎
 
 **Teorema 9.13** (suma de gammas independientes). Si $X_1,\dots,X_k$ son independientes y $X_i\sim\text{Gamma}(\alpha_i,\lambda)$, con la misma tasa, entonces $X_1+\dots+X_k\sim\text{Gamma}(\alpha_1+\dots+\alpha_k,\lambda)$. En particular, la suma de $k$ exponenciales independientes de tasa $\lambda$ es $\text{Gamma}(k,\lambda)$.
 
-**Demostración · [Teorema 9.13](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-suma-gammas).** Para variables independientes, la generatriz de la suma es el producto de las generatrices; ese hecho se demuestra en el [cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html), con la independencia de variables del [cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html). Aquí da, para $t<\lambda$, $M_{X_1+\dots+X_k}(t)=\prod_i\big(\frac{\lambda}{\lambda-t}\big)^{\alpha_i}=\big(\frac{\lambda}{\lambda-t}\big)^{\sum\alpha_i}$, la generatriz de $\text{Gamma}(\sum\alpha_i,\lambda)$, finita en un intervalo alrededor de $0$. Por la unicidad de la generatriz de momentos ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)), las leyes coinciden. Con $\alpha_i=1$ se tiene la suma de exponenciales. $\blacksquare$
+**Demostración · [Teorema 9.13](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-suma-gammas).** Para variables independientes, la generatriz de la suma es el producto de las generatrices; ese hecho se demuestra en el [cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html), con la independencia de variables del [cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html). Aquí da, para $t<\lambda$, $M_{X_1+\dots+X_k}(t)=\prod_i\big(\frac{\lambda}{\lambda-t}\big)^{\alpha_i}=\big(\frac{\lambda}{\lambda-t}\big)^{\sum\alpha_i}$, la generatriz de $\text{Gamma}(\sum\alpha_i,\lambda)$, finita en un intervalo alrededor de $0$. Por la unicidad de la generatriz de momentos ([cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)), las leyes coinciden. Con $\alpha_i=1$ se tiene la suma de exponenciales.
 
 ∎
 
@@ -4701,7 +4701,7 @@ $$
 \Gamma(\alpha)\Gamma(\beta)=\int_0^\infty\!\!\int_0^1(uv)^{\alpha-1}\big(u(1-v)\big)^{\beta-1}e^{-u}\,u\,dv\,du=\int_0^\infty u^{\alpha+\beta-1}e^{-u}du\int_0^1v^{\alpha-1}(1-v)^{\beta-1}dv,
 $$
 
-que es $\Gamma(\alpha+\beta)\,B(\alpha,\beta)$. $\blacksquare$
+que es $\Gamma(\alpha+\beta)\,B(\alpha,\beta)$.
 
 ∎
 
@@ -4747,7 +4747,7 @@ $$
 \pi\big(1-e^{-R^2}\big)\le I_R^2\le\pi\big(1-e^{-2R^2}\big).
 $$
 
-Las dos cotas tienden a $\pi$ cuando $R\to\infty$, así que $I_R^2\to\pi$ e $\int_{-\infty}^\infty e^{-x^2}dx=\lim_RI_R=\sqrt\pi$. Con $x=u/\sqrt2$ sale la segunda forma. $\blacksquare$
+Las dos cotas tienden a $\pi$ cuando $R\to\infty$, así que $I_R^2\to\pi$ e $\int_{-\infty}^\infty e^{-x^2}dx=\lim_RI_R=\sqrt\pi$. Con $x=u/\sqrt2$ sale la segunda forma.
 
 ∎
 
@@ -4761,7 +4761,7 @@ Las dos cotas tienden a $\pi$ cuando $R\to\infty$, así que $I_R^2\to\pi$ e $\in
 
 **Corolario 9.20** (Γ(1/2)). $\Gamma\big(\tfrac12\big)=\sqrt\pi$.
 
-**Demostración · [Corolario 9.20](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-medio).** Con $x=u^2$, $dx=2u\,du$: $\Gamma(\frac12)=\int_0^\infty x^{-1/2}e^{-x}dx=\int_0^\infty\frac{1}{u}e^{-u^2}2u\,du=2\int_0^\infty e^{-u^2}du=\sqrt\pi$, por la simetría del integrando de [(9.9)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-gauss). $\blacksquare$
+**Demostración · [Corolario 9.20](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-gamma-medio).** Con $x=u^2$, $dx=2u\,du$: $\Gamma(\frac12)=\int_0^\infty x^{-1/2}e^{-x}dx=\int_0^\infty\frac{1}{u}e^{-u^2}2u\,du=2\int_0^\infty e^{-u^2}du=\sqrt\pi$, por la simetría del integrando de [(9.9)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-gauss).
 
 ∎
 
@@ -4777,7 +4777,7 @@ Por el [Teorema 9.19](https://aaramirez.github.io/mate-probabilidad/09-modelos-c
 
 **Proposición 9.22** (estandarizar y momentos). (a) $X\sim N(\mu,\sigma^2)$ si y solo si $Z=(X-\mu)/\sigma\sim N(0,1)$; en general, $aX+b\sim N(a\mu+b,a^2\sigma^2)$ para $a\ne0$. (b) $E(X)=\mu$, $\operatorname{Var}(X)=\sigma^2$ y $M_X(t)=\exp\big(\mu t+\tfrac12\sigma^2t^2\big)$ para todo $t$. (c) $\Phi(-z)=1-\Phi(z)$, y $F_X(x)=\Phi\big(\frac{x-\mu}{\sigma}\big)$.
 
-**Demostración · [Proposición 9.22](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-normal-props).** (a) Por el cambio de variable para $g$ monótona del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html), $Y=aX+b$ tiene densidad $\frac1{|a|}f_X\big(\frac{y-b}{a}\big)$, que es [(9.10)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-normal) con media $a\mu+b$ y desviación $|a|\sigma$. Con $a=1/\sigma$ y $b=-\mu/\sigma$ sale $Z$, y la recíproca es $X=\mu+\sigma Z$. (b) Para $Z$, completando el cuadrado, $tz-\frac{z^2}2=\frac{t^2}2-\frac{(z-t)^2}2$, así que $M_Z(t)=e^{t^2/2}\int\varphi(z-t)\,dz=e^{t^2/2}$. Entonces $M_X(t)=E(e^{t(\mu+\sigma Z)})=e^{\mu t}M_Z(\sigma t)$. Derivando en $0$: $M_Z'(0)=0$ y $M_Z''(0)=1$, así que $E(Z)=0$ y $\operatorname{Var}(Z)=1$, y por linealidad $E(X)=\mu$ y $\operatorname{Var}(X)=\sigma^2$. (c) $\varphi$ es par, y $F_X(x)=P(Z\le\frac{x-\mu}\sigma)$. $\blacksquare$
+**Demostración · [Proposición 9.22](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-normal-props).** (a) Por el cambio de variable para $g$ monótona del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html), $Y=aX+b$ tiene densidad $\frac1{|a|}f_X\big(\frac{y-b}{a}\big)$, que es [(9.10)](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#eq:prob09-normal) con media $a\mu+b$ y desviación $|a|\sigma$. Con $a=1/\sigma$ y $b=-\mu/\sigma$ sale $Z$, y la recíproca es $X=\mu+\sigma Z$. (b) Para $Z$, completando el cuadrado, $tz-\frac{z^2}2=\frac{t^2}2-\frac{(z-t)^2}2$, así que $M_Z(t)=e^{t^2/2}\int\varphi(z-t)\,dz=e^{t^2/2}$. Entonces $M_X(t)=E(e^{t(\mu+\sigma Z)})=e^{\mu t}M_Z(\sigma t)$. Derivando en $0$: $M_Z'(0)=0$ y $M_Z''(0)=1$, así que $E(Z)=0$ y $\operatorname{Var}(Z)=1$, y por linealidad $E(X)=\mu$ y $\operatorname{Var}(X)=\sigma^2$. (c) $\varphi$ es par, y $F_X(x)=P(Z\le\frac{x-\mu}\sigma)$.
 
 ∎
 
@@ -4807,7 +4807,7 @@ $x_0$ es la mediana y $x_0\pm\gamma$ son los cuartiles. El faro es la $\text{Cau
 
 **Proposición 9.25** (la Cauchy no tiene media). Si $X\sim\text{Cauchy}(0,1)$, entonces $E|X|=\infty$: la esperanza de $X$ no existe.
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-cauchy-sin-media).** $E|X|=2\int_0^\infty\frac{x}{\pi(1+x^2)}dx=\lim_{M\to\infty}\frac{\ln(1+M^2)}{\pi}=\infty$. Por la definición del [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html), $E(X)$ existe solo si $E|X|<\infty$. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html#prob09-cauchy-sin-media).** $E|X|=2\int_0^\infty\frac{x}{\pi(1+x^2)}dx=\lim_{M\to\infty}\frac{\ln(1+M^2)}{\pi}=\infty$. Por la definición del [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html), $E(X)$ existe solo si $E|X|<\infty$.
 
 ∎
 
@@ -5014,7 +5014,7 @@ Hasta aquí cada variable vivía sola: su función de distribución, su masa o s
 
 **Proposición 10.2** (tres familias que generan los borelianos). $\mathcal B(\mathbb R^n)$ también es la σ-álgebra generada por los rectángulos $\prod_{i=1}^n(a_i,b_i]$ y la generada por los cuadrantes $\prod_{i=1}^n(-\infty,x_i]$.
 
-**Demostración · [Proposición 10.2](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-generadores).** Sean $\mathcal C$ los cuadrantes y $\mathcal R$ los rectángulos. *Los cuadrantes son borelianos*: son cerrados. Luego $\sigma(\mathcal C)\subseteq\mathcal B(\mathbb R^n)$. *Los rectángulos están en $\sigma(\mathcal C)$*: en $\mathbb R^2$, $(a_1,b_1]\times(a_2,b_2]$ es el cuadrante de esquina $(b_1,b_2)$ menos la unión de los de esquinas $(a_1,b_2)$ y $(b_1,a_2)$; en $\mathbb R^n$ se quitan los $n$ cuadrantes que cambian una coordenada $b_i$ por $a_i$. *Los abiertos están en $\sigma(\mathcal R)$*: cada punto de un abierto $U$ está en un rectángulo con extremos racionales contenido en $U$, y como esos rectángulos son numerables, $U$ es una unión numerable de ellos. Así $\mathcal B(\mathbb R^n)\subseteq\sigma(\mathcal R)\subseteq\sigma(\mathcal C)\subseteq\mathcal B(\mathbb R^n)$. $\blacksquare$
+**Demostración · [Proposición 10.2](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-generadores).** Sean $\mathcal C$ los cuadrantes y $\mathcal R$ los rectángulos. *Los cuadrantes son borelianos*: son cerrados. Luego $\sigma(\mathcal C)\subseteq\mathcal B(\mathbb R^n)$. *Los rectángulos están en $\sigma(\mathcal C)$*: en $\mathbb R^2$, $(a_1,b_1]\times(a_2,b_2]$ es el cuadrante de esquina $(b_1,b_2)$ menos la unión de los de esquinas $(a_1,b_2)$ y $(b_1,a_2)$; en $\mathbb R^n$ se quitan los $n$ cuadrantes que cambian una coordenada $b_i$ por $a_i$. *Los abiertos están en $\sigma(\mathcal R)$*: cada punto de un abierto $U$ está en un rectángulo con extremos racionales contenido en $U$, y como esos rectángulos son numerables, $U$ es una unión numerable de ellos. Así $\mathcal B(\mathbb R^n)\subseteq\sigma(\mathcal R)\subseteq\sigma(\mathcal C)\subseteq\mathcal B(\mathbb R^n)$.
 
 ∎
 
@@ -5032,7 +5032,7 @@ La idea: los conjuntos cuya preimagen es un suceso forman una σ-álgebra, y bas
 
 **Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-componentes).** (⇒) $\{X_i\le x\}=X^{-1}\big(\mathbb R\times\cdots\times(-\infty,x]\times\cdots\times\mathbb R\big)$, y ese conjunto es cerrado, luego boreliano.
 
-(⇐) Sea $\mathcal G=\{B\subseteq\mathbb R^n:X^{-1}(B)\in\mathcal F\}$. Como $X^{-1}(B^c)=X^{-1}(B)^c$ y $X^{-1}(\bigcup_kB_k)=\bigcup_kX^{-1}(B_k)$, $\mathcal G$ es una σ-álgebra. Contiene a los cuadrantes: $X^{-1}\big(\prod_i(-\infty,x_i]\big)=\bigcap_i\{X_i\le x_i\}\in\mathcal F$, porque cada $X_i$ es una variable. Entonces $\mathcal G\supseteq\sigma(\mathcal C)=\mathcal B(\mathbb R^n)$ por la [Proposición 10.2](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-generadores). $\blacksquare$
+(⇐) Sea $\mathcal G=\{B\subseteq\mathbb R^n:X^{-1}(B)\in\mathcal F\}$. Como $X^{-1}(B^c)=X^{-1}(B)^c$ y $X^{-1}(\bigcup_kB_k)=\bigcup_kX^{-1}(B_k)$, $\mathcal G$ es una σ-álgebra. Contiene a los cuadrantes: $X^{-1}\big(\prod_i(-\infty,x_i]\big)=\bigcap_i\{X_i\le x_i\}\in\mathcal F$, porque cada $X_i$ es una variable. Entonces $\mathcal G\supseteq\sigma(\mathcal C)=\mathcal B(\mathbb R^n)$ por la [Proposición 10.2](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-generadores).
 
 ∎
 
@@ -5050,7 +5050,7 @@ $$
 P(a_1<X\le b_1,\ a_2<Y\le b_2)=F(b_1,b_2)-F(a_1,b_2)-F(b_1,a_2)+F(a_1,a_2).\tag{10.1}
 $$
 
-**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-rectangulo).** Sean $C=\{X\le b_1,Y\le b_2\}$, $A_1=\{X\le a_1,Y\le b_2\}$ y $A_2=\{X\le b_1,Y\le a_2\}$. El suceso del rectángulo es $C\setminus(A_1\cup A_2)$ y $A_1\cup A_2\subseteq C$, así que su probabilidad es $P(C)-P(A_1)-P(A_2)+P(A_1\cap A_2)$ por inclusión y exclusión ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)), con $A_1\cap A_2=\{X\le a_1,Y\le a_2\}$. $\blacksquare$
+**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-rectangulo).** Sean $C=\{X\le b_1,Y\le b_2\}$, $A_1=\{X\le a_1,Y\le b_2\}$ y $A_2=\{X\le b_1,Y\le a_2\}$. El suceso del rectángulo es $C\setminus(A_1\cup A_2)$ y $A_1\cup A_2\subseteq C$, así que su probabilidad es $P(C)-P(A_1)-P(A_2)+P(A_1\cap A_2)$ por inclusión y exclusión ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)), con $A_1\cap A_2=\{X\le a_1,Y\le a_2\}$.
 
 ∎
 
@@ -5067,7 +5067,7 @@ Además, las marginales se recuperan con un límite: $F_X(x)=\lim_{y\to\infty}F(
 
 La idea: cada propiedad es la continuidad de la probabilidad ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)) aplicada a una sucesión monótona de cuadrantes.
 
-**Demostración · [Teorema 10.7](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-propiedades).** (1) Si $x\le x'$, el cuadrante de esquina $(x,y)$ está dentro del de esquina $(x',y)$. (2) Los sucesos $\{X\le x_k,Y\le y_k\}$ decrecen y su intersección es $\{X\le x,Y\le y\}$, porque $X\le x_k$ para todo $k$ equivale a $X\le x$; la continuidad por arriba da el límite. (3) Por la monotonía, basta tomar sucesiones. Si $x_k\downarrow-\infty$, $\{X\le x_k,Y\le y\}$ decrece a $\varnothing$. Si $x_k,y_k\uparrow\infty$, $\{X\le x_k,Y\le y_k\}$ crece a $\Omega$, porque cada $\omega$ tiene $X(\omega)$ e $Y(\omega)$ finitos. (4) Es una probabilidad, por la [Proposición 10.6](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-rectangulo). Para la marginal, si $y_k\uparrow\infty$, $\{X\le x,Y\le y_k\}$ crece a $\{X\le x\}$. $\blacksquare$
+**Demostración · [Teorema 10.7](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-propiedades).** (1) Si $x\le x'$, el cuadrante de esquina $(x,y)$ está dentro del de esquina $(x',y)$. (2) Los sucesos $\{X\le x_k,Y\le y_k\}$ decrecen y su intersección es $\{X\le x,Y\le y\}$, porque $X\le x_k$ para todo $k$ equivale a $X\le x$; la continuidad por arriba da el límite. (3) Por la monotonía, basta tomar sucesiones. Si $x_k\downarrow-\infty$, $\{X\le x_k,Y\le y\}$ decrece a $\varnothing$. Si $x_k,y_k\uparrow\infty$, $\{X\le x_k,Y\le y_k\}$ crece a $\Omega$, porque cada $\omega$ tiene $X(\omega)$ e $Y(\omega)$ finitos. (4) Es una probabilidad, por la [Proposición 10.6](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-rectangulo). Para la marginal, si $y_k\uparrow\infty$, $\{X\le x,Y\le y_k\}$ crece a $\{X\le x\}$.
 
 ∎
 
@@ -5127,7 +5127,7 @@ $$
 f_X(x)=\int_{-\infty}^{\infty}f(x,y)\,dy,\qquad f_Y(y)=\int_{-\infty}^{\infty}f(x,y)\,dx.\tag{10.3}
 $$
 
-**Demostración · [Proposición 10.14](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-marginales).** Discreto: $\{X=x\}$ es la unión disjunta numerable de los $\{X=x,Y=y\}$. Con densidad: para $A\in\mathcal B(\mathbb R)$, $P(X\in A)=P\big((X,Y)\in A\times\mathbb R\big)=\iint_{A\times\mathbb R}f=\int_A\Big(\int_{\mathbb R}f(x,y)\,dy\Big)dx$, por Tonelli, porque $f\ge0$ ([Teoría de la medida](https://aaramirez.github.io/medida/10-medida-producto.html)). Entonces $f_X$ cumple la definición de densidad de $X$. $\blacksquare$
+**Demostración · [Proposición 10.14](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-marginales).** Discreto: $\{X=x\}$ es la unión disjunta numerable de los $\{X=x,Y=y\}$. Con densidad: para $A\in\mathcal B(\mathbb R)$, $P(X\in A)=P\big((X,Y)\in A\times\mathbb R\big)=\iint_{A\times\mathbb R}f=\int_A\Big(\int_{\mathbb R}f(x,y)\,dy\Big)dx$, por Tonelli, porque $f\ge0$ ([Teoría de la medida](https://aaramirez.github.io/medida/10-medida-producto.html)). Entonces $f_X$ cumple la definición de densidad de $X$.
 
 ∎
 
@@ -5171,7 +5171,7 @@ $$
 
 **Proposición 10.18** (la condicional es una densidad y recompone la conjunta). (a) Para cada $x$ con $f_X(x)>0$, $y\mapsto f_{Y\mid X}(y\mid x)$ es una densidad. (b) $f(x,y)=f_X(x)\,f_{Y\mid X}(y\mid x)$. (c) $f_Y(y)=\int f_{Y\mid X}(y\mid x)\,f_X(x)\,dx$. (d) $f_{X\mid Y}(x\mid y)=\dfrac{f_{Y\mid X}(y\mid x)\,f_X(x)}{f_Y(y)}$ si $f_Y(y)>0$. (e) Si $f_X$ y $u\mapsto\int_{-\infty}^yf(u,v)\,dv$ son continuas en $x$, con $f_X(x)>0$, entonces $P(Y\le y\mid x\le X\le x+h)\to\int_{-\infty}^yf_{Y\mid X}(v\mid x)\,dv$ cuando $h\downarrow0$.
 
-**Demostración · [Proposición 10.18](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-cond-props).** (a) Es no negativa e integra $f_X(x)/f_X(x)=1$ por [(10.3)](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#eq:prob10-marginal). (b) Es la definición. (c) Es [(10.3)](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#eq:prob10-marginal) con (b). (d) Se aplica (b) en los dos órdenes, $f_X(x)f_{Y\mid X}(y\mid x)=f(x,y)=f_Y(y)f_{X\mid Y}(x\mid y)$; es la regla de Bayes del [cap. 4](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html) para densidades. (e) $P(Y\le y\mid x\le X\le x+h)=\dfrac{\frac1h\int_x^{x+h}\int_{-\infty}^yf(u,v)\,dv\,du}{\frac1h\int_x^{x+h}f_X(u)\,du}$. Numerador y denominador son promedios en $[x,x+h]$ de funciones continuas en $x$, así que tienden a sus valores en $x$: $\int_{-\infty}^yf(x,v)\,dv$ y $f_X(x)$. El cociente es $\int_{-\infty}^yf_{Y\mid X}(v\mid x)\,dv$. $\blacksquare$
+**Demostración · [Proposición 10.18](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-cond-props).** (a) Es no negativa e integra $f_X(x)/f_X(x)=1$ por [(10.3)](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#eq:prob10-marginal). (b) Es la definición. (c) Es [(10.3)](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#eq:prob10-marginal) con (b). (d) Se aplica (b) en los dos órdenes, $f_X(x)f_{Y\mid X}(y\mid x)=f(x,y)=f_Y(y)f_{X\mid Y}(x\mid y)$; es la regla de Bayes del [cap. 4](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html) para densidades. (e) $P(Y\le y\mid x\le X\le x+h)=\dfrac{\frac1h\int_x^{x+h}\int_{-\infty}^yf(u,v)\,dv\,du}{\frac1h\int_x^{x+h}f_X(u)\,du}$. Numerador y denominador son promedios en $[x,x+h]$ de funciones continuas en $x$, así que tienden a sus valores en $x$: $\int_{-\infty}^yf(x,v)\,dv$ y $f_X(x)$. El cociente es $\int_{-\infty}^yf_{Y\mid X}(v\mid x)\,dv$.
 
 ∎
 
@@ -5209,7 +5209,7 @@ La idea: dos probabilidades que coinciden en los cuadrantes coinciden en todos l
 
 (⇐) Fija $y$ y compara, en $\mathcal B(\mathbb R)$, las medidas finitas $\mu(A)=P(X\in A,Y\le y)$ y $\nu(A)=P(X\in A)F_Y(y)$. Coinciden en las semirrectas $(-\infty,x]$ y en $\mathbb R$, que forman un π-sistema que genera $\mathcal B(\mathbb R)$. Por el teorema de unicidad de medidas ([Teoría de la medida](https://aaramirez.github.io/medida/03-medidas.html)), $\mu=\nu$: $P(X\in A,Y\le y)=P(X\in A)F_Y(y)$ para todo boreliano $A$ y todo $y$. Ahora fija $A$ y repite el argumento en la segunda coordenada con $B\mapsto P(X\in A,Y\in B)$ y $B\mapsto P(X\in A)P(Y\in B)$: coinciden en las semirrectas, luego en todo $\mathcal B(\mathbb R)$.
 
-Discreto: (⇒) con $B_1=\{x\}$ y $B_2=\{y\}$. (⇐) $P(X\in A,Y\in B)=\sum_{x\in A}\sum_{y\in B}p_X(x)p_Y(y)=P(X\in A)P(Y\in B)$. $\blacksquare$
+Discreto: (⇒) con $B_1=\{x\}$ y $B_2=\{y\}$. (⇐) $P(X\in A,Y\in B)=\sum_{x\in A}\sum_{y\in B}p_X(x)p_Y(y)=P(X\in A)P(Y\in B)$.
 
 ∎
 
@@ -5227,13 +5227,13 @@ La idea: de (3) a (2), integrar cada variable dice que $g$ y $h$ son las margina
 
 (2 ⇒ 1) Por Tonelli, $F(x,y)=\int_{-\infty}^x\int_{-\infty}^yf_X(u)f_Y(v)\,dv\,du=F_X(x)F_Y(y)$, y el [Teorema 10.21](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-criterio-F) da la independencia.
 
-(1 ⇒ 2) Si son independientes, la función $f_X(x)f_Y(y)$ integra sobre cada cuadrante $F_X(x)F_Y(y)=F(x,y)$, lo mismo que $f$. Por la unicidad de medidas, las dos integrales coinciden en todo boreliano $B$. Dos funciones integrables con la misma integral en todo boreliano coinciden salvo en un conjunto de medida cero ([Teoría de la medida](https://aaramirez.github.io/medida/06-integral-de-lebesgue.html)): basta integrar en $B=\{f>f_Xf_Y\}$ y en $B=\{f<f_Xf_Y\}$. $\blacksquare$
+(1 ⇒ 2) Si son independientes, la función $f_X(x)f_Y(y)$ integra sobre cada cuadrante $F_X(x)F_Y(y)=F(x,y)$, lo mismo que $f$. Por la unicidad de medidas, las dos integrales coinciden en todo boreliano $B$. Dos funciones integrables con la misma integral en todo boreliano coinciden salvo en un conjunto de medida cero ([Teoría de la medida](https://aaramirez.github.io/medida/06-integral-de-lebesgue.html)): basta integrar en $B=\{f>f_Xf_Y\}$ y en $B=\{f<f_Xf_Y\}$.
 
 ∎
 
 **Corolario 10.23** (el soporte delata la dependencia). Si $X$ e $Y$ son independientes con densidad, el conjunto $\{f>0\}$ es, salvo área cero, un producto $A\times B$ con $A=\{f_X>0\}$ y $B=\{f_Y>0\}$. En particular, si $f$ es positiva en un triángulo y nula fuera, $X$ e $Y$ son dependientes, aunque la fórmula de $f$ sea una constante.
 
-**Demostración · [Corolario 10.23](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-soporte).** Por el [Teorema 10.22](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-factorizacion), $f=f_Xf_Y$ salvo área cero, y $f_X(x)f_Y(y)>0$ si y solo si $x\in A$ e $y\in B$. Un triángulo no es un producto $A\times B$, salvo área cero: contendría, con dos de sus puntos, $(x_1,y_1)$ y $(x_2,y_2)$, también los de esquinas cruzadas $(x_1,y_2)$ y $(x_2,y_1)$. $\blacksquare$
+**Demostración · [Corolario 10.23](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-soporte).** Por el [Teorema 10.22](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-factorizacion), $f=f_Xf_Y$ salvo área cero, y $f_X(x)f_Y(y)>0$ si y solo si $x\in A$ e $y\in B$. Un triángulo no es un producto $A\times B$, salvo área cero: contendría, con dos de sus puntos, $(x_1,y_1)$ y $(x_2,y_2)$, también los de esquinas cruzadas $(x_1,y_2)$ y $(x_2,y_1)$.
 
 ∎
 
@@ -5249,7 +5249,7 @@ La idea: de (3) a (2), integrar cada variable dice que $g$ y $h$ son las margina
 
 **Proposición 10.25** (funciones de independientes). Si $X$ e $Y$ son independientes y $g,h:\mathbb R\to\mathbb R$ son borelianas, $g(X)$ y $h(Y)$ son independientes.
 
-**Demostración · [Proposición 10.25](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-funciones).** $P(g(X)\in A,h(Y)\in B)=P(X\in g^{-1}(A),\,Y\in h^{-1}(B))=P(X\in g^{-1}(A))\,P(Y\in h^{-1}(B))$, porque $g^{-1}(A)$ y $h^{-1}(B)$ son borelianos. $\blacksquare$
+**Demostración · [Proposición 10.25](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-funciones).** $P(g(X)\in A,h(Y)\in B)=P(X\in g^{-1}(A),\,Y\in h^{-1}(B))=P(X\in g^{-1}(A))\,P(Y\in h^{-1}(B))$, porque $g^{-1}(A)$ y $h^{-1}(B)$ son borelianos.
 
 ∎
 
@@ -5342,7 +5342,7 @@ La independencia de sucesos del [cap. 4](https://aaramirez.github.io/mate-probab
 
 **Proposición 10.26** (sucesos e indicadoras). Los sucesos $A$ y $B$ son independientes si y solo si las variables $\mathbf 1_A$ y $\mathbf 1_B$ son independientes.
 
-**Demostración · [Proposición 10.26](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-indicadoras).** (⇐) $P(A\cap B)=P(\mathbf 1_A=1,\mathbf 1_B=1)=P(A)P(B)$. (⇒) Por el [Teorema 10.21](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-criterio-F), hay que revisar las cuatro celdas. $(1,1)$ es la hipótesis. $(1,0)$: $P(A\cap B^c)=P(A)-P(A\cap B)=P(A)(1-P(B))=P(A)P(B^c)$. $(0,1)$ es simétrica, y $(0,0)$: $P(A^c\cap B^c)=1-P(A\cup B)=1-P(A)-P(B)+P(A)P(B)=P(A^c)P(B^c)$. $\blacksquare$
+**Demostración · [Proposición 10.26](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-indicadoras).** (⇐) $P(A\cap B)=P(\mathbf 1_A=1,\mathbf 1_B=1)=P(A)P(B)$. (⇒) Por el [Teorema 10.21](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-criterio-F), hay que revisar las cuatro celdas. $(1,1)$ es la hipótesis. $(1,0)$: $P(A\cap B^c)=P(A)-P(A\cap B)=P(A)(1-P(B))=P(A)P(B^c)$. $(0,1)$ es simétrica, y $(0,0)$: $P(A^c\cap B^c)=1-P(A\cup B)=1-P(A)-P(B)+P(A)P(B)=P(A^c)P(B^c)$.
 
 ∎
 
@@ -5497,7 +5497,7 @@ $$
 p_Y(y)=P(g(X)=y)=\sum_{x\,:\,g(x)=y}p_X(x).\tag{11.1}
 $$
 
-**Demostración · [Proposición 11.1](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-discreto).** $X$ toma valores en un conjunto numerable $C$ con $P(X\in C)=1$, así que $g(X)$ toma valores en el conjunto numerable $g(C)$. El suceso $\{g(X)=y\}$ es la unión disjunta de los sucesos $\{X=x\}$ con $x\in C$ y $g(x)=y$, y la aditividad numerable da [(11.1)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-preimagen). $\blacksquare$
+**Demostración · [Proposición 11.1](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-discreto).** $X$ toma valores en un conjunto numerable $C$ con $P(X\in C)=1$, así que $g(X)$ toma valores en el conjunto numerable $g(C)$. El suceso $\{g(X)=y\}$ es la unión disjunta de los sucesos $\{X=x\}$ con $x\in C$ y $g(x)=y$, y la aditividad numerable da [(11.1)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-preimagen).
 
 ∎
 
@@ -5553,7 +5553,7 @@ $$
 P(Y\in B)=P\bigl(X\in h(B)\bigr)=\int_{h(B)}f_X(x)\,dx=\int_Bf_X\bigl(h(y)\bigr)\,|J_h(y)|\,dy,
 $$
 
-donde la última igualdad es el teorema del cambio de variables para integrales de funciones no negativas, aplicado al difeomorfismo $h:V\to U$. Si $B$ es un boreliano cualquiera de $\mathbb R^n$, $P(Y\in B)=P(Y\in B\cap V)$, porque $P(Y\in V)=1$. Así, la función de [(11.3)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-jacobiano) es no negativa, medible, y su integral sobre cada boreliano $B$ es $P(Y\in B)$: es una densidad de $Y$. $\blacksquare$
+donde la última igualdad es el teorema del cambio de variables para integrales de funciones no negativas, aplicado al difeomorfismo $h:V\to U$. Si $B$ es un boreliano cualquiera de $\mathbb R^n$, $P(Y\in B)=P(Y\in B\cap V)$, porque $P(Y\in V)=1$. Así, la función de [(11.3)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-jacobiano) es no negativa, medible, y su integral sobre cada boreliano $B$ es $P(Y\in B)$: es una densidad de $Y$.
 
 ∎
 
@@ -5597,7 +5597,7 @@ $$
 f_Y(y)=\sum_{i=1}^{k}f_X\bigl(h_i(y)\bigr)\,|J_{h_i}(y)|\,\mathbf 1_{V_i}(y).
 $$
 
-**Demostración · [Corolario 11.8](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-trozos).** Para un boreliano $B$, $P(Y\in B)=\sum_iP(Y\in B,\ X\in U_i)=\sum_iP\bigl(X\in h_i(B\cap V_i)\bigr)$, porque los $U_i$ son disjuntos y cubren a $X$ con probabilidad uno. Cada término es $\int_{B}f_X(h_i(y))|J_{h_i}(y)|\mathbf 1_{V_i}(y)\,dy$ por la demostración del [Teorema 11.5](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-jacobiano), y se suman las integrales. $\blacksquare$
+**Demostración · [Corolario 11.8](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-trozos).** Para un boreliano $B$, $P(Y\in B)=\sum_iP(Y\in B,\ X\in U_i)=\sum_iP\bigl(X\in h_i(B\cap V_i)\bigr)$, porque los $U_i$ son disjuntos y cubren a $X$ con probabilidad uno. Cada término es $\int_{B}f_X(h_i(y))|J_{h_i}(y)|\mathbf 1_{V_i}(y)\,dy$ por la demostración del [Teorema 11.5](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-jacobiano), y se suman las integrales.
 
 ∎
 
@@ -5636,7 +5636,7 @@ $$
 
 Si además son idénticamente distribuidas, con densidad $f$ y distribución $F$, el máximo y el mínimo tienen densidades $f_M=nF^{n-1}f$ y $f_m=n(1-F)^{n-1}f$.
 
-**Demostración · [Proposición 11.11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-max-min).** $\{M\le x\}=\bigcap_i\{X_i\le x\}$, y por la independencia $P(M\le x)=\prod_iP(X_i\le x)$. Del mismo modo, $\{m>x\}=\bigcap_i\{X_i>x\}$, así que $P(m>x)=\prod_i(1-F_i(x))$. En el caso iid, $F_M=F^n$ y $F_m=1-(1-F)^n$ son derivables donde $F$ lo es, con las derivadas del enunciado; como $F^n$ es absolutamente continua cuando $F$ lo es, esas derivadas son densidades. $\blacksquare$
+**Demostración · [Proposición 11.11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-max-min).** $\{M\le x\}=\bigcap_i\{X_i\le x\}$, y por la independencia $P(M\le x)=\prod_iP(X_i\le x)$. Del mismo modo, $\{m>x\}=\bigcap_i\{X_i>x\}$, así que $P(m>x)=\prod_i(1-F_i(x))$. En el caso iid, $F_M=F^n$ y $F_m=1-(1-F)^n$ son derivables donde $F$ lo es, con las derivadas del enunciado; como $F^n$ es absolutamente continua cuando $F$ lo es, esas derivadas son densidades.
 
 ∎
 
@@ -5668,7 +5668,7 @@ $$
 f_Z(z)=\int_{-\infty}^{\infty}|y|\,f_X(zy)\,f_Y(y)\,dy.\tag{11.5}
 $$
 
-**Demostración · [Proposición 11.15](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-cociente).** Sea $U=\{(x,y):y\ne0\}$, con $P((X,Y)\in U)=1$, y $g(x,y)=(x/y,\,y)$, una biyección de $U$ en sí mismo con inversa $h(z,w)=(zw,\,w)$, de clase $C^1$ y jacobiano $\det\begin{pmatrix}w&z\\0&1\end{pmatrix}=w\ne0$. Por el [Teorema 11.5](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-jacobiano) y la independencia, $(Z,W)$ tiene densidad $f_X(zw)f_Y(w)|w|$. La densidad marginal de $Z$ se obtiene integrando en $w$ ([cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html)), y es [(11.5)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-cociente). $\blacksquare$
+**Demostración · [Proposición 11.15](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-cociente).** Sea $U=\{(x,y):y\ne0\}$, con $P((X,Y)\in U)=1$, y $g(x,y)=(x/y,\,y)$, una biyección de $U$ en sí mismo con inversa $h(z,w)=(zw,\,w)$, de clase $C^1$ y jacobiano $\det\begin{pmatrix}w&z\\0&1\end{pmatrix}=w\ne0$. Por el [Teorema 11.5](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-jacobiano) y la independencia, $(Z,W)$ tiene densidad $f_X(zw)f_Y(w)|w|$. La densidad marginal de $Z$ se obtiene integrando en $w$ ([cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html)), y es [(11.5)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-cociente).
 
 ∎
 
@@ -5718,7 +5718,7 @@ $$
 P(X+Y\le z)=\int\!\!\int_{-\infty}^{z}f_X(u-y)\,du\,dP_Y(y)=\int_{-\infty}^{z}E\bigl(f_X(u-Y)\bigr)\,du.
 $$
 
-Una función cuya integral hasta $z$ es la función de distribución, para todo $z$, es una densidad. Si $Y$ tiene densidad $f_Y$, $E(f_X(u-Y))=\int f_X(u-y)f_Y(y)\,dy=(f_X*f_Y)(u)$. $\blacksquare$
+Una función cuya integral hasta $z$ es la función de distribución, para todo $z$, es una densidad. Si $Y$ tiene densidad $f_Y$, $E(f_X(u-Y))=\int f_X(u-y)f_Y(y)\,dy=(f_X*f_Y)(u)$.
 
 ∎
 
@@ -5764,7 +5764,7 @@ $$
 
 y $M_{X+Y}(t)=M_X(t)M_Y(t)$ para todo $t$ en que las dos generatrices de momentos son finitas. Si $X,Y\ge0$, lo mismo vale para la **transformada de Laplace** (*Laplace transform*) $\mathcal L_X(s)=E(e^{-sX})$, $s\ge0$.
 
-**Demostración · [Proposición 11.23](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-producto-transformadas).** Para funciones medibles $u$ y $v$, las variables $u(X)$ y $v(Y)$ son independientes, porque $\{u(X)\in A\}=\{X\in u^{-1}(A)\}$ y lo mismo para $v$. Si son integrables, $E\bigl(u(X)v(Y)\bigr)=E(u(X))\,E(v(Y))$: es el teorema de la esperanza del producto, que el [cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html) demuestra en general. Con densidades basta Fubini: $\iint u(x)v(y)f_X(x)f_Y(y)\,dx\,dy=\int u f_X\cdot\int vf_Y$. Se aplica con $u(x)=e^{tx}$, $v(y)=e^{ty}$ para $M$; con $s^x$ y $s^y$ para $G$; con $e^{-sx}$ y $e^{-sy}$ para $\mathcal L$; y con $\cos$ y $\operatorname{sen}$ por separado para $\varphi$, porque $e^{it(x+y)}=e^{itx}e^{ity}$ y la esperanza de una variable compleja acotada es la de su parte real más $i$ por la de su parte imaginaria. $\blacksquare$
+**Demostración · [Proposición 11.23](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-producto-transformadas).** Para funciones medibles $u$ y $v$, las variables $u(X)$ y $v(Y)$ son independientes, porque $\{u(X)\in A\}=\{X\in u^{-1}(A)\}$ y lo mismo para $v$. Si son integrables, $E\bigl(u(X)v(Y)\bigr)=E(u(X))\,E(v(Y))$: es el teorema de la esperanza del producto, que el [cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html) demuestra en general. Con densidades basta Fubini: $\iint u(x)v(y)f_X(x)f_Y(y)\,dx\,dy=\int u f_X\cdot\int vf_Y$. Se aplica con $u(x)=e^{tx}$, $v(y)=e^{ty}$ para $M$; con $s^x$ y $s^y$ para $G$; con $e^{-sx}$ y $e^{-sy}$ para $\mathcal L$; y con $\cos$ y $\operatorname{sen}$ por separado para $\varphi$, porque $e^{it(x+y)}=e^{itx}e^{ity}$ y la esperanza de una variable compleja acotada es la de su parte real más $i$ por la de su parte imaginaria.
 
 ∎
 
@@ -5888,13 +5888,13 @@ $$
 E(e^{tS})=\sum_{n\ge0}E\bigl(e^{t(X_1+\dots+X_n)}\mathbf 1_{\{N=n\}}\bigr)=\sum_{n\ge0}P(N=n)\,M_X(t)^n=G_N\bigl(M_X(t)\bigr),
 $$
 
-usando la independencia de $N$ y las $X_i$ y la [Proposición 11.23](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-producto-transformadas). Con $G_N(u)=e^{\lambda(u-1)}$ sale la fórmula de la Poisson compuesta. $\blacksquare$
+usando la independencia de $N$ y las $X_i$ y la [Proposición 11.23](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-producto-transformadas). Con $G_N(u)=e^{\lambda(u-1)}$ sale la fórmula de la Poisson compuesta.
 
 ∎
 
 **Corolario 11.28** (media y varianza de la Poisson compuesta). Si $N\sim\text{Poi}(\lambda)$ y $M_X$ es finita cerca de cero, con $\mu=E(X)$, entonces $E(S)=\lambda\mu$ y $\operatorname{Var}(S)=\lambda E(X^2)$.
 
-**Demostración · [Corolario 11.28](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-media-var-compuesta).** Sea $K(t)=\ln M_S(t)=\lambda(M_X(t)-1)$. Como $K'=M_S'/M_S$ y $K''=M_S''/M_S-(M_S'/M_S)^2$, en $t=0$ queda $K'(0)=E(S)$ y $K''(0)=E(S^2)-E(S)^2=\operatorname{Var}(S)$. Y derivando $\lambda(M_X(t)-1)$, $K'(0)=\lambda M_X'(0)=\lambda\mu$ y $K''(0)=\lambda M_X''(0)=\lambda E(X^2)$. $\blacksquare$
+**Demostración · [Corolario 11.28](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-media-var-compuesta).** Sea $K(t)=\ln M_S(t)=\lambda(M_X(t)-1)$. Como $K'=M_S'/M_S$ y $K''=M_S''/M_S-(M_S'/M_S)^2$, en $t=0$ queda $K'(0)=E(S)$ y $K''(0)=E(S^2)-E(S)^2=\operatorname{Var}(S)$. Y derivando $\lambda(M_X(t)-1)$, $K'(0)=\lambda M_X'(0)=\lambda\mu$ y $K''(0)=\lambda M_X''(0)=\lambda E(X^2)$.
 
 ∎
 
@@ -6079,7 +6079,7 @@ $$
 
 **Paso 3: integrables.** Por el paso 2 aplicado a $|X|$ y $|Y|$, $E|XY|=E|X|\,E|Y|<\infty$: $XY$ es integrable. Escribe $X=X^+-X^-$ e $Y=Y^+-Y^-$; cada parte de $X$ es función de $X$ y cada parte de $Y$ es función de $Y$, así que el paso 2 se aplica a los cuatro productos, y la linealidad da $E(XY)=E(X^+-X^-)\,E(Y^+-Y^-)$.
 
-Para la consecuencia, $g(X)$ y $h(Y)$ son independientes, porque $\{g(X)\in C\}=\{X\in g^{-1}(C)\}$, y se aplica lo anterior. $\blacksquare$
+Para la consecuencia, $g(X)$ y $h(Y)$ son independientes, porque $\{g(X)\in C\}=\{X\in g^{-1}(C)\}$, y se aplica lo anterior.
 
 ∎
 
@@ -6111,7 +6111,7 @@ La esperanza existe porque $|XY|\le\tfrac12(X^2+Y^2)$, y la segunda forma sale d
 
 (c) es bilineal: $\operatorname{Cov}\bigl(\sum_ia_iX_i,\;\sum_jb_jY_j\bigr)=\sum_{i,j}a_ib_j\operatorname{Cov}(X_i,Y_j)$.
 
-**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-cov-prop).** (a) Es la definición. (b) $(aX+b)-E(aX+b)=a(X-\mu_X)$ y lo mismo para $Y$; se saca $ac$ de la esperanza. (c) $\sum_ia_iX_i-E(\cdot)=\sum_ia_i(X_i-\mu_i)$; el producto de dos sumas es la suma doble de los productos, y la esperanza es lineal. $\blacksquare$
+**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-cov-prop).** (a) Es la definición. (b) $(aX+b)-E(aX+b)=a(X-\mu_X)$ y lo mismo para $Y$; se saca $ac$ de la esperanza. (c) $\sum_ia_iX_i-E(\cdot)=\sum_ia_i(X_i-\mu_i)$; el producto de dos sumas es la suma doble de los productos, y la esperanza es lineal.
 
 ∎
 
@@ -6123,7 +6123,7 @@ $$
 
 En particular, si las $X_i$ son no correlacionadas dos a dos (por ejemplo, independientes), la varianza de la suma es la suma de las varianzas.
 
-**Demostración · [Corolario 12.4](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-var-suma).** Por (a) y (c), $\operatorname{Var}(\sum_iX_i)=\operatorname{Cov}(\sum_iX_i,\sum_jX_j)=\sum_{i,j}\operatorname{Cov}(X_i,X_j)$. Los términos con $i=j$ son las varianzas, y cada par $i\ne j$ aparece dos veces, como $(i,j)$ y como $(j,i)$. $\blacksquare$
+**Demostración · [Corolario 12.4](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-var-suma).** Por (a) y (c), $\operatorname{Var}(\sum_iX_i)=\operatorname{Cov}(\sum_iX_i,\sum_jX_j)=\sum_{i,j}\operatorname{Cov}(X_i,X_j)$. Los términos con $i=j$ son las varianzas, y cada par $i\ne j$ aparece dos veces, como $(i,j)$ y como $(j,i)$.
 
 ∎
 
@@ -6155,7 +6155,7 @@ Para un vector $X=(X_1,\dots,X_n)^\top$ con segundos momentos finitos, todas las
 
 **Proposición 12.8** (la matriz de covarianzas es semidefinida positiva). $\Sigma$ es simétrica y, para todo $a\in\mathbb R^n$, $\operatorname{Var}(a^\top X)=a^\top\Sigma a\ge0$. Para una matriz $A$ de $m\times n$, $Y=AX+b$ tiene media $A\mu+b$ y matriz de covarianzas $A\Sigma A^\top$.
 
-**Demostración · [Proposición 12.8](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-sigma).** La simetría es la de la covarianza. $a^\top X-a^\top\mu=a^\top(X-\mu)$, así que $\operatorname{Var}(a^\top X)=E\bigl(a^\top(X-\mu)(X-\mu)^\top a\bigr)=a^\top\Sigma a$, y una varianza no es negativa. Para $Y$, $Y-E(Y)=A(X-\mu)$ y $E\bigl(A(X-\mu)(X-\mu)^\top A^\top\bigr)=A\Sigma A^\top$, por la linealidad de la esperanza aplicada entrada por entrada. $\blacksquare$
+**Demostración · [Proposición 12.8](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-sigma).** La simetría es la de la covarianza. $a^\top X-a^\top\mu=a^\top(X-\mu)$, así que $\operatorname{Var}(a^\top X)=E\bigl(a^\top(X-\mu)(X-\mu)^\top a\bigr)=a^\top\Sigma a$, y una varianza no es negativa. Para $Y$, $Y-E(Y)=A(X-\mu)$ y $E\bigl(A(X-\mu)(X-\mu)^\top A^\top\bigr)=A\Sigma A^\top$, por la linealidad de la esperanza aplicada entrada por entrada.
 
 ∎
 
@@ -6189,7 +6189,7 @@ $$
 0\le q(t)=E\bigl((Y-tX)^2\bigr)=E(Y^2)-2t\,E(XY)+t^2E(X^2).
 $$
 
-Un polinomio cuadrático con coeficiente principal positivo que no toma valores negativos tiene discriminante no positivo: $4E(XY)^2-4E(X^2)E(Y^2)\le0$, que es [(12.4)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-cs). Hay igualdad si y solo si el discriminante es cero, es decir, si $q$ tiene una raíz $t_0$: $E\bigl((Y-t_0X)^2\bigr)=0$, que equivale a $Y=t_0X$ con probabilidad uno. Recíprocamente, si $aX+bY=0$ con $b\ne0$, entonces $Y=-(a/b)X$ y $q(-a/b)=0$; si $b=0$, entonces $a\ne0$, $X=0$ y estamos en el primer caso. $\blacksquare$
+Un polinomio cuadrático con coeficiente principal positivo que no toma valores negativos tiene discriminante no positivo: $4E(XY)^2-4E(X^2)E(Y^2)\le0$, que es [(12.4)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-cs). Hay igualdad si y solo si el discriminante es cero, es decir, si $q$ tiene una raíz $t_0$: $E\bigl((Y-t_0X)^2\bigr)=0$, que equivale a $Y=t_0X$ con probabilidad uno. Recíprocamente, si $aX+bY=0$ con $b\ne0$, entonces $Y=-(a/b)X$ y $q(-a/b)=0$; si $b=0$, entonces $a\ne0$, $X=0$ y estamos en el primer caso.
 
 ∎
 
@@ -6197,7 +6197,7 @@ Un polinomio cuadrático con coeficiente principal positivo que no toma valores 
 
 **Corolario 12.11** (la correlación está entre −1 y 1). $|\rho_{XY}|\le1$, y $|\rho_{XY}|=1$ si y solo si $Y=a+bX$ con probabilidad uno para algunas constantes $a$ y $b\ne0$, con $b$ del signo de $\rho$.
 
-**Demostración · [Corolario 12.11](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-rho-cota).** Aplica el teorema a $X-\mu_X$ e $Y-\mu_Y$: $\operatorname{Cov}(X,Y)^2\le\operatorname{Var}(X)\operatorname{Var}(Y)$, que es $\rho^2\le1$. La igualdad ocurre si y solo si $Y-\mu_Y=t_0(X-\mu_X)$ con probabilidad uno (el caso $X-\mu_X=0$ queda excluido porque $\operatorname{Var}(X)>0$), es decir, $Y=a+bX$ con $b=t_0$ y $a=\mu_Y-t_0\mu_X$. Entonces $\operatorname{Cov}(X,Y)=b\operatorname{Var}(X)$ tiene el signo de $b$, y $b\ne0$ porque $\operatorname{Var}(Y)>0$. $\blacksquare$
+**Demostración · [Corolario 12.11](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-rho-cota).** Aplica el teorema a $X-\mu_X$ e $Y-\mu_Y$: $\operatorname{Cov}(X,Y)^2\le\operatorname{Var}(X)\operatorname{Var}(Y)$, que es $\rho^2\le1$. La igualdad ocurre si y solo si $Y-\mu_Y=t_0(X-\mu_X)$ con probabilidad uno (el caso $X-\mu_X=0$ queda excluido porque $\operatorname{Var}(X)>0$), es decir, $Y=a+bX$ con $b=t_0$ y $a=\mu_Y-t_0\mu_X$. Entonces $\operatorname{Cov}(X,Y)=b\operatorname{Var}(X)$ tiene el signo de $b$, y $b\ne0$ porque $\operatorname{Var}(Y)>0$.
 
 ∎
 
@@ -6279,7 +6279,7 @@ donde el cambio del orden de las sumas está permitido porque la serie doble con
 
 **Caso con densidad.** Igual, con integrales y Fubini: $\int h(x)\Bigl(\int y\frac{f_{X,Y}(x,y)}{f_X(x)}dy\Bigr)f_X(x)\,dx=\iint h(x)\,y\,f_{X,Y}(x,y)\,dy\,dx$.
 
-Con $h=1$ sale $E(m(X))=E(Y)$. $\blacksquare$
+Con $h=1$ sale $E(m(X))=E(Y)$.
 
 ∎
 
@@ -6287,7 +6287,7 @@ La igualdad [(12.5)](https://aaramirez.github.io/mate-probabilidad/12-momentos-d
 
 **Corolario 12.17** (media de una suma aleatoria). Si $N$ toma valores en $\{0,1,2,\dots\}$ y es independiente de las $X_i$ iid integrables con media $\mu$, la suma $S=X_1+\dots+X_N$ tiene $E(S)=E(N)\,\mu$.
 
-**Demostración · [Corolario 12.17](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-wald).** Dado $N=n$, $S$ es la suma de $n$ variables independientes de $N$, así que $E(S\mid N=n)=n\mu$ y $E(S\mid N)=N\mu$. La ley de la esperanza total da $E(S)=E(N\mu)=\mu E(N)$. (Para aplicarla con $S$ integrable, se hace primero con $|X_i|$, que da $E\sum_{i\le N}|X_i|=E(N)E|X_1|$, finito si $E(N)<\infty$.) $\blacksquare$
+**Demostración · [Corolario 12.17](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-wald).** Dado $N=n$, $S$ es la suma de $n$ variables independientes de $N$, así que $E(S\mid N=n)=n\mu$ y $E(S\mid N)=N\mu$. La ley de la esperanza total da $E(S)=E(N\mu)=\mu E(N)$. (Para aplicarla con $S$ integrable, se hace primero con $|X_i|$, que da $E\sum_{i\le N}|X_i|=E(N)E|X_1|$, finito si $E(N)<\infty$.)
 
 ∎
 
@@ -6313,13 +6313,13 @@ $$
 \operatorname{Var}(Y)=E\bigl(\operatorname{Var}(Y\mid X)\bigr)+E(m^2)-E(m)^2=E\bigl(\operatorname{Var}(Y\mid X)\bigr)+\operatorname{Var}(m).
 $$
 
-$m$ tiene segundo momento finito porque, por Cauchy-Schwarz aplicada a la ley condicional, $m(x)^2\le E(Y^2\mid X=x)$, y la esperanza de lo de la derecha es $E(Y^2)$. $\blacksquare$
+$m$ tiene segundo momento finito porque, por Cauchy-Schwarz aplicada a la ley condicional, $m(x)^2\le E(Y^2\mid X=x)$, y la esperanza de lo de la derecha es $E(Y^2)$.
 
 ∎
 
 **Corolario 12.19** (varianza de una suma aleatoria). Con las hipótesis del corolario anterior y $\sigma^2=\operatorname{Var}(X_i)$ y $E(N^2)$ finitos, $\operatorname{Var}(S)=E(N)\,\sigma^2+\operatorname{Var}(N)\,\mu^2$. Si $N\sim\text{Poi}(\lambda)$, $\operatorname{Var}(S)=\lambda\sigma^2+\lambda\mu^2=\lambda E(X^2)$.
 
-**Demostración · [Corolario 12.19](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-var-suma-aleatoria).** $\operatorname{Var}(S\mid N)=N\sigma^2$ y $E(S\mid N)=N\mu$. Por el teorema, $\operatorname{Var}(S)=E(N\sigma^2)+\operatorname{Var}(N\mu)=E(N)\sigma^2+\mu^2\operatorname{Var}(N)$. Para la Poisson, $E(N)=\operatorname{Var}(N)=\lambda$. $\blacksquare$
+**Demostración · [Corolario 12.19](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-var-suma-aleatoria).** $\operatorname{Var}(S\mid N)=N\sigma^2$ y $E(S\mid N)=N\mu$. Por el teorema, $\operatorname{Var}(S)=E(N\sigma^2)+\operatorname{Var}(N\mu)=E(N)\sigma^2+\mu^2\operatorname{Var}(N)$. Para la Poisson, $E(N)=\operatorname{Var}(N)=\lambda$.
 
 ∎
 
@@ -6435,7 +6435,7 @@ $$
 E\bigl((Y-h)^2\bigr)=E\bigl((Y-m)^2\bigr)+2E\bigl((Y-m)(m-h)\bigr)+E\bigl((m-h)^2\bigr).
 $$
 
-La función $g(X)=m(X)-h(X)$ tiene segundo momento finito (el de $m(X)$ lo es por la demostración de la varianza total), así que $g(X)Y$ es integrable por Cauchy-Schwarz, y [(12.5)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-propiedad) con $h=g$ da $E\bigl(g(X)(Y-m(X))\bigr)=0$. El término cruzado desaparece y queda [(12.7)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-pitagoras). El último sumando es no negativo y vale cero solo si $h(X)=m(X)$ con probabilidad uno. $\blacksquare$
+La función $g(X)=m(X)-h(X)$ tiene segundo momento finito (el de $m(X)$ lo es por la demostración de la varianza total), así que $g(X)Y$ es integrable por Cauchy-Schwarz, y [(12.5)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-propiedad) con $h=g$ da $E\bigl(g(X)(Y-m(X))\bigr)=0$. El término cruzado desaparece y queda [(12.7)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-pitagoras). El último sumando es no negativo y vale cero solo si $h(X)=m(X)$ con probabilidad uno.
 
 ∎
 
@@ -6459,7 +6459,7 @@ $$
 E\bigl((\tilde Y-b\tilde X)^2\bigr)+c^2=\sigma_Y^2-2b\operatorname{Cov}(X,Y)+b^2\sigma_X^2+c^2 .
 $$
 
-Se minimiza con $c=0$ y, completando el cuadrado en $b$, con $b=\operatorname{Cov}(X,Y)/\sigma_X^2$. El valor mínimo es $\sigma_Y^2-\operatorname{Cov}(X,Y)^2/\sigma_X^2=\sigma_Y^2(1-\rho^2)$. $\blacksquare$
+Se minimiza con $c=0$ y, completando el cuadrado en $b$, con $b=\operatorname{Cov}(X,Y)/\sigma_X^2$. El valor mínimo es $\sigma_Y^2-\operatorname{Cov}(X,Y)^2/\sigma_X^2=\sigma_Y^2(1-\rho^2)$.
 
 ∎
 
@@ -6513,7 +6513,7 @@ cuando es finita en un entorno de $t=0$.
 
 (c) **independencia:** si las coordenadas son independientes, $M_X(t)=\prod_iM_{X_i}(t_i)$; y recíprocamente, si $M_X$ factoriza así en un entorno de cero, las coordenadas son independientes.
 
-**Demostración · [Proposición 12.26](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-fgm-prop).** (a) Es sustituir: $e^{t^\top X}$ con $t=ua$ es $e^{u\,a^\top X}$. (b) Supón $M_X$ finita en el cubo $(-2\delta,2\delta)^n$. Como $e^{\delta|x|}\le e^{\delta x}+e^{-\delta x}$, el producto $e^{\delta\sum_i|X_i|}$ está acotado por una suma de $2^n$ términos $e^{t^\top X}$ con $t\in\{\pm\delta\}^n$, todos integrables. Para $|t_i|<\delta/2$, las derivadas $X_ie^{t^\top X}$ y $X_iX_je^{t^\top X}$ están acotadas por una constante por $e^{\delta\sum_i|X_i|}$, porque $|x|e^{-\delta|x|/2}$ es acotada; por convergencia dominada se puede derivar bajo la esperanza, como en una variable. Derivando $e^{t^\top X}$ respecto de $t_i$ sale $X_ie^{t^\top X}$, y otra vez respecto de $t_j$, $X_iX_je^{t^\top X}$; en $t=0$ quedan $E(X_i)$ y $E(X_iX_j)$. (c) Si son independientes, $e^{t^\top X}=\prod_ie^{t_iX_i}$ es un producto de funciones de variables independientes, y el [Teorema 12.1](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-producto) da el producto de las esperanzas. Para la recíproca, el producto $\prod_iM_{X_i}(t_i)$ es la generatriz de un vector con las mismas marginales y coordenadas independientes; si las dos generatrices coinciden en un entorno de cero, el **teorema de unicidad** para vectores (la generatriz finita cerca de cero determina la ley conjunta) dice que los dos vectores tienen la misma ley, y por lo tanto las coordenadas de $X$ son independientes. La unicidad se enuncia aquí y se demuestra, con la función característica, en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html). $\blacksquare$
+**Demostración · [Proposición 12.26](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-fgm-prop).** (a) Es sustituir: $e^{t^\top X}$ con $t=ua$ es $e^{u\,a^\top X}$. (b) Supón $M_X$ finita en el cubo $(-2\delta,2\delta)^n$. Como $e^{\delta|x|}\le e^{\delta x}+e^{-\delta x}$, el producto $e^{\delta\sum_i|X_i|}$ está acotado por una suma de $2^n$ términos $e^{t^\top X}$ con $t\in\{\pm\delta\}^n$, todos integrables. Para $|t_i|<\delta/2$, las derivadas $X_ie^{t^\top X}$ y $X_iX_je^{t^\top X}$ están acotadas por una constante por $e^{\delta\sum_i|X_i|}$, porque $|x|e^{-\delta|x|/2}$ es acotada; por convergencia dominada se puede derivar bajo la esperanza, como en una variable. Derivando $e^{t^\top X}$ respecto de $t_i$ sale $X_ie^{t^\top X}$, y otra vez respecto de $t_j$, $X_iX_je^{t^\top X}$; en $t=0$ quedan $E(X_i)$ y $E(X_iX_j)$. (c) Si son independientes, $e^{t^\top X}=\prod_ie^{t_iX_i}$ es un producto de funciones de variables independientes, y el [Teorema 12.1](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-producto) da el producto de las esperanzas. Para la recíproca, el producto $\prod_iM_{X_i}(t_i)$ es la generatriz de un vector con las mismas marginales y coordenadas independientes; si las dos generatrices coinciden en un entorno de cero, el **teorema de unicidad** para vectores (la generatriz finita cerca de cero determina la ley conjunta) dice que los dos vectores tienen la misma ley, y por lo tanto las coordenadas de $X$ son independientes. La unicidad se enuncia aquí y se demuestra, con la función característica, en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html).
 
 ∎
 
@@ -6698,7 +6698,7 @@ $$
 \operatorname{Var}\Bigl(\sum_{i=1}^nX_i\Bigr)=\sum_{i=1}^n\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)=n\sigma^2,
 $$
 
-porque las covarianzas valen cero. Como $\operatorname{Var}(aY)=a^2\operatorname{Var}(Y)$, se tiene $\operatorname{Var}(\bar X_n)=n\sigma^2/n^2=\sigma^2/n$. La desigualdad de Chebyshev [(13.1)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-chebyshev) aplicada a $\bar X_n$ da [(13.2)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-cota-ley). El lado derecho tiende a $0$ cuando $n\to\infty$, con $\varepsilon$ fijo, así que $P(|\bar X_n-\mu|\ge\varepsilon)\to0$. $\blacksquare$
+porque las covarianzas valen cero. Como $\operatorname{Var}(aY)=a^2\operatorname{Var}(Y)$, se tiene $\operatorname{Var}(\bar X_n)=n\sigma^2/n^2=\sigma^2/n$. La desigualdad de Chebyshev [(13.1)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-chebyshev) aplicada a $\bar X_n$ da [(13.2)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-cota-ley). El lado derecho tiende a $0$ cuando $n\to\infty$, con $\varepsilon$ fijo, así que $P(|\bar X_n-\mu|\ge\varepsilon)\to0$.
 
 ∎
 
@@ -6740,7 +6740,7 @@ $$
 
 y $f_n\xrightarrow{P}p$.
 
-**Demostración · [Corolario 13.5](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-bernoulli).** Cada $X_i$ tiene media $p$ y varianza $p(1-p)$, y son independientes, luego no correlacionadas. La [Teorema 13.2](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-ley-debil) da la primera desigualdad. Para la segunda, $p(1-p)=\tfrac14-\bigl(p-\tfrac12\bigr)^2\le\tfrac14$, con igualdad en $p=1/2$. $\blacksquare$
+**Demostración · [Corolario 13.5](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-bernoulli).** Cada $X_i$ tiene media $p$ y varianza $p(1-p)$, y son independientes, luego no correlacionadas. La [Teorema 13.2](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-ley-debil) da la primera desigualdad. Para la segunda, $p(1-p)=\tfrac14-\bigl(p-\tfrac12\bigr)^2\le\tfrac14$, con igualdad en $p=1/2$.
 
 ∎
 
@@ -6822,7 +6822,7 @@ $$
 
 uniformemente en $|x_k|\le C$. Luego $B=e^{-x_k^2/2}(1+o(1))$.
 
-**Paso 4.** Multiplicando, $P(S_n=k)=\dfrac{e^{-x_k^2/2}}{\sqrt{2\pi npq}}(1+o(1))$, con el $o(1)$ uniforme en $|x_k|\le C$, que es [(13.4)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-local). $\blacksquare$
+**Paso 4.** Multiplicando, $P(S_n=k)=\dfrac{e^{-x_k^2/2}}{\sqrt{2\pi npq}}(1+o(1))$, con el $o(1)$ uniforme en $|x_k|\le C$, que es [(13.4)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-local).
 
 ∎
 
@@ -6842,7 +6842,7 @@ $$
 P\Bigl(a\le\tfrac{S_n-np}{\sqrt{npq}}\le b\Bigr)=\sum_{k:\,a\le x_k\le b}h\,\varphi(x_k)\,(1+\eta_n(k)).
 $$
 
-Por la uniformidad, $\bigl|\sum h\,\varphi(x_k)\,\eta_n(k)\bigr|\le\max|\eta_n|\cdot\sum h\,\varphi(x_k)$, y la suma $\sum h\,\varphi(x_k)$ está acotada por $(b-a+h)\max\varphi$; luego ese término tiende a $0$. Lo que queda, $\sum_{a\le x_k\le b}h\,\varphi(x_k)$, es una suma de Riemann de $\varphi$ sobre $[a,b]$ con puntos separados por $h\to0$ (salvo a lo sumo un trozo de largo menor que $h$ en cada extremo, que aporta $O(h)$). Como $\varphi$ es continua, converge a $\int_a^b\varphi$. $\blacksquare$
+Por la uniformidad, $\bigl|\sum h\,\varphi(x_k)\,\eta_n(k)\bigr|\le\max|\eta_n|\cdot\sum h\,\varphi(x_k)$, y la suma $\sum h\,\varphi(x_k)$ está acotada por $(b-a+h)\max\varphi$; luego ese término tiende a $0$. Lo que queda, $\sum_{a\le x_k\le b}h\,\varphi(x_k)$, es una suma de Riemann de $\varphi$ sobre $[a,b]$ con puntos separados por $h\to0$ (salvo a lo sumo un trozo de largo menor que $h$ en cada extremo, que aporta $O(h)$). Como $\varphi$ es continua, converge a $\int_a^b\varphi$.
 
 ∎
 
@@ -6898,7 +6898,7 @@ $$
 P(S_n\le s)\approx\Phi\Bigl(\frac{s-n\mu}{\sigma\sqrt n}\Bigr).
 $$
 
-**Demostración · [Corolario 13.13](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-aprox).** Es [(13.6)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-tcl) con $x=(s-n\mu)/(\sigma\sqrt n)$. El símbolo $\approx$ no tiene contenido preciso sin una cota del error; la sección siguiente da una. $\blacksquare$
+**Demostración · [Corolario 13.13](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-aprox).** Es [(13.6)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-tcl) con $x=(s-n\mu)/(\sigma\sqrt n)$. El símbolo $\approx$ no tiene contenido preciso sin una cota del error; la sección siguiente da una.
 
 ∎
 
@@ -7178,7 +7178,7 @@ $$
 
 En consecuencia, dos vectores normales con la misma $\mu$ y la misma $\Sigma$ tienen la misma distribución. Se escribe $X\sim N_n(\mu,\Sigma)$.
 
-**Demostración · [Proposición 14.2](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-generatriz).** $a^\top X$ es normal por definición, y su media y su varianza son $a^\top\mu$ y $a^\top\Sigma a$ por la linealidad de la esperanza y la fórmula $\operatorname{Var}(a^\top X)=a^\top\Sigma a$ del [cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html). Con $a=t$, la variable $Y=t^\top X$ es $N(t^\top\mu,\,t^\top\Sigma t)$, y la generatriz de una normal de una variable evaluada en $1$ es $E(e^{Y})=\exp\bigl(E(Y)+\tfrac12\operatorname{Var}(Y)\bigr)$ ([cap. 9](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html)), que es [(14.1)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-mgf). La última afirmación es la unicidad de la generatriz de momentos en varias variables: si dos vectores tienen la misma generatriz, finita en un entorno del origen, tienen la misma distribución. Es la versión vectorial de la unicidad que enuncia el [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html), y se demuestra con la función característica en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html). $\blacksquare$
+**Demostración · [Proposición 14.2](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-generatriz).** $a^\top X$ es normal por definición, y su media y su varianza son $a^\top\mu$ y $a^\top\Sigma a$ por la linealidad de la esperanza y la fórmula $\operatorname{Var}(a^\top X)=a^\top\Sigma a$ del [cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html). Con $a=t$, la variable $Y=t^\top X$ es $N(t^\top\mu,\,t^\top\Sigma t)$, y la generatriz de una normal de una variable evaluada en $1$ es $E(e^{Y})=\exp\bigl(E(Y)+\tfrac12\operatorname{Var}(Y)\bigr)$ ([cap. 9](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html)), que es [(14.1)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-mgf). La última afirmación es la unicidad de la generatriz de momentos en varias variables: si dos vectores tienen la misma generatriz, finita en un entorno del origen, tienen la misma distribución. Es la versión vectorial de la unicidad que enuncia el [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html), y se demuestra con la función característica en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html).
 
 ∎
 
@@ -7186,7 +7186,7 @@ Falta ver que para todo $\mu$ y toda $\Sigma$ semidefinida positiva hay un vecto
 
 **Teorema 14.3** (construcción a partir de normales independientes). Sean $Z_1,\dots,Z_k$ independientes $N(0,1)$, $Z=(Z_1,\dots,Z_k)^\top$, $A$ una matriz $n\times k$ y $\mu\in\mathbb R^n$. Entonces $X=\mu+AZ\sim N_n(\mu,AA^\top)$. Como toda $\Sigma$ simétrica semidefinida positiva se escribe $\Sigma=AA^\top$ (por ejemplo con $A=Q\Lambda^{1/2}$, si $\Sigma=Q\Lambda Q^\top$ es su descomposición espectral), existe $N_n(\mu,\Sigma)$ para todos esos $\mu$ y $\Sigma$.
 
-**Demostración · [Teorema 14.3](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-construccion).** Para $a\in\mathbb R^n$, $a^\top X=a^\top\mu+(A^\top a)^\top Z=a^\top\mu+\sum_{j}b_jZ_j$ con $b=A^\top a$. Una suma de normales independientes es normal ([cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html)), con varianza $\sum b_j^2=\|A^\top a\|^2=a^\top AA^\top a$; si $b=0$ es la constante $a^\top\mu$. Así cada combinación lineal es normal y $X$ es normal multivariante. Su media es $\mu$ y su matriz de covarianzas es $E\bigl(AZZ^\top A^\top\bigr)=AIA^\top=AA^\top$. Por el teorema espectral, $\Sigma=Q\Lambda Q^\top$ con $Q$ ortogonal y $\Lambda$ diagonal con entradas $\lambda_i\ge0$; con $A=Q\Lambda^{1/2}$ queda $AA^\top=Q\Lambda Q^\top=\Sigma$. $\blacksquare$
+**Demostración · [Teorema 14.3](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-construccion).** Para $a\in\mathbb R^n$, $a^\top X=a^\top\mu+(A^\top a)^\top Z=a^\top\mu+\sum_{j}b_jZ_j$ con $b=A^\top a$. Una suma de normales independientes es normal ([cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html)), con varianza $\sum b_j^2=\|A^\top a\|^2=a^\top AA^\top a$; si $b=0$ es la constante $a^\top\mu$. Así cada combinación lineal es normal y $X$ es normal multivariante. Su media es $\mu$ y su matriz de covarianzas es $E\bigl(AZZ^\top A^\top\bigr)=AIA^\top=AA^\top$. Por el teorema espectral, $\Sigma=Q\Lambda Q^\top$ con $Q$ ortogonal y $\Lambda$ diagonal con entradas $\lambda_i\ge0$; con $A=Q\Lambda^{1/2}$ queda $AA^\top=Q\Lambda Q^\top=\Sigma$.
 
 ∎
 
@@ -7208,7 +7208,7 @@ $$
 f_X(x)=f_Z\bigl(A^{-1}(x-\mu)\bigr)\,|\det A^{-1}|=\frac{1}{(2\pi)^{n/2}(\det\Sigma)^{1/2}}\exp\Bigl(-\tfrac12(x-\mu)^\top(A^{-1})^\top A^{-1}(x-\mu)\Bigr),
 $$
 
-y $(A^{-1})^\top A^{-1}=(AA^\top)^{-1}=\Sigma^{-1}$. $\blacksquare$
+y $(A^{-1})^\top A^{-1}=(AA^\top)^{-1}=\Sigma^{-1}$.
 
 ∎
 
@@ -7240,7 +7240,7 @@ La propuso Prasanta Chandra Mahalanobis en 1936. Con $\Sigma=\sigma^2I$ es la di
 
 **Teorema 14.8** (ejes de las elipses). Sea $\Sigma=Q\Lambda Q^\top$ con $Q=(q_1\cdots q_n)$ ortogonal y $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, $\lambda_i>0$. El elipsoide $\{x:\ (x-\mu)^\top\Sigma^{-1}(x-\mu)=c^2\}$ tiene centro $\mu$, ejes en las direcciones de los vectores propios $q_i$ y semiejes $c\sqrt{\lambda_i}$.
 
-**Demostración · [Teorema 14.8](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-elipses).** $\Sigma^{-1}=Q\Lambda^{-1}Q^\top$. Con las coordenadas $y=Q^\top(x-\mu)$, que son las de $x-\mu$ en la base ortonormal $q_1,\dots,q_n$, la forma cuadrática es $(x-\mu)^\top Q\Lambda^{-1}Q^\top(x-\mu)=y^\top\Lambda^{-1}y=\sum_i y_i^2/\lambda_i$. La ecuación $\sum_iy_i^2/\lambda_i=c^2$ es la de un elipsoide centrado en el origen de las coordenadas $y$, con semieje $c\sqrt{\lambda_i}$ sobre el eje $i$, que en las coordenadas originales es la recta $\mu+tq_i$. $\blacksquare$
+**Demostración · [Teorema 14.8](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-elipses).** $\Sigma^{-1}=Q\Lambda^{-1}Q^\top$. Con las coordenadas $y=Q^\top(x-\mu)$, que son las de $x-\mu$ en la base ortonormal $q_1,\dots,q_n$, la forma cuadrática es $(x-\mu)^\top Q\Lambda^{-1}Q^\top(x-\mu)=y^\top\Lambda^{-1}y=\sum_i y_i^2/\lambda_i$. La ecuación $\sum_iy_i^2/\lambda_i=c^2$ es la de un elipsoide centrado en el origen de las coordenadas $y$, con semieje $c\sqrt{\lambda_i}$ sobre el eje $i$, que en las coordenadas originales es la recta $\mu+tq_i$.
 
 ∎
 
@@ -7251,7 +7251,7 @@ La propuso Prasanta Chandra Mahalanobis en 1936. Con $\Sigma=\sigma^2I$ es la di
 **Demostración · [Proposición 14.9](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-prob-elipse).** Con $Z=A^{-1}(X-\mu)\sim N_2(0,I)$ como en la demostración de la densidad, $d_\Sigma(X,\mu)^2=Z^\top Z=Z_1^2+Z_2^2$. En coordenadas polares,
 
 $$
-P(Z_1^2+Z_2^2\le c^2)=\int_0^{2\pi}\!\!\int_0^c\frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\theta=\Bigl[-e^{-r^2/2}\Bigr]_0^c=1-e^{-c^2/2}.\ \blacksquare
+P(Z_1^2+Z_2^2\le c^2)=\int_0^{2\pi}\!\!\int_0^c\frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\theta=\Bigl[-e^{-r^2/2}\Bigr]_0^c=1-e^{-c^2/2}.
 $$
 
 ∎
@@ -7276,7 +7276,7 @@ Así la elipse del $50\,\%$ tiene $c=1{,}177$, la del $90\,\%$ $c=2{,}146$ y la 
 
 **Teorema 14.11** (transformaciones lineales). Si $X\sim N_n(\mu,\Sigma)$, $B$ es una matriz $m\times n$ y $b\in\mathbb R^m$, entonces $Y=BX+b\sim N_m(B\mu+b,\ B\Sigma B^\top)$.
 
-**Demostración · [Teorema 14.11](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-lineal).** Para $a\in\mathbb R^m$, $a^\top Y=(B^\top a)^\top X+a^\top b$ es una combinación lineal de las componentes de $X$ más una constante, luego normal. Así $Y$ es normal multivariante. Su media es $BE(X)+b=B\mu+b$ y su matriz de covarianzas es $E\bigl(B(X-\mu)(X-\mu)^\top B^\top\bigr)=B\Sigma B^\top$. Por la [Proposición 14.2](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-generatriz), eso determina su distribución. $\blacksquare$
+**Demostración · [Teorema 14.11](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-lineal).** Para $a\in\mathbb R^m$, $a^\top Y=(B^\top a)^\top X+a^\top b$ es una combinación lineal de las componentes de $X$ más una constante, luego normal. Así $Y$ es normal multivariante. Su media es $BE(X)+b=B\mu+b$ y su matriz de covarianzas es $E\bigl(B(X-\mu)(X-\mu)^\top B^\top\bigr)=B\Sigma B^\top$. Por la [Proposición 14.2](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-generatriz), eso determina su distribución.
 
 ∎
 
@@ -7317,7 +7317,7 @@ $$
 (x-\mu)^\top\Sigma^{-1}(x-\mu)=(x_{(1)}-\mu_{(1)})^\top\Sigma_{11}^{-1}(x_{(1)}-\mu_{(1)})+(x_{(2)}-\mu_{(2)})^\top\Sigma_{22}^{-1}(x_{(2)}-\mu_{(2)}),
 $$
 
-y la densidad [(14.2)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-densidad) es el producto de la densidad de $N(\mu_{(1)},\Sigma_{11})$ en $x_{(1)}$ por la de $N(\mu_{(2)},\Sigma_{22})$ en $x_{(2)}$. Una densidad conjunta que se factoriza en una función de $x_{(1)}$ por una de $x_{(2)}$ es la de dos bloques independientes ([cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html)). En el caso singular se usa la generatriz: $t^\top\Sigma t=t_{(1)}^\top\Sigma_{11}t_{(1)}+t_{(2)}^\top\Sigma_{22}t_{(2)}$, así que $M_X(t)=M_{X_{(1)}}(t_{(1)})\,M_{X_{(2)}}(t_{(2)})$, que es la generatriz de un par de bloques independientes con esas marginales; por la unicidad, $X$ tiene esa distribución. $\blacksquare$
+y la densidad [(14.2)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-densidad) es el producto de la densidad de $N(\mu_{(1)},\Sigma_{11})$ en $x_{(1)}$ por la de $N(\mu_{(2)},\Sigma_{22})$ en $x_{(2)}$. Una densidad conjunta que se factoriza en una función de $x_{(1)}$ por una de $x_{(2)}$ es la de dos bloques independientes ([cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html)). En el caso singular se usa la generatriz: $t^\top\Sigma t=t_{(1)}^\top\Sigma_{11}t_{(1)}+t_{(2)}^\top\Sigma_{22}t_{(2)}$, así que $M_X(t)=M_{X_{(1)}}(t_{(1)})\,M_{X_{(2)}}(t_{(2)})$, que es la generatriz de un par de bloques independientes con esas marginales; por la unicidad, $X$ tiene esa distribución.
 
 ∎
 
@@ -7381,7 +7381,7 @@ $$
 f_{X_{(2)}\mid X_{(1)}}(x_{(2)}\mid x_{(1)})=\frac{f_X(x_{(1)},x_{(2)})}{f_{X_{(1)}}(x_{(1)})}=f_W\bigl(x_{(2)}-Bx_{(1)}\bigr),
 $$
 
-la densidad de $W+Bx_{(1)}\sim N_q\bigl(\mu_{(2)}+B(x_{(1)}-\mu_{(1)}),\ \Sigma_{22\cdot1}\bigr)$, que es [(14.4)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-condicional). (Si $\Sigma_{22\cdot1}$ es singular se razona igual con distribuciones en vez de densidades.) $\blacksquare$
+la densidad de $W+Bx_{(1)}\sim N_q\bigl(\mu_{(2)}+B(x_{(1)}-\mu_{(1)}),\ \Sigma_{22\cdot1}\bigr)$, que es [(14.4)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-condicional). (Si $\Sigma_{22\cdot1}$ es singular se razona igual con distribuciones en vez de densidades.)
 
 ∎
 
@@ -7520,7 +7520,7 @@ $$
 \Sigma_{11\cdot2}=\begin{pmatrix}1&\rho_{12}\\\rho_{12}&1\end{pmatrix}-\begin{pmatrix}\rho_{13}\\\rho_{23}\end{pmatrix}\begin{pmatrix}\rho_{13}&\rho_{23}\end{pmatrix}=\begin{pmatrix}1-\rho_{13}^2&\rho_{12}-\rho_{13}\rho_{23}\\\rho_{12}-\rho_{13}\rho_{23}&1-\rho_{23}^2\end{pmatrix}.
 $$
 
-La definición da [(14.6)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-parcial3). $\blacksquare$
+La definición da [(14.6)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-parcial3).
 
 ∎
 
@@ -7568,7 +7568,7 @@ $$
 \rho\bigl(X_1,a^\top X_{(2)}\bigr)=\frac{\langle a,a^*\rangle}{\sqrt{\sigma_{11}}\sqrt{\langle a,a\rangle}}\le\frac{\sqrt{\langle a^*,a^*\rangle}}{\sqrt{\sigma_{11}}},
 $$
 
-con igualdad si y solo si $a$ es un múltiplo positivo de $a^*$. Como $\langle a^*,a^*\rangle=\sigma_{12}\Sigma_{22}^{-1}\Sigma_{22}\Sigma_{22}^{-1}\sigma_{12}^\top=\sigma_{12}\Sigma_{22}^{-1}\sigma_{12}^\top$, sale [(14.7)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-R2), y la segunda igualdad es la definición de $\sigma_{11\cdot2}$. Por el [Teorema 14.17](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-condicional), con los bloques en el orden $(X_{(2)},X_1)$, $E(X_1\mid X_{(2)})=\mu_1+\sigma_{12}\Sigma_{22}^{-1}(X_{(2)}-\mu_{(2)})=\mu_1+a^{*\top}(X_{(2)}-\mu_{(2)})$. $\blacksquare$
+con igualdad si y solo si $a$ es un múltiplo positivo de $a^*$. Como $\langle a^*,a^*\rangle=\sigma_{12}\Sigma_{22}^{-1}\Sigma_{22}\Sigma_{22}^{-1}\sigma_{12}^\top=\sigma_{12}\Sigma_{22}^{-1}\sigma_{12}^\top$, sale [(14.7)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-R2), y la segunda igualdad es la definición de $\sigma_{11\cdot2}$. Por el [Teorema 14.17](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-condicional), con los bloques en el orden $(X_{(2)},X_1)$, $E(X_1\mid X_{(2)})=\mu_1+\sigma_{12}\Sigma_{22}^{-1}(X_{(2)}-\mu_{(2)})=\mu_1+a^{*\top}(X_{(2)}-\mu_{(2)})$.
 
 ∎
 
@@ -7749,7 +7749,7 @@ $$
 M_{Z^2}(t)=\int_{-\infty}^{\infty}e^{tz^2}\frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz=\int_{-\infty}^{\infty}\frac{e^{-(1-2t)z^2/2}}{\sqrt{2\pi}}\,dz=(1-2t)^{-1/2},
 $$
 
-pues el último integrando es $(1-2t)^{-1/2}$ veces la densidad de una $N(0,(1-2t)^{-1})$. $\blacksquare$
+pues el último integrando es $(1-2t)^{-1/2}$ veces la densidad de una $N(0,(1-2t)^{-1})$.
 
 ∎
 
@@ -7769,7 +7769,7 @@ $$
 M_Q(t)=\prod_{i=1}^kM_{Z_i^2}(t)=(1-2t)^{-k/2},\qquad t<1/2.
 $$
 
-La generatriz de la $\text{Gamma}(\alpha,\lambda)$ es $(1-t/\lambda)^{-\alpha}$ para $t<\lambda$ (cap. 9); con $\alpha=k/2$ y $\lambda=1/2$ es la misma función en un intervalo abierto alrededor de $0$. Por la unicidad de la generatriz de momentos (cap. 7), $Q\sim\text{Gamma}(k/2,1/2)$, cuya densidad es [(15.1)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-chi2). La media y la varianza de la gamma son $\alpha/\lambda=k$ y $\alpha/\lambda^2=2k$; también salen de $E(Z_i^2)=1$ y $\operatorname{Var}(Z_i^2)=E(Z_i^4)-1=3-1=2$. $\blacksquare$
+La generatriz de la $\text{Gamma}(\alpha,\lambda)$ es $(1-t/\lambda)^{-\alpha}$ para $t<\lambda$ (cap. 9); con $\alpha=k/2$ y $\lambda=1/2$ es la misma función en un intervalo abierto alrededor de $0$. Por la unicidad de la generatriz de momentos (cap. 7), $Q\sim\text{Gamma}(k/2,1/2)$, cuya densidad es [(15.1)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-chi2). La media y la varianza de la gamma son $\alpha/\lambda=k$ y $\alpha/\lambda^2=2k$; también salen de $E(Z_i^2)=1$ y $\operatorname{Var}(Z_i^2)=E(Z_i^4)-1=3-1=2$.
 
 ∎
 
@@ -7777,7 +7777,7 @@ La generatriz de la $\text{Gamma}(\alpha,\lambda)$ es $(1-t/\lambda)^{-\alpha}$ 
 
 **Corolario 15.4** (la chi-cuadrado es aditiva). Si $U\sim\chi^2_a$ y $V\sim\chi^2_b$ son independientes, entonces $U+V\sim\chi^2_{a+b}$.
 
-**Demostración · [Corolario 15.4](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-aditiva).** $M_{U+V}(t)=(1-2t)^{-a/2}(1-2t)^{-b/2}=(1-2t)^{-(a+b)/2}$, y se aplica la unicidad. $\blacksquare$
+**Demostración · [Corolario 15.4](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-aditiva).** $M_{U+V}(t)=(1-2t)^{-a/2}(1-2t)^{-b/2}=(1-2t)^{-(a+b)/2}$, y se aplica la unicidad.
 
 ∎
 
@@ -7813,7 +7813,7 @@ Hay que justificar que la notación tiene sentido, es decir, que dos vectores de
 
 La idea: girar los ejes no cambia la longitud de $X$ ni la normal estándar, y se puede girar hasta que $\mu$ apunte en la dirección del primer eje.
 
-**Demostración · [Proposición 15.8](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-rotacion).** Sea $H$ una matriz ortogonal de $k\times k$ cuya primera fila es $\mu^\top/\|\mu\|$ (se completa con Gram-Schmidt). Escribe $X=\mu+Z$ con $Z\sim N_k(0,I)$. Entonces $HX=H\mu+HZ$, con $H\mu=(\sqrt\delta,0,\dots,0)^\top$ y $W=HZ\sim N_k(0,HH^\top)=N_k(0,I)$ por las transformaciones lineales del [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html). Como $H$ es ortogonal, $\|X\|^2=\|HX\|^2=(W_1+\sqrt\delta)^2+W_2^2+\cdots+W_k^2$. $\blacksquare$
+**Demostración · [Proposición 15.8](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-rotacion).** Sea $H$ una matriz ortogonal de $k\times k$ cuya primera fila es $\mu^\top/\|\mu\|$ (se completa con Gram-Schmidt). Escribe $X=\mu+Z$ con $Z\sim N_k(0,I)$. Entonces $HX=H\mu+HZ$, con $H\mu=(\sqrt\delta,0,\dots,0)^\top$ y $W=HZ\sim N_k(0,HH^\top)=N_k(0,I)$ por las transformaciones lineales del [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html). Como $H$ es ortogonal, $\|X\|^2=\|HX\|^2=(W_1+\sqrt\delta)^2+W_2^2+\cdots+W_k^2$.
 
 ∎
 
@@ -7845,7 +7845,7 @@ $$
 M_Q(t)=\sum_{j=0}^\infty e^{-\delta/2}\frac{(\delta/2)^j}{j!}\,(1-2t)^{-(k+2j)/2},
 $$
 
-que es la generatriz de la mezcla: el promedio de las generatrices de $\chi^2_{k+2j}$ con pesos de Poisson. Por la unicidad, $Q$ tiene esa distribución, y la densidad es el mismo promedio de densidades (intercambiar suma e integral está permitido porque los términos son positivos). Para los momentos, $E(W+a)^2=1+a^2$ y $\operatorname{Var}\big((W+a)^2\big)=\operatorname{Var}(W^2+2aW)=2+4a^2$, porque $\operatorname{Cov}(W^2,W)=E(W^3)=0$; sumando las $k-1$ chi-cuadrado restantes, $E(Q)=k+\delta$ y $\operatorname{Var}(Q)=2+4\delta+2(k-1)=2k+4\delta$. $\blacksquare$
+que es la generatriz de la mezcla: el promedio de las generatrices de $\chi^2_{k+2j}$ con pesos de Poisson. Por la unicidad, $Q$ tiene esa distribución, y la densidad es el mismo promedio de densidades (intercambiar suma e integral está permitido porque los términos son positivos). Para los momentos, $E(W+a)^2=1+a^2$ y $\operatorname{Var}\big((W+a)^2\big)=\operatorname{Var}(W^2+2aW)=2+4a^2$, porque $\operatorname{Cov}(W^2,W)=E(W^3)=0$; sumando las $k-1$ chi-cuadrado restantes, $E(Q)=k+\delta$ y $\operatorname{Var}(Q)=2+4\delta+2(k-1)=2k+4\delta$.
 
 ∎
 
@@ -7886,7 +7886,7 @@ f_T(t)=\int_0^\infty\sqrt{\frac{v}{2\pi k}}\,e^{-t^2v/(2k)}\;\frac{v^{k/2-1}e^{-
 =\frac{1}{\sqrt{2\pi k}\,2^{k/2}\Gamma(k/2)}\int_0^\infty v^{\frac{k+1}2-1}e^{-v\,b/2}\,dv,
 $$
 
-con $b=1+t^2/k$. La integral es $\Gamma\big(\frac{k+1}2\big)(2/b)^{(k+1)/2}$ (la constante de una gamma de forma $\frac{k+1}2$ y tasa $b/2$). Juntando las potencias de $2$, $2^{(k+1)/2}/(\sqrt2\cdot2^{k/2})=1$, y queda [(15.4)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-t). $\blacksquare$
+con $b=1+t^2/k$. La integral es $\Gamma\big(\frac{k+1}2\big)(2/b)^{(k+1)/2}$ (la constante de una gamma de forma $\frac{k+1}2$ y tasa $b/2$). Juntando las potencias de $2$, $2^{(k+1)/2}/(\sqrt2\cdot2^{k/2})=1$, y queda [(15.4)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-t).
 
 ∎
 
@@ -7894,7 +7894,7 @@ La densidad es simétrica y tiene forma de campana, pero decae como una potencia
 
 **Proposición 15.13** (la t tiende a la normal). Para cada $t$, $f_{t_k}(t)\to\varphi(t)$ cuando $k\to\infty$.
 
-**Demostración · [Proposición 15.13](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-t-normal).** Sea $g_k(t)=(1+t^2/k)^{-(k+1)/2}$, de modo que $f_{t_k}=c_kg_k$ con $c_k=1/\int g_k$. Como $\log(1+x)=x+O(x^2)$, $\log g_k(t)=-\frac{k+1}2\big(\frac{t^2}k+O(k^{-2})\big)\to-\frac{t^2}2$, así que $g_k(t)\to e^{-t^2/2}$. Por la desigualdad de Bernoulli, $(1+t^2/k)^{(k+1)/2}\ge1+\frac{k+1}{2k}t^2\ge1+\frac{t^2}2$, y $g_k(t)\le\frac{1}{1+t^2/2}$, que es integrable. Por la convergencia dominada ([Teoría de la medida](https://aaramirez.github.io/medida/07-teoremas-de-convergencia.html)), $\int g_k\to\int e^{-t^2/2}=\sqrt{2\pi}$, luego $c_k\to1/\sqrt{2\pi}$ y $f_{t_k}(t)\to\varphi(t)$. $\blacksquare$
+**Demostración · [Proposición 15.13](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-t-normal).** Sea $g_k(t)=(1+t^2/k)^{-(k+1)/2}$, de modo que $f_{t_k}=c_kg_k$ con $c_k=1/\int g_k$. Como $\log(1+x)=x+O(x^2)$, $\log g_k(t)=-\frac{k+1}2\big(\frac{t^2}k+O(k^{-2})\big)\to-\frac{t^2}2$, así que $g_k(t)\to e^{-t^2/2}$. Por la desigualdad de Bernoulli, $(1+t^2/k)^{(k+1)/2}\ge1+\frac{k+1}{2k}t^2\ge1+\frac{t^2}2$, y $g_k(t)\le\frac{1}{1+t^2/2}$, que es integrable. Por la convergencia dominada ([Teoría de la medida](https://aaramirez.github.io/medida/07-teoremas-de-convergencia.html)), $\int g_k\to\int e^{-t^2/2}=\sqrt{2\pi}$, luego $c_k\to1/\sqrt{2\pi}$ y $f_{t_k}(t)\to\varphi(t)$.
 
 ∎
 
@@ -7986,13 +7986,13 @@ f_W(w)=\frac{w^{m/2-1}}{2^{(m+n)/2}\Gamma(\frac m2)\Gamma(\frac n2)}\int_0^\inft
 =\frac{1}{B(\frac m2,\frac n2)}\,\frac{w^{m/2-1}}{(1+w)^{(m+n)/2}},
 $$
 
-porque la integral vale $\Gamma\big(\frac{m+n}2\big)\big(\frac2{1+w}\big)^{(m+n)/2}$. Como $F=\frac nm W$, el cambio de escala del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html) da $f_F(x)=\frac mn f_W\big(\frac mn x\big)$, que es [(15.5)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-f). $\blacksquare$
+porque la integral vale $\Gamma\big(\frac{m+n}2\big)\big(\frac2{1+w}\big)^{(m+n)/2}$. Como $F=\frac nm W$, el cambio de escala del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html) da $f_F(x)=\frac mn f_W\big(\frac mn x\big)$, que es [(15.5)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-f).
 
 ∎
 
 **Corolario 15.16** (propiedades de la F). (a) Si $F\sim F_{m,n}$, entonces $1/F\sim F_{n,m}$. (b) Si $T\sim t_k$, entonces $T^2\sim F_{1,k}$. (c) Si $F\sim F_{m,n}$, entonces $\frac{mF/n}{1+mF/n}\sim\text{Beta}\big(\frac m2,\frac n2\big)$. (d) $E(F)=\frac n{n-2}$ si $n>2$.
 
-**Demostración · [Corolario 15.16](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-f-props).** (a) $1/F=(V/n)/(U/m)$ es un cociente del mismo tipo con los papeles cambiados. (b) $T^2=Z^2/(V/k)$ y $Z^2\sim\chi^2_1$ es independiente de $V$. (c) $\frac{mF/n}{1+mF/n}=\frac{U}{U+V}$, y el cambio de variable $b=w/(1+w)$ en $f_W$ da $b^{m/2-1}(1-b)^{n/2-1}/B(\frac m2,\frac n2)$. (d) Por la independencia, $E(F)=E(U/m)\,E(n/V)=1\cdot\frac n{n-2}$, con $E(1/V)=\frac1{n-2}$ (ejercicio 15.3). $\blacksquare$
+**Demostración · [Corolario 15.16](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-f-props).** (a) $1/F=(V/n)/(U/m)$ es un cociente del mismo tipo con los papeles cambiados. (b) $T^2=Z^2/(V/k)$ y $Z^2\sim\chi^2_1$ es independiente de $V$. (c) $\frac{mF/n}{1+mF/n}=\frac{U}{U+V}$, y el cambio de variable $b=w/(1+w)$ en $f_W$ da $b^{m/2-1}(1-b)^{n/2-1}/B(\frac m2,\frac n2)$. (d) Por la independencia, $E(F)=E(U/m)\,E(n/V)=1\cdot\frac n{n-2}$, con $E(1/V)=\frac1{n-2}$ (ejercicio 15.3).
 
 ∎
 
@@ -8028,7 +8028,7 @@ $$
 E(z)=\tfrac12\Big[\psi\big(\tfrac m2\big)-\log\tfrac m2-\psi\big(\tfrac n2\big)+\log\tfrac n2\Big],\qquad \operatorname{Var}(z)=\tfrac14\Big[\psi'\big(\tfrac m2\big)+\psi'\big(\tfrac n2\big)\Big].\tag{15.7}
 $$
 
-**Demostración · [Proposición 15.19](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-z).** La función $x\mapsto\frac12\log x$ es creciente de $(0,\infty)$ en $\mathbb R$, con inversa $x=e^{2z}$ y $dx/dz=2e^{2z}$. El cambio de variable monótono del cap. 6 da $f_z(z)=f_F(e^{2z})\,2e^{2z}$, y sustituyendo [(15.5)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-f) y multiplicando numerador y denominador por $n^{(m+n)/2}$ sale [(15.6)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-z). Para los momentos, $2z=\log U-\log m-\log V+\log n$, con $U$ y $V$ independientes. Si $U\sim\chi^2_m$, $E(U^s)=2^s\Gamma(\frac m2+s)/\Gamma(\frac m2)$ para $s>-\frac m2$ (es una integral gamma). Esa función de $s$ es la generatriz de momentos de $\log U$, porque $E(U^s)=E(e^{s\log U})$; su logaritmo, $s\log2+\log\Gamma(\frac m2+s)-\log\Gamma(\frac m2)$, es la generatriz de cumulantes, y sus derivadas en $0$ dan $E(\log U)=\log2+\psi(\frac m2)$ y $\operatorname{Var}(\log U)=\psi'(\frac m2)$. Restando y dividiendo por $2$ queda [(15.7)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-momentos-z); el $\log2$ se cancela. $\blacksquare$
+**Demostración · [Proposición 15.19](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-z).** La función $x\mapsto\frac12\log x$ es creciente de $(0,\infty)$ en $\mathbb R$, con inversa $x=e^{2z}$ y $dx/dz=2e^{2z}$. El cambio de variable monótono del cap. 6 da $f_z(z)=f_F(e^{2z})\,2e^{2z}$, y sustituyendo [(15.5)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-f) y multiplicando numerador y denominador por $n^{(m+n)/2}$ sale [(15.6)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-z). Para los momentos, $2z=\log U-\log m-\log V+\log n$, con $U$ y $V$ independientes. Si $U\sim\chi^2_m$, $E(U^s)=2^s\Gamma(\frac m2+s)/\Gamma(\frac m2)$ para $s>-\frac m2$ (es una integral gamma). Esa función de $s$ es la generatriz de momentos de $\log U$, porque $E(U^s)=E(e^{s\log U})$; su logaritmo, $s\log2+\log\Gamma(\frac m2+s)-\log\Gamma(\frac m2)$, es la generatriz de cumulantes, y sus derivadas en $0$ dan $E(\log U)=\log2+\psi(\frac m2)$ y $\operatorname{Var}(\log U)=\psi'(\frac m2)$. Restando y dividiendo por $2$ queda [(15.7)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-momentos-z); el $\log2$ se cancela.
 
 ∎
 
@@ -8199,7 +8199,7 @@ La suma de cuadrados $\sum X_i^2$ es la forma de $A=I$. La suma de los cuadrados
 
 La idea: un número es su propia traza, y la traza deja rotar los factores de un producto.
 
-**Demostración · [Teorema 16.2](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-media).** Como $X^\top AX$ es un número, $X^\top AX=\operatorname{tr}(X^\top AX)=\operatorname{tr}(AXX^\top)$. La traza y la esperanza son lineales y conmutan, así que $E(X^\top AX)=\operatorname{tr}\big(A\,E(XX^\top)\big)$, y $E(XX^\top)=\Sigma+\mu\mu^\top$ ([cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html)). Queda $\operatorname{tr}(A\Sigma)+\operatorname{tr}(A\mu\mu^\top)=\operatorname{tr}(A\Sigma)+\mu^\top A\mu$. $\blacksquare$
+**Demostración · [Teorema 16.2](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-media).** Como $X^\top AX$ es un número, $X^\top AX=\operatorname{tr}(X^\top AX)=\operatorname{tr}(AXX^\top)$. La traza y la esperanza son lineales y conmutan, así que $E(X^\top AX)=\operatorname{tr}\big(A\,E(XX^\top)\big)$, y $E(XX^\top)=\Sigma+\mu\mu^\top$ ([cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html)). Queda $\operatorname{tr}(A\Sigma)+\operatorname{tr}(A\mu\mu^\top)=\operatorname{tr}(A\Sigma)+\mu^\top A\mu$.
 
 ∎
 
@@ -8219,7 +8219,7 @@ $$
 
 para $|t|<1/(2\max_i|\lambda_i|)$.
 
-**Demostración · [Teorema 16.3](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-diag).** El teorema espectral da $Q$ y $\Lambda$ ([Álgebra lineal avanzada](https://aaramirez.github.io/mate-algebra-lineal-avanzada/09-teorema-espectral.html)). Sea $Y=Q^\top X$. Por las transformaciones lineales del [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html), $Y\sim N_n(0,Q^\top Q)=N_n(0,I)$, y $X^\top AX=X^\top Q\Lambda Q^\top X=Y^\top\Lambda Y=\sum\lambda_iY_i^2$. Los $\lambda_iY_i^2$ son independientes, con varianza $\lambda_i^2\cdot2$, y $\sum\lambda_i^2=\operatorname{tr}(\Lambda^2)=\operatorname{tr}(A^2)$. Por el [cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html), $E(e^{t\lambda_iY_i^2})=(1-2t\lambda_i)^{-1/2}$ si $2t\lambda_i<1$; el producto de estos factores es [(16.2)](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#eq:prob16-mgf), porque $\det(I-2tA)=\det(Q(I-2t\Lambda)Q^\top)=\prod(1-2t\lambda_i)$. $\blacksquare$
+**Demostración · [Teorema 16.3](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-diag).** El teorema espectral da $Q$ y $\Lambda$ ([Álgebra lineal avanzada](https://aaramirez.github.io/mate-algebra-lineal-avanzada/09-teorema-espectral.html)). Sea $Y=Q^\top X$. Por las transformaciones lineales del [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html), $Y\sim N_n(0,Q^\top Q)=N_n(0,I)$, y $X^\top AX=X^\top Q\Lambda Q^\top X=Y^\top\Lambda Y=\sum\lambda_iY_i^2$. Los $\lambda_iY_i^2$ son independientes, con varianza $\lambda_i^2\cdot2$, y $\sum\lambda_i^2=\operatorname{tr}(\Lambda^2)=\operatorname{tr}(A^2)$. Por el [cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html), $E(e^{t\lambda_iY_i^2})=(1-2t\lambda_i)^{-1/2}$ si $2t\lambda_i<1$; el producto de estos factores es [(16.2)](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#eq:prob16-mgf), porque $\det(I-2tA)=\det(Q(I-2t\Lambda)Q^\top)=\prod(1-2t\lambda_i)$.
 
 ∎
 
@@ -8245,7 +8245,7 @@ La idea: las dos generatrices son potencias de polinomios en $t$; si coinciden c
 
 **Demostración · [Teorema 16.5](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem).** (⇐) Si $A^2=A$ y $Av=\lambda v$ con $v\neq0$, entonces $\lambda v=A^2v=\lambda^2v$, así que $\lambda\in\{0,1\}$. Si $r$ valores propios valen $1$, [(16.1)](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#eq:prob16-diag) da $X^\top AX\overset d=Y_1^2+\cdots+Y_r^2\sim\chi^2_r$, y $r$ es el número de valores propios no nulos, es decir, el rango, y también la suma de los valores propios, la traza.
 
-(⇒) Si $X^\top AX\sim\chi^2_r$, las generatrices coinciden cerca de $0$: $\prod_i(1-2t\lambda_i)^{-1/2}=(1-2t)^{-r/2}$. Elevando a $-2$, $\prod_{i=1}^n(1-2t\lambda_i)=(1-2t)^r$ en un intervalo alrededor de $0$. Los dos lados son polinomios en $t$; si coinciden en infinitos puntos, son el mismo polinomio. Las raíces del lado derecho son $t=\frac12$ con multiplicidad $r$; las del izquierdo, los $\frac1{2\lambda_i}$ con $\lambda_i\neq0$. Así, exactamente $r$ de los $\lambda_i$ son no nulos, y todos valen $1$; los demás son $0$. Entonces $A=Q\Lambda Q^\top$ con $\Lambda^2=\Lambda$, y $A^2=Q\Lambda^2Q^\top=A$. $\blacksquare$
+(⇒) Si $X^\top AX\sim\chi^2_r$, las generatrices coinciden cerca de $0$: $\prod_i(1-2t\lambda_i)^{-1/2}=(1-2t)^{-r/2}$. Elevando a $-2$, $\prod_{i=1}^n(1-2t\lambda_i)=(1-2t)^r$ en un intervalo alrededor de $0$. Los dos lados son polinomios en $t$; si coinciden en infinitos puntos, son el mismo polinomio. Las raíces del lado derecho son $t=\frac12$ con multiplicidad $r$; las del izquierdo, los $\frac1{2\lambda_i}$ con $\lambda_i\neq0$. Así, exactamente $r$ de los $\lambda_i$ son no nulos, y todos valen $1$; los demás son $0$. Entonces $A=Q\Lambda Q^\top$ con $\Lambda^2=\Lambda$, y $A^2=Q\Lambda^2Q^\top=A$.
 
 ∎
 
@@ -8255,7 +8255,7 @@ Una proyección de rango $r$ se escribe $A=VV^\top$, con $V$ de $n\times r$ y co
 
 **Corolario 16.6** (con media y con covarianza). (a) Si $X\sim N_n(\mu,I)$ y $A$ es simétrica e idempotente de rango $r$, entonces $X^\top AX\sim\chi^2_r(\delta)$ con $\delta=\mu^\top A\mu$. (b) Si $X\sim N_n(\mu,\Sigma)$ con $\Sigma$ definida positiva y $A\Sigma A=A$, entonces $X^\top AX\sim\chi^2_r(\mu^\top A\mu)$ con $r=\operatorname{rango}(A)$; si $\mu=0$, la condición $A\Sigma A=A$ también es necesaria.
 
-**Demostración · [Corolario 16.6](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem-media).** (a) Con $A=VV^\top$, $V^\top X\sim N_r(V^\top\mu,V^\top V)=N_r(V^\top\mu,I)$, y $X^\top AX=\|V^\top X\|^2\sim\chi^2_r(\|V^\top\mu\|^2)$ por la definición del cap. 15, con $\|V^\top\mu\|^2=\mu^\top VV^\top\mu=\mu^\top A\mu$. (b) Sea $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$ y $C=\Sigma^{1/2}A\Sigma^{1/2}$, simétrica, de modo que $X^\top AX=W^\top CW$. Como $\Sigma^{1/2}$ es invertible, $C^2=C$ equivale a $\Sigma^{1/2}A\Sigma A\Sigma^{1/2}=\Sigma^{1/2}A\Sigma^{1/2}$, es decir, a $A\Sigma A=A$, y $\operatorname{rango}(C)=\operatorname{rango}(A)$. Por (a), $W^\top CW\sim\chi^2_r(\delta)$ con $\delta=\mu^\top\Sigma^{-1/2}C\Sigma^{-1/2}\mu=\mu^\top A\mu$. Si $\mu=0$, el [Teorema 16.5](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem) aplicado a $W^\top CW$ da la necesidad. $\blacksquare$
+**Demostración · [Corolario 16.6](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem-media).** (a) Con $A=VV^\top$, $V^\top X\sim N_r(V^\top\mu,V^\top V)=N_r(V^\top\mu,I)$, y $X^\top AX=\|V^\top X\|^2\sim\chi^2_r(\|V^\top\mu\|^2)$ por la definición del cap. 15, con $\|V^\top\mu\|^2=\mu^\top VV^\top\mu=\mu^\top A\mu$. (b) Sea $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$ y $C=\Sigma^{1/2}A\Sigma^{1/2}$, simétrica, de modo que $X^\top AX=W^\top CW$. Como $\Sigma^{1/2}$ es invertible, $C^2=C$ equivale a $\Sigma^{1/2}A\Sigma A\Sigma^{1/2}=\Sigma^{1/2}A\Sigma^{1/2}$, es decir, a $A\Sigma A=A$, y $\operatorname{rango}(C)=\operatorname{rango}(A)$. Por (a), $W^\top CW\sim\chi^2_r(\delta)$ con $\delta=\mu^\top\Sigma^{-1/2}C\Sigma^{-1/2}\mu=\mu^\top A\mu$. Si $\mu=0$, el [Teorema 16.5](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-idem) aplicado a $W^\top CW$ da la necesidad.
 
 ∎
 
@@ -8344,7 +8344,7 @@ La idea: la forma cuadrática es una función de las coordenadas de $X$ en los v
 
 **Demostración · [Teorema 16.7](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-lineal).** Primero con $\Sigma=I$. Escribe $A=Q_r\Lambda_rQ_r^\top$, donde $Q_r$ ($n\times r$) tiene por columnas los vectores propios ortonormales de valor propio no nulo y $\Lambda_r$ es diagonal invertible. Si $BA=0$, multiplicando por la derecha por $Q_r\Lambda_r^{-1}$ y usando $Q_r^\top Q_r=I$, sale $BQ_r=0$. El vector $(BX,Q_r^\top X)$ es normal, porque es una transformación lineal de $X$, y $\operatorname{Cov}(BX,Q_r^\top X)=BQ_r=0$. Por el [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html), $BX$ y $Q_r^\top X$ son independientes, y $X^\top AX=(Q_r^\top X)^\top\Lambda_r(Q_r^\top X)$ es una función de $Q_r^\top X$: es independiente de $BX$.
 
-Con $\Sigma$ general, $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$, $BX=(B\Sigma^{1/2})W$ y $X^\top AX=W^\top(\Sigma^{1/2}A\Sigma^{1/2})W$. La condición del caso anterior es $(B\Sigma^{1/2})(\Sigma^{1/2}A\Sigma^{1/2})=B\Sigma A\Sigma^{1/2}=0$, que equivale a $B\Sigma A=0$. $\blacksquare$
+Con $\Sigma$ general, $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$, $BX=(B\Sigma^{1/2})W$ y $X^\top AX=W^\top(\Sigma^{1/2}A\Sigma^{1/2})W$. La condición del caso anterior es $(B\Sigma^{1/2})(\Sigma^{1/2}A\Sigma^{1/2})=B\Sigma A\Sigma^{1/2}=0$, que equivale a $B\Sigma A=0$.
 
 ∎
 
@@ -8352,7 +8352,7 @@ Con $\Sigma$ general, $W=\Sigma^{-1/2}X\sim N_n(\Sigma^{-1/2}\mu,I)$, $BX=(B\Sig
 
 **Corolario 16.8** (la media y las desviaciones). Si $X_1,\dots,X_n$ son independientes $N(\mu,\sigma^2)$, entonces $\bar X$ y $\sum(X_i-\bar X)^2$ son independientes.
 
-**Demostración · [Corolario 16.8](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-media-varianza).** $X\sim N_n(\mu\mathbf 1,\sigma^2I)$, $\bar X=BX$ con $B=\frac1n\mathbf 1^\top$, y $\sum(X_i-\bar X)^2=X^\top AX$ con $A=I-\frac1nJ$. Como $\mathbf 1^\top J=n\mathbf 1^\top$, $B(\sigma^2I)A=\frac{\sigma^2}n(\mathbf 1^\top-\mathbf 1^\top)=0$, y se aplica el [Teorema 16.7](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-lineal). $\blacksquare$
+**Demostración · [Corolario 16.8](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-media-varianza).** $X\sim N_n(\mu\mathbf 1,\sigma^2I)$, $\bar X=BX$ con $B=\frac1n\mathbf 1^\top$, y $\sum(X_i-\bar X)^2=X^\top AX$ con $A=I-\frac1nJ$. Como $\mathbf 1^\top J=n\mathbf 1^\top$, $B(\sigma^2I)A=\frac{\sigma^2}n(\mathbf 1^\top-\mathbf 1^\top)=0$, y se aplica el [Teorema 16.7](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html#prob16-lineal).
 
 ∎
 
@@ -8380,7 +8380,7 @@ $$
 \det(I-2sA-2tB)=\det(I-2sA)\,\det(I-2tB)
 $$
 
-en un entorno de $(0,0)$. Los dos lados son polinomios en $(s,t)$, así que la igualdad vale para todo $s$, $t$ reales (dos polinomios que coinciden en un abierto son iguales); se reescala para quitar los doses. Elige la base en la que $A=\operatorname{diag}(\Lambda_1,0)$, con $\Lambda_1$ invertible de $r\times r$, y escribe $B$ en bloques $B_{11}$, $B_{12}$, $B_{21}=B_{12}^\top$, $B_{22}$. Divide los dos lados por $s^r$ y haz $s\to\infty$. A la izquierda, dividir las $r$ primeras filas de $I-sA-tB$ por $s$ deja una matriz que tiende a $\begin{pmatrix}-\Lambda_1&0\\-tB_{21}&I-tB_{22}\end{pmatrix}$, con determinante $\det(-\Lambda_1)\det(I-tB_{22})$; a la derecha, $\det(I-sA)/s^r\to\det(-\Lambda_1)$. Queda $\det(I-tB_{22})=\det(I-tB)$ para todo $t$. Como $\det(I-tC)=\prod(1-t\gamma_i)$ sobre los valores propios $\gamma_i$ de $C$, la igualdad dice que $B_{22}$ y $B$ tienen los mismos valores propios no nulos, con su multiplicidad, y por lo tanto la misma suma de cuadrados de valores propios: $\operatorname{tr}(B^2)=\operatorname{tr}(B_{22}^2)$. Pero $\operatorname{tr}(B^2)=\|B_{11}\|^2+2\|B_{12}\|^2+\|B_{22}\|^2$, con $\|\cdot\|$ la norma de Frobenius (la raíz de la suma de los cuadrados de las entradas). Entonces $B_{11}=0$ y $B_{12}=0$, $B=\operatorname{diag}(0,B_{22})$ y $AB=\operatorname{diag}(\Lambda_1,0)\operatorname{diag}(0,B_{22})=0$. $\blacksquare$
+en un entorno de $(0,0)$. Los dos lados son polinomios en $(s,t)$, así que la igualdad vale para todo $s$, $t$ reales (dos polinomios que coinciden en un abierto son iguales); se reescala para quitar los doses. Elige la base en la que $A=\operatorname{diag}(\Lambda_1,0)$, con $\Lambda_1$ invertible de $r\times r$, y escribe $B$ en bloques $B_{11}$, $B_{12}$, $B_{21}=B_{12}^\top$, $B_{22}$. Divide los dos lados por $s^r$ y haz $s\to\infty$. A la izquierda, dividir las $r$ primeras filas de $I-sA-tB$ por $s$ deja una matriz que tiende a $\begin{pmatrix}-\Lambda_1&0\\-tB_{21}&I-tB_{22}\end{pmatrix}$, con determinante $\det(-\Lambda_1)\det(I-tB_{22})$; a la derecha, $\det(I-sA)/s^r\to\det(-\Lambda_1)$. Queda $\det(I-tB_{22})=\det(I-tB)$ para todo $t$. Como $\det(I-tC)=\prod(1-t\gamma_i)$ sobre los valores propios $\gamma_i$ de $C$, la igualdad dice que $B_{22}$ y $B$ tienen los mismos valores propios no nulos, con su multiplicidad, y por lo tanto la misma suma de cuadrados de valores propios: $\operatorname{tr}(B^2)=\operatorname{tr}(B_{22}^2)$. Pero $\operatorname{tr}(B^2)=\|B_{11}\|^2+2\|B_{12}\|^2+\|B_{22}\|^2$, con $\|\cdot\|$ la norma de Frobenius (la raíz de la suma de los cuadrados de las entradas). Entonces $B_{11}=0$ y $B_{12}=0$, $B=\operatorname{diag}(0,B_{22})$ y $AB=\operatorname{diag}(\Lambda_1,0)\operatorname{diag}(0,B_{22})=0$.
 
 ∎
 
@@ -8414,7 +8414,7 @@ La idea: si los rangos suman $n$, los vectores propios de todas las $A_i$, junto
 
 (b)⇒(a). En una idempotente simétrica los valores propios son $0$ y $1$, y el rango es la traza. Entonces $\sum r_i=\sum\operatorname{tr}(A_i)=\operatorname{tr}(I)=n$.
 
-(c)⇒(b). $A_i=A_iI=A_i(A_1+\cdots+A_k)=A_i^2$, porque los demás productos son cero. $\blacksquare$
+(c)⇒(b). $A_i=A_iI=A_i(A_1+\cdots+A_k)=A_i^2$, porque los demás productos son cero.
 
 ∎
 

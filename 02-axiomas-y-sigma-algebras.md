@@ -45,7 +45,7 @@ Si en (S3) solo se piden uniones finitas, $\mathcal F$ es un **álgebra** (*alge
 
 (d) $A\setminus B\in\mathcal F$ y $A\,\triangle\,B\in\mathcal F$.
 
-**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-cerrada).** (a) $\varnothing=\Omega^c$, por (S1) y (S2). (b) La sucesión $A,B,\varnothing,\varnothing,\dots$ está en $\mathcal F$ por (a), y su unión es $A\cup B$, que está en $\mathcal F$ por (S3); lo mismo con $n$ sucesos seguidos de vacíos. (c) Por De Morgan ([cap. 1](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html)), $\bigcap_nA_n=\bigl(\bigcup_nA_n^c\bigr)^c$; cada $A_n^c$ está por (S2), su unión por (S3) y el complemento otra vez por (S2). La intersección de dos es el caso $A,B,\Omega,\Omega,\dots$ (d) $A\setminus B=A\cap B^c$, por (S2) y (c), y $A\triangle B=(A\setminus B)\cup(B\setminus A)$, por (b). $\blacksquare$
+**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-cerrada).** (a) $\varnothing=\Omega^c$, por (S1) y (S2). (b) La sucesión $A,B,\varnothing,\varnothing,\dots$ está en $\mathcal F$ por (a), y su unión es $A\cup B$, que está en $\mathcal F$ por (S3); lo mismo con $n$ sucesos seguidos de vacíos. (c) Por De Morgan ([cap. 1](https://aaramirez.github.io/mate-probabilidad/01-naturaleza-de-la-probabilidad.html)), $\bigcap_nA_n=\bigl(\bigcup_nA_n^c\bigr)^c$; cada $A_n^c$ está por (S2), su unión por (S3) y el complemento otra vez por (S2). La intersección de dos es el caso $A,B,\Omega,\Omega,\dots$ (d) $A\setminus B=A\cap B^c$, por (S2) y (c), y $A\triangle B=(A\setminus B)\cup(B\setminus A)$, por (b).
 
 ∎
 
@@ -75,7 +75,7 @@ En un conjunto finito, (S3) se reduce a uniones finitas, así que las álgebras 
 
 **Proposición 2.4** (intersección de σ-álgebras). Si $(\mathcal F_i)_{i\in I}$ es una familia cualquiera de σ-álgebras sobre $\Omega$, entonces $\bigcap_{i\in I}\mathcal F_i$ (los conjuntos que están en todas) es una σ-álgebra.
 
-**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-interseccion).** $\Omega$ está en cada $\mathcal F_i$. Si $A$ está en todas, $A^c$ está en todas, porque cada una cumple (S2). Si cada $A_n$ está en todas, su unión está en todas, porque cada una cumple (S3). $\blacksquare$
+**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-interseccion).** $\Omega$ está en cada $\mathcal F_i$. Si $A$ está en todas, $A^c$ está en todas, porque cada una cumple (S2). Si cada $A_n$ está en todas, su unión está en todas, porque cada una cumple (S3).
 
 ∎
 
@@ -95,7 +95,7 @@ La intersección no es vacía, porque $2^\Omega$ es una de esas σ-álgebras, y 
 
 **Proposición 2.6** (la σ-álgebra de una partición). Si $\{B_1,B_2,\dots\}$ es una partición finita o numerable de $\Omega$, entonces $\sigma(\{B_1,B_2,\dots\})$ es la familia de las uniones $\bigcup_{j\in J}B_j$, con $J$ un conjunto cualquiera de índices. Si la partición tiene $k$ bloques, la σ-álgebra tiene $2^k$ sucesos.
 
-**Demostración · [Proposición 2.6](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-particion).** Sea $\mathcal G$ la familia de esas uniones. Toda σ-álgebra que contenga a los bloques contiene sus uniones numerables, así que $\mathcal G\subseteq\sigma(\{B_j\})$. Al revés, basta ver que $\mathcal G$ es una σ-álgebra, porque contiene a cada bloque. $\Omega$ es la unión de todos los bloques. El complemento de $\bigcup_{j\in J}B_j$ es $\bigcup_{j\notin J}B_j$, porque los bloques son disjuntos y cubren $\Omega$. Una unión de uniones de bloques es la unión de los bloques de la unión de los conjuntos de índices. Distintos $J$ dan uniones distintas, porque los bloques no son vacíos y son disjuntos; con $k$ bloques hay $2^k$ conjuntos $J$. $\blacksquare$
+**Demostración · [Proposición 2.6](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-particion).** Sea $\mathcal G$ la familia de esas uniones. Toda σ-álgebra que contenga a los bloques contiene sus uniones numerables, así que $\mathcal G\subseteq\sigma(\{B_j\})$. Al revés, basta ver que $\mathcal G$ es una σ-álgebra, porque contiene a cada bloque. $\Omega$ es la unión de todos los bloques. El complemento de $\bigcup_{j\in J}B_j$ es $\bigcup_{j\notin J}B_j$, porque los bloques son disjuntos y cubren $\Omega$. Una unión de uniones de bloques es la unión de los bloques de la unión de los conjuntos de índices. Distintos $J$ dan uniones distintas, porque los bloques no son vacíos y son disjuntos; con $k$ bloques hay $2^k$ conjuntos $J$.
 
 ∎
 
@@ -135,7 +135,7 @@ En cada paso basta ver que los generadores de la izquierda están en la σ-álge
 
 **Cuarto paso.** $(-\infty,r]$ es cerrado, complemento del abierto $(r,\infty)$.
 
-Así las cuatro σ-álgebras son iguales. Para las familias con extremos reales, cada una contiene a su versión racional y está formada por borelianos ($(a,b)$ es abierto, $(-\infty,x]$ es cerrado y $(a,b]=(a,\infty)\cap(-\infty,b]$), así que su σ-álgebra generada queda entre $\sigma$ de la versión racional, que es $\mathcal B(\mathbb R)$, y $\mathcal B(\mathbb R)$. $\blacksquare$
+Así las cuatro σ-álgebras son iguales. Para las familias con extremos reales, cada una contiene a su versión racional y está formada por borelianos ($(a,b)$ es abierto, $(-\infty,x]$ es cerrado y $(a,b]=(a,\infty)\cap(-\infty,b]$), así que su σ-álgebra generada queda entre $\sigma$ de la versión racional, que es $\mathcal B(\mathbb R)$, y $\mathcal B(\mathbb R)$.
 
 ∎
 
@@ -280,7 +280,7 @@ La idea de todas: partir el suceso en pedazos incompatibles y sumar.
 
 (e) Por (A1) y por (d) con $B=\Omega$, $0\le P(A)\le P(\Omega)=1$.
 
-(f) $A\cup B=A\cup(B\setminus A)$, con $A$ y $B\setminus A$ incompatibles; y $B=(A\cap B)\cup(B\setminus A)$, también incompatibles. Por (b), $P(A\cup B)=P(A)+P(B\setminus A)$ y $P(B)=P(A\cap B)+P(B\setminus A)$. Resta: $P(A\cup B)-P(B)=P(A)-P(A\cap B)$. $\blacksquare$
+(f) $A\cup B=A\cup(B\setminus A)$, con $A$ y $B\setminus A$ incompatibles; y $B=(A\cap B)\cup(B\setminus A)$, también incompatibles. Por (b), $P(A\cup B)=P(A)+P(B\setminus A)$ y $P(B)=P(A\cap B)+P(B\setminus A)$. Resta: $P(A\cup B)-P(B)=P(A)-P(A\cap B)$.
 
 ∎
 
@@ -311,7 +311,7 @@ La idea: se parte $\Omega$ en los átomos de los $n$ sucesos y se mira cuántas 
 **Demostración · [Lema 2.16](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-lema-binom).** Por inducción en $m$. Para $m=0$ los dos lados valen 1. Si vale para $m$, la regla de Pascal $\binom r{m+1}=\binom{r-1}{m+1}+\binom{r-1}m$ da
 
 $$
-\sum_{k=0}^{m+1}(-1)^k\binom rk=(-1)^m\binom{r-1}m+(-1)^{m+1}\Bigl[\binom{r-1}{m+1}+\binom{r-1}m\Bigr]=(-1)^{m+1}\binom{r-1}{m+1}.\ \blacksquare
+\sum_{k=0}^{m+1}(-1)^k\binom rk=(-1)^m\binom{r-1}m+(-1)^{m+1}\Bigl[\binom{r-1}{m+1}+\binom{r-1}m\Bigr]=(-1)^{m+1}\binom{r-1}{m+1}.
 $$
 
 ∎
@@ -334,7 +334,7 @@ $$
 T_m-P(U)=(-1)^{m+1}\sum_{J\ne\varnothing}\binom{|J|-1}{m}P(E_J).\tag{2.3}
 $$
 
-La suma es no negativa: si $m$ es impar, $T_m\ge P(U)$, y si es par, $T_m\le P(U)$. Para $m=n$, cada $\binom{|J|-1}n$ vale 0 porque $|J|-1<n$, y $T_n=P(U)$. $\blacksquare$
+La suma es no negativa: si $m$ es impar, $T_m\ge P(U)$, y si es par, $T_m\le P(U)$. Para $m=n$, cada $\binom{|J|-1}n$ vale 0 porque $|J|-1<n$, y $T_n=P(U)$.
 
 ∎
 
@@ -354,7 +354,7 @@ El caso $m=1$ de Bonferroni vale también para infinitos sucesos, y es la desigu
 
 La idea: se reemplaza cada $A_n$ por la parte que no estaba en los anteriores; los pedazos son incompatibles, tienen la misma unión y son más chicos.
 
-**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-boole).** Sea $B_1=A_1$ y $B_n=A_n\setminus(A_1\cup\dots\cup A_{n-1})$ para $n\ge2$. Cada $B_n$ es un suceso, $B_n\subseteq A_n$, y los $B_n$ son incompatibles dos a dos: si $m<n$, $B_m\subseteq A_m$ y $B_n$ no corta a $A_m$. Además $\bigcup_nB_n=\bigcup_nA_n$: si $\omega$ está en algún $A_n$, y $n$ es el primero, entonces $\omega\in B_n$. Por (A3) y la monotonía, $P\bigl(\bigcup_nA_n\bigr)=\sum_nP(B_n)\le\sum_nP(A_n)$. $\blacksquare$
+**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-boole).** Sea $B_1=A_1$ y $B_n=A_n\setminus(A_1\cup\dots\cup A_{n-1})$ para $n\ge2$. Cada $B_n$ es un suceso, $B_n\subseteq A_n$, y los $B_n$ son incompatibles dos a dos: si $m<n$, $B_m\subseteq A_m$ y $B_n$ no corta a $A_m$. Además $\bigcup_nB_n=\bigcup_nA_n$: si $\omega$ está en algún $A_n$, y $n$ es el primero, entonces $\omega\in B_n$. Por (A3) y la monotonía, $P\bigl(\bigcup_nA_n\bigr)=\sum_nP(B_n)\le\sum_nP(A_n)$.
 
 ∎
 
@@ -394,7 +394,7 @@ $$
 
 La sucesión $P(A_n)$ crece por la monotonía.
 
-**Decreciente.** Si $A_n\downarrow A$, entonces $A_n^c\uparrow A^c$, porque $\bigl(\bigcap_nA_n\bigr)^c=\bigcup_nA_n^c$ por De Morgan. Por la parte anterior, $1-P(A_n)=P(A_n^c)\to P(A^c)=1-P(A)$, y $P(A_n)\to P(A)$, decreciendo. $\blacksquare$
+**Decreciente.** Si $A_n\downarrow A$, entonces $A_n^c\uparrow A^c$, porque $\bigl(\bigcap_nA_n\bigr)^c=\bigcup_nA_n^c$ por De Morgan. Por la parte anterior, $1-P(A_n)=P(A_n^c)\to P(A^c)=1-P(A)$, y $P(A_n)\to P(A)$, decreciendo.
 
 ∎
 
@@ -402,7 +402,7 @@ La continuidad no es una propiedad extra: equivale a la aditividad numerable, si
 
 **Proposición 2.21** (aditividad numerable y continuidad). Sea $P:\mathcal F\to[0,1]$ finitamente aditiva con $P(\Omega)=1$. Si $P(C_n)\to0$ para toda sucesión $C_n\downarrow\varnothing$, entonces $P$ cumple (A3).
 
-**Demostración · [Proposición 2.21](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-equivalencia).** Sean $A_1,A_2,\dots$ incompatibles, $A=\bigcup_kA_k$ y $C_n=A\setminus(A_1\cup\dots\cup A_n)=\bigcup_{k>n}A_k$. Los $C_n$ decrecen, y su intersección es vacía, porque cada punto de $A$ está en algún $A_k$ y deja de estar en $C_n$ desde $n=k$. Por la aditividad finita, $P(A)=\sum_{k=1}^nP(A_k)+P(C_n)$, y como $P(C_n)\to0$, $P(A)=\sum_{k=1}^\infty P(A_k)$. $\blacksquare$
+**Demostración · [Proposición 2.21](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html#prob02-equivalencia).** Sean $A_1,A_2,\dots$ incompatibles, $A=\bigcup_kA_k$ y $C_n=A\setminus(A_1\cup\dots\cup A_n)=\bigcup_{k>n}A_k$. Los $C_n$ decrecen, y su intersección es vacía, porque cada punto de $A$ está en algún $A_k$ y deja de estar en $C_n$ desde $n=k$. Por la aditividad finita, $P(A)=\sum_{k=1}^nP(A_k)+P(C_n)$, y como $P(C_n)\to0$, $P(A)=\sum_{k=1}^\infty P(A_k)$.
 
 ∎
 

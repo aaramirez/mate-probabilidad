@@ -41,7 +41,7 @@ $$
 M_{Z^2}(t)=\int_{-\infty}^{\infty}e^{tz^2}\frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz=\int_{-\infty}^{\infty}\frac{e^{-(1-2t)z^2/2}}{\sqrt{2\pi}}\,dz=(1-2t)^{-1/2},
 $$
 
-pues el último integrando es $(1-2t)^{-1/2}$ veces la densidad de una $N(0,(1-2t)^{-1})$. $\blacksquare$
+pues el último integrando es $(1-2t)^{-1/2}$ veces la densidad de una $N(0,(1-2t)^{-1})$.
 
 ∎
 
@@ -61,7 +61,7 @@ $$
 M_Q(t)=\prod_{i=1}^kM_{Z_i^2}(t)=(1-2t)^{-k/2},\qquad t<1/2.
 $$
 
-La generatriz de la $\text{Gamma}(\alpha,\lambda)$ es $(1-t/\lambda)^{-\alpha}$ para $t<\lambda$ (cap. 9); con $\alpha=k/2$ y $\lambda=1/2$ es la misma función en un intervalo abierto alrededor de $0$. Por la unicidad de la generatriz de momentos (cap. 7), $Q\sim\text{Gamma}(k/2,1/2)$, cuya densidad es [(15.1)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-chi2). La media y la varianza de la gamma son $\alpha/\lambda=k$ y $\alpha/\lambda^2=2k$; también salen de $E(Z_i^2)=1$ y $\operatorname{Var}(Z_i^2)=E(Z_i^4)-1=3-1=2$. $\blacksquare$
+La generatriz de la $\text{Gamma}(\alpha,\lambda)$ es $(1-t/\lambda)^{-\alpha}$ para $t<\lambda$ (cap. 9); con $\alpha=k/2$ y $\lambda=1/2$ es la misma función en un intervalo abierto alrededor de $0$. Por la unicidad de la generatriz de momentos (cap. 7), $Q\sim\text{Gamma}(k/2,1/2)$, cuya densidad es [(15.1)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-chi2). La media y la varianza de la gamma son $\alpha/\lambda=k$ y $\alpha/\lambda^2=2k$; también salen de $E(Z_i^2)=1$ y $\operatorname{Var}(Z_i^2)=E(Z_i^4)-1=3-1=2$.
 
 ∎
 
@@ -69,7 +69,7 @@ La generatriz de la $\text{Gamma}(\alpha,\lambda)$ es $(1-t/\lambda)^{-\alpha}$ 
 
 **Corolario 15.4** (la chi-cuadrado es aditiva). Si $U\sim\chi^2_a$ y $V\sim\chi^2_b$ son independientes, entonces $U+V\sim\chi^2_{a+b}$.
 
-**Demostración · [Corolario 15.4](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-aditiva).** $M_{U+V}(t)=(1-2t)^{-a/2}(1-2t)^{-b/2}=(1-2t)^{-(a+b)/2}$, y se aplica la unicidad. $\blacksquare$
+**Demostración · [Corolario 15.4](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-aditiva).** $M_{U+V}(t)=(1-2t)^{-a/2}(1-2t)^{-b/2}=(1-2t)^{-(a+b)/2}$, y se aplica la unicidad.
 
 ∎
 
@@ -105,7 +105,7 @@ Hay que justificar que la notación tiene sentido, es decir, que dos vectores de
 
 La idea: girar los ejes no cambia la longitud de $X$ ni la normal estándar, y se puede girar hasta que $\mu$ apunte en la dirección del primer eje.
 
-**Demostración · [Proposición 15.8](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-rotacion).** Sea $H$ una matriz ortogonal de $k\times k$ cuya primera fila es $\mu^\top/\|\mu\|$ (se completa con Gram-Schmidt). Escribe $X=\mu+Z$ con $Z\sim N_k(0,I)$. Entonces $HX=H\mu+HZ$, con $H\mu=(\sqrt\delta,0,\dots,0)^\top$ y $W=HZ\sim N_k(0,HH^\top)=N_k(0,I)$ por las transformaciones lineales del [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html). Como $H$ es ortogonal, $\|X\|^2=\|HX\|^2=(W_1+\sqrt\delta)^2+W_2^2+\cdots+W_k^2$. $\blacksquare$
+**Demostración · [Proposición 15.8](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-rotacion).** Sea $H$ una matriz ortogonal de $k\times k$ cuya primera fila es $\mu^\top/\|\mu\|$ (se completa con Gram-Schmidt). Escribe $X=\mu+Z$ con $Z\sim N_k(0,I)$. Entonces $HX=H\mu+HZ$, con $H\mu=(\sqrt\delta,0,\dots,0)^\top$ y $W=HZ\sim N_k(0,HH^\top)=N_k(0,I)$ por las transformaciones lineales del [cap. 14](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html). Como $H$ es ortogonal, $\|X\|^2=\|HX\|^2=(W_1+\sqrt\delta)^2+W_2^2+\cdots+W_k^2$.
 
 ∎
 
@@ -137,7 +137,7 @@ $$
 M_Q(t)=\sum_{j=0}^\infty e^{-\delta/2}\frac{(\delta/2)^j}{j!}\,(1-2t)^{-(k+2j)/2},
 $$
 
-que es la generatriz de la mezcla: el promedio de las generatrices de $\chi^2_{k+2j}$ con pesos de Poisson. Por la unicidad, $Q$ tiene esa distribución, y la densidad es el mismo promedio de densidades (intercambiar suma e integral está permitido porque los términos son positivos). Para los momentos, $E(W+a)^2=1+a^2$ y $\operatorname{Var}\big((W+a)^2\big)=\operatorname{Var}(W^2+2aW)=2+4a^2$, porque $\operatorname{Cov}(W^2,W)=E(W^3)=0$; sumando las $k-1$ chi-cuadrado restantes, $E(Q)=k+\delta$ y $\operatorname{Var}(Q)=2+4\delta+2(k-1)=2k+4\delta$. $\blacksquare$
+que es la generatriz de la mezcla: el promedio de las generatrices de $\chi^2_{k+2j}$ con pesos de Poisson. Por la unicidad, $Q$ tiene esa distribución, y la densidad es el mismo promedio de densidades (intercambiar suma e integral está permitido porque los términos son positivos). Para los momentos, $E(W+a)^2=1+a^2$ y $\operatorname{Var}\big((W+a)^2\big)=\operatorname{Var}(W^2+2aW)=2+4a^2$, porque $\operatorname{Cov}(W^2,W)=E(W^3)=0$; sumando las $k-1$ chi-cuadrado restantes, $E(Q)=k+\delta$ y $\operatorname{Var}(Q)=2+4\delta+2(k-1)=2k+4\delta$.
 
 ∎
 
@@ -178,7 +178,7 @@ f_T(t)=\int_0^\infty\sqrt{\frac{v}{2\pi k}}\,e^{-t^2v/(2k)}\;\frac{v^{k/2-1}e^{-
 =\frac{1}{\sqrt{2\pi k}\,2^{k/2}\Gamma(k/2)}\int_0^\infty v^{\frac{k+1}2-1}e^{-v\,b/2}\,dv,
 $$
 
-con $b=1+t^2/k$. La integral es $\Gamma\big(\frac{k+1}2\big)(2/b)^{(k+1)/2}$ (la constante de una gamma de forma $\frac{k+1}2$ y tasa $b/2$). Juntando las potencias de $2$, $2^{(k+1)/2}/(\sqrt2\cdot2^{k/2})=1$, y queda [(15.4)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-t). $\blacksquare$
+con $b=1+t^2/k$. La integral es $\Gamma\big(\frac{k+1}2\big)(2/b)^{(k+1)/2}$ (la constante de una gamma de forma $\frac{k+1}2$ y tasa $b/2$). Juntando las potencias de $2$, $2^{(k+1)/2}/(\sqrt2\cdot2^{k/2})=1$, y queda [(15.4)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-t).
 
 ∎
 
@@ -186,7 +186,7 @@ La densidad es simétrica y tiene forma de campana, pero decae como una potencia
 
 **Proposición 15.13** (la t tiende a la normal). Para cada $t$, $f_{t_k}(t)\to\varphi(t)$ cuando $k\to\infty$.
 
-**Demostración · [Proposición 15.13](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-t-normal).** Sea $g_k(t)=(1+t^2/k)^{-(k+1)/2}$, de modo que $f_{t_k}=c_kg_k$ con $c_k=1/\int g_k$. Como $\log(1+x)=x+O(x^2)$, $\log g_k(t)=-\frac{k+1}2\big(\frac{t^2}k+O(k^{-2})\big)\to-\frac{t^2}2$, así que $g_k(t)\to e^{-t^2/2}$. Por la desigualdad de Bernoulli, $(1+t^2/k)^{(k+1)/2}\ge1+\frac{k+1}{2k}t^2\ge1+\frac{t^2}2$, y $g_k(t)\le\frac{1}{1+t^2/2}$, que es integrable. Por la convergencia dominada ([Teoría de la medida](https://aaramirez.github.io/medida/07-teoremas-de-convergencia.html)), $\int g_k\to\int e^{-t^2/2}=\sqrt{2\pi}$, luego $c_k\to1/\sqrt{2\pi}$ y $f_{t_k}(t)\to\varphi(t)$. $\blacksquare$
+**Demostración · [Proposición 15.13](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-t-normal).** Sea $g_k(t)=(1+t^2/k)^{-(k+1)/2}$, de modo que $f_{t_k}=c_kg_k$ con $c_k=1/\int g_k$. Como $\log(1+x)=x+O(x^2)$, $\log g_k(t)=-\frac{k+1}2\big(\frac{t^2}k+O(k^{-2})\big)\to-\frac{t^2}2$, así que $g_k(t)\to e^{-t^2/2}$. Por la desigualdad de Bernoulli, $(1+t^2/k)^{(k+1)/2}\ge1+\frac{k+1}{2k}t^2\ge1+\frac{t^2}2$, y $g_k(t)\le\frac{1}{1+t^2/2}$, que es integrable. Por la convergencia dominada ([Teoría de la medida](https://aaramirez.github.io/medida/07-teoremas-de-convergencia.html)), $\int g_k\to\int e^{-t^2/2}=\sqrt{2\pi}$, luego $c_k\to1/\sqrt{2\pi}$ y $f_{t_k}(t)\to\varphi(t)$.
 
 ∎
 
@@ -278,13 +278,13 @@ f_W(w)=\frac{w^{m/2-1}}{2^{(m+n)/2}\Gamma(\frac m2)\Gamma(\frac n2)}\int_0^\inft
 =\frac{1}{B(\frac m2,\frac n2)}\,\frac{w^{m/2-1}}{(1+w)^{(m+n)/2}},
 $$
 
-porque la integral vale $\Gamma\big(\frac{m+n}2\big)\big(\frac2{1+w}\big)^{(m+n)/2}$. Como $F=\frac nm W$, el cambio de escala del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html) da $f_F(x)=\frac mn f_W\big(\frac mn x\big)$, que es [(15.5)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-f). $\blacksquare$
+porque la integral vale $\Gamma\big(\frac{m+n}2\big)\big(\frac2{1+w}\big)^{(m+n)/2}$. Como $F=\frac nm W$, el cambio de escala del [cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html) da $f_F(x)=\frac mn f_W\big(\frac mn x\big)$, que es [(15.5)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-f).
 
 ∎
 
 **Corolario 15.16** (propiedades de la F). (a) Si $F\sim F_{m,n}$, entonces $1/F\sim F_{n,m}$. (b) Si $T\sim t_k$, entonces $T^2\sim F_{1,k}$. (c) Si $F\sim F_{m,n}$, entonces $\frac{mF/n}{1+mF/n}\sim\text{Beta}\big(\frac m2,\frac n2\big)$. (d) $E(F)=\frac n{n-2}$ si $n>2$.
 
-**Demostración · [Corolario 15.16](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-f-props).** (a) $1/F=(V/n)/(U/m)$ es un cociente del mismo tipo con los papeles cambiados. (b) $T^2=Z^2/(V/k)$ y $Z^2\sim\chi^2_1$ es independiente de $V$. (c) $\frac{mF/n}{1+mF/n}=\frac{U}{U+V}$, y el cambio de variable $b=w/(1+w)$ en $f_W$ da $b^{m/2-1}(1-b)^{n/2-1}/B(\frac m2,\frac n2)$. (d) Por la independencia, $E(F)=E(U/m)\,E(n/V)=1\cdot\frac n{n-2}$, con $E(1/V)=\frac1{n-2}$ (ejercicio 15.3). $\blacksquare$
+**Demostración · [Corolario 15.16](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-f-props).** (a) $1/F=(V/n)/(U/m)$ es un cociente del mismo tipo con los papeles cambiados. (b) $T^2=Z^2/(V/k)$ y $Z^2\sim\chi^2_1$ es independiente de $V$. (c) $\frac{mF/n}{1+mF/n}=\frac{U}{U+V}$, y el cambio de variable $b=w/(1+w)$ en $f_W$ da $b^{m/2-1}(1-b)^{n/2-1}/B(\frac m2,\frac n2)$. (d) Por la independencia, $E(F)=E(U/m)\,E(n/V)=1\cdot\frac n{n-2}$, con $E(1/V)=\frac1{n-2}$ (ejercicio 15.3).
 
 ∎
 
@@ -320,7 +320,7 @@ $$
 E(z)=\tfrac12\Big[\psi\big(\tfrac m2\big)-\log\tfrac m2-\psi\big(\tfrac n2\big)+\log\tfrac n2\Big],\qquad \operatorname{Var}(z)=\tfrac14\Big[\psi'\big(\tfrac m2\big)+\psi'\big(\tfrac n2\big)\Big].\tag{15.7}
 $$
 
-**Demostración · [Proposición 15.19](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-z).** La función $x\mapsto\frac12\log x$ es creciente de $(0,\infty)$ en $\mathbb R$, con inversa $x=e^{2z}$ y $dx/dz=2e^{2z}$. El cambio de variable monótono del cap. 6 da $f_z(z)=f_F(e^{2z})\,2e^{2z}$, y sustituyendo [(15.5)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-f) y multiplicando numerador y denominador por $n^{(m+n)/2}$ sale [(15.6)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-z). Para los momentos, $2z=\log U-\log m-\log V+\log n$, con $U$ y $V$ independientes. Si $U\sim\chi^2_m$, $E(U^s)=2^s\Gamma(\frac m2+s)/\Gamma(\frac m2)$ para $s>-\frac m2$ (es una integral gamma). Esa función de $s$ es la generatriz de momentos de $\log U$, porque $E(U^s)=E(e^{s\log U})$; su logaritmo, $s\log2+\log\Gamma(\frac m2+s)-\log\Gamma(\frac m2)$, es la generatriz de cumulantes, y sus derivadas en $0$ dan $E(\log U)=\log2+\psi(\frac m2)$ y $\operatorname{Var}(\log U)=\psi'(\frac m2)$. Restando y dividiendo por $2$ queda [(15.7)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-momentos-z); el $\log2$ se cancela. $\blacksquare$
+**Demostración · [Proposición 15.19](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#prob15-z).** La función $x\mapsto\frac12\log x$ es creciente de $(0,\infty)$ en $\mathbb R$, con inversa $x=e^{2z}$ y $dx/dz=2e^{2z}$. El cambio de variable monótono del cap. 6 da $f_z(z)=f_F(e^{2z})\,2e^{2z}$, y sustituyendo [(15.5)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-f) y multiplicando numerador y denominador por $n^{(m+n)/2}$ sale [(15.6)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-densidad-z). Para los momentos, $2z=\log U-\log m-\log V+\log n$, con $U$ y $V$ independientes. Si $U\sim\chi^2_m$, $E(U^s)=2^s\Gamma(\frac m2+s)/\Gamma(\frac m2)$ para $s>-\frac m2$ (es una integral gamma). Esa función de $s$ es la generatriz de momentos de $\log U$, porque $E(U^s)=E(e^{s\log U})$; su logaritmo, $s\log2+\log\Gamma(\frac m2+s)-\log\Gamma(\frac m2)$, es la generatriz de cumulantes, y sus derivadas en $0$ dan $E(\log U)=\log2+\psi(\frac m2)$ y $\operatorname{Var}(\log U)=\psi'(\frac m2)$. Restando y dividiendo por $2$ queda [(15.7)](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html#eq:prob15-momentos-z); el $\log2$ se cancela.
 
 ∎
 

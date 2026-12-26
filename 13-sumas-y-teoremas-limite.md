@@ -53,7 +53,7 @@ $$
 \operatorname{Var}\Bigl(\sum_{i=1}^nX_i\Bigr)=\sum_{i=1}^n\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)=n\sigma^2,
 $$
 
-porque las covarianzas valen cero. Como $\operatorname{Var}(aY)=a^2\operatorname{Var}(Y)$, se tiene $\operatorname{Var}(\bar X_n)=n\sigma^2/n^2=\sigma^2/n$. La desigualdad de Chebyshev [(13.1)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-chebyshev) aplicada a $\bar X_n$ da [(13.2)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-cota-ley). El lado derecho tiende a $0$ cuando $n\to\infty$, con $\varepsilon$ fijo, así que $P(|\bar X_n-\mu|\ge\varepsilon)\to0$. $\blacksquare$
+porque las covarianzas valen cero. Como $\operatorname{Var}(aY)=a^2\operatorname{Var}(Y)$, se tiene $\operatorname{Var}(\bar X_n)=n\sigma^2/n^2=\sigma^2/n$. La desigualdad de Chebyshev [(13.1)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-chebyshev) aplicada a $\bar X_n$ da [(13.2)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-cota-ley). El lado derecho tiende a $0$ cuando $n\to\infty$, con $\varepsilon$ fijo, así que $P(|\bar X_n-\mu|\ge\varepsilon)\to0$.
 
 ∎
 
@@ -95,7 +95,7 @@ $$
 
 y $f_n\xrightarrow{P}p$.
 
-**Demostración · [Corolario 13.5](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-bernoulli).** Cada $X_i$ tiene media $p$ y varianza $p(1-p)$, y son independientes, luego no correlacionadas. La [Teorema 13.2](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-ley-debil) da la primera desigualdad. Para la segunda, $p(1-p)=\tfrac14-\bigl(p-\tfrac12\bigr)^2\le\tfrac14$, con igualdad en $p=1/2$. $\blacksquare$
+**Demostración · [Corolario 13.5](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-bernoulli).** Cada $X_i$ tiene media $p$ y varianza $p(1-p)$, y son independientes, luego no correlacionadas. La [Teorema 13.2](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-ley-debil) da la primera desigualdad. Para la segunda, $p(1-p)=\tfrac14-\bigl(p-\tfrac12\bigr)^2\le\tfrac14$, con igualdad en $p=1/2$.
 
 ∎
 
@@ -177,7 +177,7 @@ $$
 
 uniformemente en $|x_k|\le C$. Luego $B=e^{-x_k^2/2}(1+o(1))$.
 
-**Paso 4.** Multiplicando, $P(S_n=k)=\dfrac{e^{-x_k^2/2}}{\sqrt{2\pi npq}}(1+o(1))$, con el $o(1)$ uniforme en $|x_k|\le C$, que es [(13.4)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-local). $\blacksquare$
+**Paso 4.** Multiplicando, $P(S_n=k)=\dfrac{e^{-x_k^2/2}}{\sqrt{2\pi npq}}(1+o(1))$, con el $o(1)$ uniforme en $|x_k|\le C$, que es [(13.4)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-local).
 
 ∎
 
@@ -197,7 +197,7 @@ $$
 P\Bigl(a\le\tfrac{S_n-np}{\sqrt{npq}}\le b\Bigr)=\sum_{k:\,a\le x_k\le b}h\,\varphi(x_k)\,(1+\eta_n(k)).
 $$
 
-Por la uniformidad, $\bigl|\sum h\,\varphi(x_k)\,\eta_n(k)\bigr|\le\max|\eta_n|\cdot\sum h\,\varphi(x_k)$, y la suma $\sum h\,\varphi(x_k)$ está acotada por $(b-a+h)\max\varphi$; luego ese término tiende a $0$. Lo que queda, $\sum_{a\le x_k\le b}h\,\varphi(x_k)$, es una suma de Riemann de $\varphi$ sobre $[a,b]$ con puntos separados por $h\to0$ (salvo a lo sumo un trozo de largo menor que $h$ en cada extremo, que aporta $O(h)$). Como $\varphi$ es continua, converge a $\int_a^b\varphi$. $\blacksquare$
+Por la uniformidad, $\bigl|\sum h\,\varphi(x_k)\,\eta_n(k)\bigr|\le\max|\eta_n|\cdot\sum h\,\varphi(x_k)$, y la suma $\sum h\,\varphi(x_k)$ está acotada por $(b-a+h)\max\varphi$; luego ese término tiende a $0$. Lo que queda, $\sum_{a\le x_k\le b}h\,\varphi(x_k)$, es una suma de Riemann de $\varphi$ sobre $[a,b]$ con puntos separados por $h\to0$ (salvo a lo sumo un trozo de largo menor que $h$ en cada extremo, que aporta $O(h)$). Como $\varphi$ es continua, converge a $\int_a^b\varphi$.
 
 ∎
 
@@ -253,7 +253,7 @@ $$
 P(S_n\le s)\approx\Phi\Bigl(\frac{s-n\mu}{\sigma\sqrt n}\Bigr).
 $$
 
-**Demostración · [Corolario 13.13](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-aprox).** Es [(13.6)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-tcl) con $x=(s-n\mu)/(\sigma\sqrt n)$. El símbolo $\approx$ no tiene contenido preciso sin una cota del error; la sección siguiente da una. $\blacksquare$
+**Demostración · [Corolario 13.13](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#prob13-aprox).** Es [(13.6)](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html#eq:prob13-tcl) con $x=(s-n\mu)/(\sigma\sqrt n)$. El símbolo $\approx$ no tiene contenido preciso sin una cota del error; la sección siguiente da una.
 
 ∎
 

@@ -25,7 +25,7 @@ Hasta aquí cada variable vivía sola: su función de distribución, su masa o s
 
 **Proposición 10.2** (tres familias que generan los borelianos). $\mathcal B(\mathbb R^n)$ también es la σ-álgebra generada por los rectángulos $\prod_{i=1}^n(a_i,b_i]$ y la generada por los cuadrantes $\prod_{i=1}^n(-\infty,x_i]$.
 
-**Demostración · [Proposición 10.2](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-generadores).** Sean $\mathcal C$ los cuadrantes y $\mathcal R$ los rectángulos. *Los cuadrantes son borelianos*: son cerrados. Luego $\sigma(\mathcal C)\subseteq\mathcal B(\mathbb R^n)$. *Los rectángulos están en $\sigma(\mathcal C)$*: en $\mathbb R^2$, $(a_1,b_1]\times(a_2,b_2]$ es el cuadrante de esquina $(b_1,b_2)$ menos la unión de los de esquinas $(a_1,b_2)$ y $(b_1,a_2)$; en $\mathbb R^n$ se quitan los $n$ cuadrantes que cambian una coordenada $b_i$ por $a_i$. *Los abiertos están en $\sigma(\mathcal R)$*: cada punto de un abierto $U$ está en un rectángulo con extremos racionales contenido en $U$, y como esos rectángulos son numerables, $U$ es una unión numerable de ellos. Así $\mathcal B(\mathbb R^n)\subseteq\sigma(\mathcal R)\subseteq\sigma(\mathcal C)\subseteq\mathcal B(\mathbb R^n)$. $\blacksquare$
+**Demostración · [Proposición 10.2](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-generadores).** Sean $\mathcal C$ los cuadrantes y $\mathcal R$ los rectángulos. *Los cuadrantes son borelianos*: son cerrados. Luego $\sigma(\mathcal C)\subseteq\mathcal B(\mathbb R^n)$. *Los rectángulos están en $\sigma(\mathcal C)$*: en $\mathbb R^2$, $(a_1,b_1]\times(a_2,b_2]$ es el cuadrante de esquina $(b_1,b_2)$ menos la unión de los de esquinas $(a_1,b_2)$ y $(b_1,a_2)$; en $\mathbb R^n$ se quitan los $n$ cuadrantes que cambian una coordenada $b_i$ por $a_i$. *Los abiertos están en $\sigma(\mathcal R)$*: cada punto de un abierto $U$ está en un rectángulo con extremos racionales contenido en $U$, y como esos rectángulos son numerables, $U$ es una unión numerable de ellos. Así $\mathcal B(\mathbb R^n)\subseteq\sigma(\mathcal R)\subseteq\sigma(\mathcal C)\subseteq\mathcal B(\mathbb R^n)$.
 
 ∎
 
@@ -43,7 +43,7 @@ La idea: los conjuntos cuya preimagen es un suceso forman una σ-álgebra, y bas
 
 **Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-componentes).** (⇒) $\{X_i\le x\}=X^{-1}\big(\mathbb R\times\cdots\times(-\infty,x]\times\cdots\times\mathbb R\big)$, y ese conjunto es cerrado, luego boreliano.
 
-(⇐) Sea $\mathcal G=\{B\subseteq\mathbb R^n:X^{-1}(B)\in\mathcal F\}$. Como $X^{-1}(B^c)=X^{-1}(B)^c$ y $X^{-1}(\bigcup_kB_k)=\bigcup_kX^{-1}(B_k)$, $\mathcal G$ es una σ-álgebra. Contiene a los cuadrantes: $X^{-1}\big(\prod_i(-\infty,x_i]\big)=\bigcap_i\{X_i\le x_i\}\in\mathcal F$, porque cada $X_i$ es una variable. Entonces $\mathcal G\supseteq\sigma(\mathcal C)=\mathcal B(\mathbb R^n)$ por la [Proposición 10.2](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-generadores). $\blacksquare$
+(⇐) Sea $\mathcal G=\{B\subseteq\mathbb R^n:X^{-1}(B)\in\mathcal F\}$. Como $X^{-1}(B^c)=X^{-1}(B)^c$ y $X^{-1}(\bigcup_kB_k)=\bigcup_kX^{-1}(B_k)$, $\mathcal G$ es una σ-álgebra. Contiene a los cuadrantes: $X^{-1}\big(\prod_i(-\infty,x_i]\big)=\bigcap_i\{X_i\le x_i\}\in\mathcal F$, porque cada $X_i$ es una variable. Entonces $\mathcal G\supseteq\sigma(\mathcal C)=\mathcal B(\mathbb R^n)$ por la [Proposición 10.2](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-generadores).
 
 ∎
 
@@ -61,7 +61,7 @@ $$
 P(a_1<X\le b_1,\ a_2<Y\le b_2)=F(b_1,b_2)-F(a_1,b_2)-F(b_1,a_2)+F(a_1,a_2).\tag{10.1}
 $$
 
-**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-rectangulo).** Sean $C=\{X\le b_1,Y\le b_2\}$, $A_1=\{X\le a_1,Y\le b_2\}$ y $A_2=\{X\le b_1,Y\le a_2\}$. El suceso del rectángulo es $C\setminus(A_1\cup A_2)$ y $A_1\cup A_2\subseteq C$, así que su probabilidad es $P(C)-P(A_1)-P(A_2)+P(A_1\cap A_2)$ por inclusión y exclusión ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)), con $A_1\cap A_2=\{X\le a_1,Y\le a_2\}$. $\blacksquare$
+**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-rectangulo).** Sean $C=\{X\le b_1,Y\le b_2\}$, $A_1=\{X\le a_1,Y\le b_2\}$ y $A_2=\{X\le b_1,Y\le a_2\}$. El suceso del rectángulo es $C\setminus(A_1\cup A_2)$ y $A_1\cup A_2\subseteq C$, así que su probabilidad es $P(C)-P(A_1)-P(A_2)+P(A_1\cap A_2)$ por inclusión y exclusión ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)), con $A_1\cap A_2=\{X\le a_1,Y\le a_2\}$.
 
 ∎
 
@@ -78,7 +78,7 @@ Además, las marginales se recuperan con un límite: $F_X(x)=\lim_{y\to\infty}F(
 
 La idea: cada propiedad es la continuidad de la probabilidad ([cap. 2](https://aaramirez.github.io/mate-probabilidad/02-axiomas-y-sigma-algebras.html)) aplicada a una sucesión monótona de cuadrantes.
 
-**Demostración · [Teorema 10.7](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-propiedades).** (1) Si $x\le x'$, el cuadrante de esquina $(x,y)$ está dentro del de esquina $(x',y)$. (2) Los sucesos $\{X\le x_k,Y\le y_k\}$ decrecen y su intersección es $\{X\le x,Y\le y\}$, porque $X\le x_k$ para todo $k$ equivale a $X\le x$; la continuidad por arriba da el límite. (3) Por la monotonía, basta tomar sucesiones. Si $x_k\downarrow-\infty$, $\{X\le x_k,Y\le y\}$ decrece a $\varnothing$. Si $x_k,y_k\uparrow\infty$, $\{X\le x_k,Y\le y_k\}$ crece a $\Omega$, porque cada $\omega$ tiene $X(\omega)$ e $Y(\omega)$ finitos. (4) Es una probabilidad, por la [Proposición 10.6](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-rectangulo). Para la marginal, si $y_k\uparrow\infty$, $\{X\le x,Y\le y_k\}$ crece a $\{X\le x\}$. $\blacksquare$
+**Demostración · [Teorema 10.7](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-propiedades).** (1) Si $x\le x'$, el cuadrante de esquina $(x,y)$ está dentro del de esquina $(x',y)$. (2) Los sucesos $\{X\le x_k,Y\le y_k\}$ decrecen y su intersección es $\{X\le x,Y\le y\}$, porque $X\le x_k$ para todo $k$ equivale a $X\le x$; la continuidad por arriba da el límite. (3) Por la monotonía, basta tomar sucesiones. Si $x_k\downarrow-\infty$, $\{X\le x_k,Y\le y\}$ decrece a $\varnothing$. Si $x_k,y_k\uparrow\infty$, $\{X\le x_k,Y\le y_k\}$ crece a $\Omega$, porque cada $\omega$ tiene $X(\omega)$ e $Y(\omega)$ finitos. (4) Es una probabilidad, por la [Proposición 10.6](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-rectangulo). Para la marginal, si $y_k\uparrow\infty$, $\{X\le x,Y\le y_k\}$ crece a $\{X\le x\}$.
 
 ∎
 
@@ -138,7 +138,7 @@ $$
 f_X(x)=\int_{-\infty}^{\infty}f(x,y)\,dy,\qquad f_Y(y)=\int_{-\infty}^{\infty}f(x,y)\,dx.\tag{10.3}
 $$
 
-**Demostración · [Proposición 10.14](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-marginales).** Discreto: $\{X=x\}$ es la unión disjunta numerable de los $\{X=x,Y=y\}$. Con densidad: para $A\in\mathcal B(\mathbb R)$, $P(X\in A)=P\big((X,Y)\in A\times\mathbb R\big)=\iint_{A\times\mathbb R}f=\int_A\Big(\int_{\mathbb R}f(x,y)\,dy\Big)dx$, por Tonelli, porque $f\ge0$ ([Teoría de la medida](https://aaramirez.github.io/medida/10-medida-producto.html)). Entonces $f_X$ cumple la definición de densidad de $X$. $\blacksquare$
+**Demostración · [Proposición 10.14](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-marginales).** Discreto: $\{X=x\}$ es la unión disjunta numerable de los $\{X=x,Y=y\}$. Con densidad: para $A\in\mathcal B(\mathbb R)$, $P(X\in A)=P\big((X,Y)\in A\times\mathbb R\big)=\iint_{A\times\mathbb R}f=\int_A\Big(\int_{\mathbb R}f(x,y)\,dy\Big)dx$, por Tonelli, porque $f\ge0$ ([Teoría de la medida](https://aaramirez.github.io/medida/10-medida-producto.html)). Entonces $f_X$ cumple la definición de densidad de $X$.
 
 ∎
 
@@ -182,7 +182,7 @@ $$
 
 **Proposición 10.18** (la condicional es una densidad y recompone la conjunta). (a) Para cada $x$ con $f_X(x)>0$, $y\mapsto f_{Y\mid X}(y\mid x)$ es una densidad. (b) $f(x,y)=f_X(x)\,f_{Y\mid X}(y\mid x)$. (c) $f_Y(y)=\int f_{Y\mid X}(y\mid x)\,f_X(x)\,dx$. (d) $f_{X\mid Y}(x\mid y)=\dfrac{f_{Y\mid X}(y\mid x)\,f_X(x)}{f_Y(y)}$ si $f_Y(y)>0$. (e) Si $f_X$ y $u\mapsto\int_{-\infty}^yf(u,v)\,dv$ son continuas en $x$, con $f_X(x)>0$, entonces $P(Y\le y\mid x\le X\le x+h)\to\int_{-\infty}^yf_{Y\mid X}(v\mid x)\,dv$ cuando $h\downarrow0$.
 
-**Demostración · [Proposición 10.18](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-cond-props).** (a) Es no negativa e integra $f_X(x)/f_X(x)=1$ por [(10.3)](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#eq:prob10-marginal). (b) Es la definición. (c) Es [(10.3)](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#eq:prob10-marginal) con (b). (d) Se aplica (b) en los dos órdenes, $f_X(x)f_{Y\mid X}(y\mid x)=f(x,y)=f_Y(y)f_{X\mid Y}(x\mid y)$; es la regla de Bayes del [cap. 4](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html) para densidades. (e) $P(Y\le y\mid x\le X\le x+h)=\dfrac{\frac1h\int_x^{x+h}\int_{-\infty}^yf(u,v)\,dv\,du}{\frac1h\int_x^{x+h}f_X(u)\,du}$. Numerador y denominador son promedios en $[x,x+h]$ de funciones continuas en $x$, así que tienden a sus valores en $x$: $\int_{-\infty}^yf(x,v)\,dv$ y $f_X(x)$. El cociente es $\int_{-\infty}^yf_{Y\mid X}(v\mid x)\,dv$. $\blacksquare$
+**Demostración · [Proposición 10.18](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-cond-props).** (a) Es no negativa e integra $f_X(x)/f_X(x)=1$ por [(10.3)](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#eq:prob10-marginal). (b) Es la definición. (c) Es [(10.3)](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#eq:prob10-marginal) con (b). (d) Se aplica (b) en los dos órdenes, $f_X(x)f_{Y\mid X}(y\mid x)=f(x,y)=f_Y(y)f_{X\mid Y}(x\mid y)$; es la regla de Bayes del [cap. 4](https://aaramirez.github.io/mate-probabilidad/04-probabilidad-condicional.html) para densidades. (e) $P(Y\le y\mid x\le X\le x+h)=\dfrac{\frac1h\int_x^{x+h}\int_{-\infty}^yf(u,v)\,dv\,du}{\frac1h\int_x^{x+h}f_X(u)\,du}$. Numerador y denominador son promedios en $[x,x+h]$ de funciones continuas en $x$, así que tienden a sus valores en $x$: $\int_{-\infty}^yf(x,v)\,dv$ y $f_X(x)$. El cociente es $\int_{-\infty}^yf_{Y\mid X}(v\mid x)\,dv$.
 
 ∎
 
@@ -220,7 +220,7 @@ La idea: dos probabilidades que coinciden en los cuadrantes coinciden en todos l
 
 (⇐) Fija $y$ y compara, en $\mathcal B(\mathbb R)$, las medidas finitas $\mu(A)=P(X\in A,Y\le y)$ y $\nu(A)=P(X\in A)F_Y(y)$. Coinciden en las semirrectas $(-\infty,x]$ y en $\mathbb R$, que forman un π-sistema que genera $\mathcal B(\mathbb R)$. Por el teorema de unicidad de medidas ([Teoría de la medida](https://aaramirez.github.io/medida/03-medidas.html)), $\mu=\nu$: $P(X\in A,Y\le y)=P(X\in A)F_Y(y)$ para todo boreliano $A$ y todo $y$. Ahora fija $A$ y repite el argumento en la segunda coordenada con $B\mapsto P(X\in A,Y\in B)$ y $B\mapsto P(X\in A)P(Y\in B)$: coinciden en las semirrectas, luego en todo $\mathcal B(\mathbb R)$.
 
-Discreto: (⇒) con $B_1=\{x\}$ y $B_2=\{y\}$. (⇐) $P(X\in A,Y\in B)=\sum_{x\in A}\sum_{y\in B}p_X(x)p_Y(y)=P(X\in A)P(Y\in B)$. $\blacksquare$
+Discreto: (⇒) con $B_1=\{x\}$ y $B_2=\{y\}$. (⇐) $P(X\in A,Y\in B)=\sum_{x\in A}\sum_{y\in B}p_X(x)p_Y(y)=P(X\in A)P(Y\in B)$.
 
 ∎
 
@@ -238,13 +238,13 @@ La idea: de (3) a (2), integrar cada variable dice que $g$ y $h$ son las margina
 
 (2 ⇒ 1) Por Tonelli, $F(x,y)=\int_{-\infty}^x\int_{-\infty}^yf_X(u)f_Y(v)\,dv\,du=F_X(x)F_Y(y)$, y el [Teorema 10.21](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-criterio-F) da la independencia.
 
-(1 ⇒ 2) Si son independientes, la función $f_X(x)f_Y(y)$ integra sobre cada cuadrante $F_X(x)F_Y(y)=F(x,y)$, lo mismo que $f$. Por la unicidad de medidas, las dos integrales coinciden en todo boreliano $B$. Dos funciones integrables con la misma integral en todo boreliano coinciden salvo en un conjunto de medida cero ([Teoría de la medida](https://aaramirez.github.io/medida/06-integral-de-lebesgue.html)): basta integrar en $B=\{f>f_Xf_Y\}$ y en $B=\{f<f_Xf_Y\}$. $\blacksquare$
+(1 ⇒ 2) Si son independientes, la función $f_X(x)f_Y(y)$ integra sobre cada cuadrante $F_X(x)F_Y(y)=F(x,y)$, lo mismo que $f$. Por la unicidad de medidas, las dos integrales coinciden en todo boreliano $B$. Dos funciones integrables con la misma integral en todo boreliano coinciden salvo en un conjunto de medida cero ([Teoría de la medida](https://aaramirez.github.io/medida/06-integral-de-lebesgue.html)): basta integrar en $B=\{f>f_Xf_Y\}$ y en $B=\{f<f_Xf_Y\}$.
 
 ∎
 
 **Corolario 10.23** (el soporte delata la dependencia). Si $X$ e $Y$ son independientes con densidad, el conjunto $\{f>0\}$ es, salvo área cero, un producto $A\times B$ con $A=\{f_X>0\}$ y $B=\{f_Y>0\}$. En particular, si $f$ es positiva en un triángulo y nula fuera, $X$ e $Y$ son dependientes, aunque la fórmula de $f$ sea una constante.
 
-**Demostración · [Corolario 10.23](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-soporte).** Por el [Teorema 10.22](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-factorizacion), $f=f_Xf_Y$ salvo área cero, y $f_X(x)f_Y(y)>0$ si y solo si $x\in A$ e $y\in B$. Un triángulo no es un producto $A\times B$, salvo área cero: contendría, con dos de sus puntos, $(x_1,y_1)$ y $(x_2,y_2)$, también los de esquinas cruzadas $(x_1,y_2)$ y $(x_2,y_1)$. $\blacksquare$
+**Demostración · [Corolario 10.23](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-soporte).** Por el [Teorema 10.22](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-factorizacion), $f=f_Xf_Y$ salvo área cero, y $f_X(x)f_Y(y)>0$ si y solo si $x\in A$ e $y\in B$. Un triángulo no es un producto $A\times B$, salvo área cero: contendría, con dos de sus puntos, $(x_1,y_1)$ y $(x_2,y_2)$, también los de esquinas cruzadas $(x_1,y_2)$ y $(x_2,y_1)$.
 
 ∎
 
@@ -260,7 +260,7 @@ La idea: de (3) a (2), integrar cada variable dice que $g$ y $h$ son las margina
 
 **Proposición 10.25** (funciones de independientes). Si $X$ e $Y$ son independientes y $g,h:\mathbb R\to\mathbb R$ son borelianas, $g(X)$ y $h(Y)$ son independientes.
 
-**Demostración · [Proposición 10.25](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-funciones).** $P(g(X)\in A,h(Y)\in B)=P(X\in g^{-1}(A),\,Y\in h^{-1}(B))=P(X\in g^{-1}(A))\,P(Y\in h^{-1}(B))$, porque $g^{-1}(A)$ y $h^{-1}(B)$ son borelianos. $\blacksquare$
+**Demostración · [Proposición 10.25](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-funciones).** $P(g(X)\in A,h(Y)\in B)=P(X\in g^{-1}(A),\,Y\in h^{-1}(B))=P(X\in g^{-1}(A))\,P(Y\in h^{-1}(B))$, porque $g^{-1}(A)$ y $h^{-1}(B)$ son borelianos.
 
 ∎
 
@@ -353,7 +353,7 @@ La independencia de sucesos del [cap. 4](https://aaramirez.github.io/mate-probab
 
 **Proposición 10.26** (sucesos e indicadoras). Los sucesos $A$ y $B$ son independientes si y solo si las variables $\mathbf 1_A$ y $\mathbf 1_B$ son independientes.
 
-**Demostración · [Proposición 10.26](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-indicadoras).** (⇐) $P(A\cap B)=P(\mathbf 1_A=1,\mathbf 1_B=1)=P(A)P(B)$. (⇒) Por el [Teorema 10.21](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-criterio-F), hay que revisar las cuatro celdas. $(1,1)$ es la hipótesis. $(1,0)$: $P(A\cap B^c)=P(A)-P(A\cap B)=P(A)(1-P(B))=P(A)P(B^c)$. $(0,1)$ es simétrica, y $(0,0)$: $P(A^c\cap B^c)=1-P(A\cup B)=1-P(A)-P(B)+P(A)P(B)=P(A^c)P(B^c)$. $\blacksquare$
+**Demostración · [Proposición 10.26](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-indicadoras).** (⇐) $P(A\cap B)=P(\mathbf 1_A=1,\mathbf 1_B=1)=P(A)P(B)$. (⇒) Por el [Teorema 10.21](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html#prob10-criterio-F), hay que revisar las cuatro celdas. $(1,1)$ es la hipótesis. $(1,0)$: $P(A\cap B^c)=P(A)-P(A\cap B)=P(A)(1-P(B))=P(A)P(B^c)$. $(0,1)$ es simétrica, y $(0,0)$: $P(A^c\cap B^c)=1-P(A\cup B)=1-P(A)-P(B)+P(A)P(B)=P(A^c)P(B^c)$.
 
 ∎
 

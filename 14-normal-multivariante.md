@@ -33,7 +33,7 @@ $$
 
 En consecuencia, dos vectores normales con la misma $\mu$ y la misma $\Sigma$ tienen la misma distribución. Se escribe $X\sim N_n(\mu,\Sigma)$.
 
-**Demostración · [Proposición 14.2](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-generatriz).** $a^\top X$ es normal por definición, y su media y su varianza son $a^\top\mu$ y $a^\top\Sigma a$ por la linealidad de la esperanza y la fórmula $\operatorname{Var}(a^\top X)=a^\top\Sigma a$ del [cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html). Con $a=t$, la variable $Y=t^\top X$ es $N(t^\top\mu,\,t^\top\Sigma t)$, y la generatriz de una normal de una variable evaluada en $1$ es $E(e^{Y})=\exp\bigl(E(Y)+\tfrac12\operatorname{Var}(Y)\bigr)$ ([cap. 9](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html)), que es [(14.1)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-mgf). La última afirmación es la unicidad de la generatriz de momentos en varias variables: si dos vectores tienen la misma generatriz, finita en un entorno del origen, tienen la misma distribución. Es la versión vectorial de la unicidad que enuncia el [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html), y se demuestra con la función característica en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html). $\blacksquare$
+**Demostración · [Proposición 14.2](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-generatriz).** $a^\top X$ es normal por definición, y su media y su varianza son $a^\top\mu$ y $a^\top\Sigma a$ por la linealidad de la esperanza y la fórmula $\operatorname{Var}(a^\top X)=a^\top\Sigma a$ del [cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html). Con $a=t$, la variable $Y=t^\top X$ es $N(t^\top\mu,\,t^\top\Sigma t)$, y la generatriz de una normal de una variable evaluada en $1$ es $E(e^{Y})=\exp\bigl(E(Y)+\tfrac12\operatorname{Var}(Y)\bigr)$ ([cap. 9](https://aaramirez.github.io/mate-probabilidad/09-modelos-continuos.html)), que es [(14.1)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-mgf). La última afirmación es la unicidad de la generatriz de momentos en varias variables: si dos vectores tienen la misma generatriz, finita en un entorno del origen, tienen la misma distribución. Es la versión vectorial de la unicidad que enuncia el [cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html), y se demuestra con la función característica en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html).
 
 ∎
 
@@ -41,7 +41,7 @@ Falta ver que para todo $\mu$ y toda $\Sigma$ semidefinida positiva hay un vecto
 
 **Teorema 14.3** (construcción a partir de normales independientes). Sean $Z_1,\dots,Z_k$ independientes $N(0,1)$, $Z=(Z_1,\dots,Z_k)^\top$, $A$ una matriz $n\times k$ y $\mu\in\mathbb R^n$. Entonces $X=\mu+AZ\sim N_n(\mu,AA^\top)$. Como toda $\Sigma$ simétrica semidefinida positiva se escribe $\Sigma=AA^\top$ (por ejemplo con $A=Q\Lambda^{1/2}$, si $\Sigma=Q\Lambda Q^\top$ es su descomposición espectral), existe $N_n(\mu,\Sigma)$ para todos esos $\mu$ y $\Sigma$.
 
-**Demostración · [Teorema 14.3](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-construccion).** Para $a\in\mathbb R^n$, $a^\top X=a^\top\mu+(A^\top a)^\top Z=a^\top\mu+\sum_{j}b_jZ_j$ con $b=A^\top a$. Una suma de normales independientes es normal ([cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html)), con varianza $\sum b_j^2=\|A^\top a\|^2=a^\top AA^\top a$; si $b=0$ es la constante $a^\top\mu$. Así cada combinación lineal es normal y $X$ es normal multivariante. Su media es $\mu$ y su matriz de covarianzas es $E\bigl(AZZ^\top A^\top\bigr)=AIA^\top=AA^\top$. Por el teorema espectral, $\Sigma=Q\Lambda Q^\top$ con $Q$ ortogonal y $\Lambda$ diagonal con entradas $\lambda_i\ge0$; con $A=Q\Lambda^{1/2}$ queda $AA^\top=Q\Lambda Q^\top=\Sigma$. $\blacksquare$
+**Demostración · [Teorema 14.3](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-construccion).** Para $a\in\mathbb R^n$, $a^\top X=a^\top\mu+(A^\top a)^\top Z=a^\top\mu+\sum_{j}b_jZ_j$ con $b=A^\top a$. Una suma de normales independientes es normal ([cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html)), con varianza $\sum b_j^2=\|A^\top a\|^2=a^\top AA^\top a$; si $b=0$ es la constante $a^\top\mu$. Así cada combinación lineal es normal y $X$ es normal multivariante. Su media es $\mu$ y su matriz de covarianzas es $E\bigl(AZZ^\top A^\top\bigr)=AIA^\top=AA^\top$. Por el teorema espectral, $\Sigma=Q\Lambda Q^\top$ con $Q$ ortogonal y $\Lambda$ diagonal con entradas $\lambda_i\ge0$; con $A=Q\Lambda^{1/2}$ queda $AA^\top=Q\Lambda Q^\top=\Sigma$.
 
 ∎
 
@@ -63,7 +63,7 @@ $$
 f_X(x)=f_Z\bigl(A^{-1}(x-\mu)\bigr)\,|\det A^{-1}|=\frac{1}{(2\pi)^{n/2}(\det\Sigma)^{1/2}}\exp\Bigl(-\tfrac12(x-\mu)^\top(A^{-1})^\top A^{-1}(x-\mu)\Bigr),
 $$
 
-y $(A^{-1})^\top A^{-1}=(AA^\top)^{-1}=\Sigma^{-1}$. $\blacksquare$
+y $(A^{-1})^\top A^{-1}=(AA^\top)^{-1}=\Sigma^{-1}$.
 
 ∎
 
@@ -95,7 +95,7 @@ La propuso Prasanta Chandra Mahalanobis en 1936. Con $\Sigma=\sigma^2I$ es la di
 
 **Teorema 14.8** (ejes de las elipses). Sea $\Sigma=Q\Lambda Q^\top$ con $Q=(q_1\cdots q_n)$ ortogonal y $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, $\lambda_i>0$. El elipsoide $\{x:\ (x-\mu)^\top\Sigma^{-1}(x-\mu)=c^2\}$ tiene centro $\mu$, ejes en las direcciones de los vectores propios $q_i$ y semiejes $c\sqrt{\lambda_i}$.
 
-**Demostración · [Teorema 14.8](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-elipses).** $\Sigma^{-1}=Q\Lambda^{-1}Q^\top$. Con las coordenadas $y=Q^\top(x-\mu)$, que son las de $x-\mu$ en la base ortonormal $q_1,\dots,q_n$, la forma cuadrática es $(x-\mu)^\top Q\Lambda^{-1}Q^\top(x-\mu)=y^\top\Lambda^{-1}y=\sum_i y_i^2/\lambda_i$. La ecuación $\sum_iy_i^2/\lambda_i=c^2$ es la de un elipsoide centrado en el origen de las coordenadas $y$, con semieje $c\sqrt{\lambda_i}$ sobre el eje $i$, que en las coordenadas originales es la recta $\mu+tq_i$. $\blacksquare$
+**Demostración · [Teorema 14.8](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-elipses).** $\Sigma^{-1}=Q\Lambda^{-1}Q^\top$. Con las coordenadas $y=Q^\top(x-\mu)$, que son las de $x-\mu$ en la base ortonormal $q_1,\dots,q_n$, la forma cuadrática es $(x-\mu)^\top Q\Lambda^{-1}Q^\top(x-\mu)=y^\top\Lambda^{-1}y=\sum_i y_i^2/\lambda_i$. La ecuación $\sum_iy_i^2/\lambda_i=c^2$ es la de un elipsoide centrado en el origen de las coordenadas $y$, con semieje $c\sqrt{\lambda_i}$ sobre el eje $i$, que en las coordenadas originales es la recta $\mu+tq_i$.
 
 ∎
 
@@ -106,7 +106,7 @@ La propuso Prasanta Chandra Mahalanobis en 1936. Con $\Sigma=\sigma^2I$ es la di
 **Demostración · [Proposición 14.9](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-prob-elipse).** Con $Z=A^{-1}(X-\mu)\sim N_2(0,I)$ como en la demostración de la densidad, $d_\Sigma(X,\mu)^2=Z^\top Z=Z_1^2+Z_2^2$. En coordenadas polares,
 
 $$
-P(Z_1^2+Z_2^2\le c^2)=\int_0^{2\pi}\!\!\int_0^c\frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\theta=\Bigl[-e^{-r^2/2}\Bigr]_0^c=1-e^{-c^2/2}.\ \blacksquare
+P(Z_1^2+Z_2^2\le c^2)=\int_0^{2\pi}\!\!\int_0^c\frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\theta=\Bigl[-e^{-r^2/2}\Bigr]_0^c=1-e^{-c^2/2}.
 $$
 
 ∎
@@ -131,7 +131,7 @@ Así la elipse del $50\,\%$ tiene $c=1{,}177$, la del $90\,\%$ $c=2{,}146$ y la 
 
 **Teorema 14.11** (transformaciones lineales). Si $X\sim N_n(\mu,\Sigma)$, $B$ es una matriz $m\times n$ y $b\in\mathbb R^m$, entonces $Y=BX+b\sim N_m(B\mu+b,\ B\Sigma B^\top)$.
 
-**Demostración · [Teorema 14.11](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-lineal).** Para $a\in\mathbb R^m$, $a^\top Y=(B^\top a)^\top X+a^\top b$ es una combinación lineal de las componentes de $X$ más una constante, luego normal. Así $Y$ es normal multivariante. Su media es $BE(X)+b=B\mu+b$ y su matriz de covarianzas es $E\bigl(B(X-\mu)(X-\mu)^\top B^\top\bigr)=B\Sigma B^\top$. Por la [Proposición 14.2](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-generatriz), eso determina su distribución. $\blacksquare$
+**Demostración · [Teorema 14.11](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-lineal).** Para $a\in\mathbb R^m$, $a^\top Y=(B^\top a)^\top X+a^\top b$ es una combinación lineal de las componentes de $X$ más una constante, luego normal. Así $Y$ es normal multivariante. Su media es $BE(X)+b=B\mu+b$ y su matriz de covarianzas es $E\bigl(B(X-\mu)(X-\mu)^\top B^\top\bigr)=B\Sigma B^\top$. Por la [Proposición 14.2](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-generatriz), eso determina su distribución.
 
 ∎
 
@@ -172,7 +172,7 @@ $$
 (x-\mu)^\top\Sigma^{-1}(x-\mu)=(x_{(1)}-\mu_{(1)})^\top\Sigma_{11}^{-1}(x_{(1)}-\mu_{(1)})+(x_{(2)}-\mu_{(2)})^\top\Sigma_{22}^{-1}(x_{(2)}-\mu_{(2)}),
 $$
 
-y la densidad [(14.2)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-densidad) es el producto de la densidad de $N(\mu_{(1)},\Sigma_{11})$ en $x_{(1)}$ por la de $N(\mu_{(2)},\Sigma_{22})$ en $x_{(2)}$. Una densidad conjunta que se factoriza en una función de $x_{(1)}$ por una de $x_{(2)}$ es la de dos bloques independientes ([cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html)). En el caso singular se usa la generatriz: $t^\top\Sigma t=t_{(1)}^\top\Sigma_{11}t_{(1)}+t_{(2)}^\top\Sigma_{22}t_{(2)}$, así que $M_X(t)=M_{X_{(1)}}(t_{(1)})\,M_{X_{(2)}}(t_{(2)})$, que es la generatriz de un par de bloques independientes con esas marginales; por la unicidad, $X$ tiene esa distribución. $\blacksquare$
+y la densidad [(14.2)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-densidad) es el producto de la densidad de $N(\mu_{(1)},\Sigma_{11})$ en $x_{(1)}$ por la de $N(\mu_{(2)},\Sigma_{22})$ en $x_{(2)}$. Una densidad conjunta que se factoriza en una función de $x_{(1)}$ por una de $x_{(2)}$ es la de dos bloques independientes ([cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html)). En el caso singular se usa la generatriz: $t^\top\Sigma t=t_{(1)}^\top\Sigma_{11}t_{(1)}+t_{(2)}^\top\Sigma_{22}t_{(2)}$, así que $M_X(t)=M_{X_{(1)}}(t_{(1)})\,M_{X_{(2)}}(t_{(2)})$, que es la generatriz de un par de bloques independientes con esas marginales; por la unicidad, $X$ tiene esa distribución.
 
 ∎
 
@@ -236,7 +236,7 @@ $$
 f_{X_{(2)}\mid X_{(1)}}(x_{(2)}\mid x_{(1)})=\frac{f_X(x_{(1)},x_{(2)})}{f_{X_{(1)}}(x_{(1)})}=f_W\bigl(x_{(2)}-Bx_{(1)}\bigr),
 $$
 
-la densidad de $W+Bx_{(1)}\sim N_q\bigl(\mu_{(2)}+B(x_{(1)}-\mu_{(1)}),\ \Sigma_{22\cdot1}\bigr)$, que es [(14.4)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-condicional). (Si $\Sigma_{22\cdot1}$ es singular se razona igual con distribuciones en vez de densidades.) $\blacksquare$
+la densidad de $W+Bx_{(1)}\sim N_q\bigl(\mu_{(2)}+B(x_{(1)}-\mu_{(1)}),\ \Sigma_{22\cdot1}\bigr)$, que es [(14.4)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-condicional). (Si $\Sigma_{22\cdot1}$ es singular se razona igual con distribuciones en vez de densidades.)
 
 ∎
 
@@ -375,7 +375,7 @@ $$
 \Sigma_{11\cdot2}=\begin{pmatrix}1&\rho_{12}\\\rho_{12}&1\end{pmatrix}-\begin{pmatrix}\rho_{13}\\\rho_{23}\end{pmatrix}\begin{pmatrix}\rho_{13}&\rho_{23}\end{pmatrix}=\begin{pmatrix}1-\rho_{13}^2&\rho_{12}-\rho_{13}\rho_{23}\\\rho_{12}-\rho_{13}\rho_{23}&1-\rho_{23}^2\end{pmatrix}.
 $$
 
-La definición da [(14.6)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-parcial3). $\blacksquare$
+La definición da [(14.6)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-parcial3).
 
 ∎
 
@@ -423,7 +423,7 @@ $$
 \rho\bigl(X_1,a^\top X_{(2)}\bigr)=\frac{\langle a,a^*\rangle}{\sqrt{\sigma_{11}}\sqrt{\langle a,a\rangle}}\le\frac{\sqrt{\langle a^*,a^*\rangle}}{\sqrt{\sigma_{11}}},
 $$
 
-con igualdad si y solo si $a$ es un múltiplo positivo de $a^*$. Como $\langle a^*,a^*\rangle=\sigma_{12}\Sigma_{22}^{-1}\Sigma_{22}\Sigma_{22}^{-1}\sigma_{12}^\top=\sigma_{12}\Sigma_{22}^{-1}\sigma_{12}^\top$, sale [(14.7)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-R2), y la segunda igualdad es la definición de $\sigma_{11\cdot2}$. Por el [Teorema 14.17](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-condicional), con los bloques en el orden $(X_{(2)},X_1)$, $E(X_1\mid X_{(2)})=\mu_1+\sigma_{12}\Sigma_{22}^{-1}(X_{(2)}-\mu_{(2)})=\mu_1+a^{*\top}(X_{(2)}-\mu_{(2)})$. $\blacksquare$
+con igualdad si y solo si $a$ es un múltiplo positivo de $a^*$. Como $\langle a^*,a^*\rangle=\sigma_{12}\Sigma_{22}^{-1}\Sigma_{22}\Sigma_{22}^{-1}\sigma_{12}^\top=\sigma_{12}\Sigma_{22}^{-1}\sigma_{12}^\top$, sale [(14.7)](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#eq:prob14-R2), y la segunda igualdad es la definición de $\sigma_{11\cdot2}$. Por el [Teorema 14.17](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html#prob14-condicional), con los bloques en el orden $(X_{(2)},X_1)$, $E(X_1\mid X_{(2)})=\mu_1+\sigma_{12}\Sigma_{22}^{-1}(X_{(2)}-\mu_{(2)})=\mu_1+a^{*\top}(X_{(2)}-\mu_{(2)})$.
 
 ∎
 

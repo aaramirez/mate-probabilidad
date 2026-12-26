@@ -27,7 +27,7 @@ $$
 p_Y(y)=P(g(X)=y)=\sum_{x\,:\,g(x)=y}p_X(x).\tag{11.1}
 $$
 
-**Demostración · [Proposición 11.1](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-discreto).** $X$ toma valores en un conjunto numerable $C$ con $P(X\in C)=1$, así que $g(X)$ toma valores en el conjunto numerable $g(C)$. El suceso $\{g(X)=y\}$ es la unión disjunta de los sucesos $\{X=x\}$ con $x\in C$ y $g(x)=y$, y la aditividad numerable da [(11.1)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-preimagen). $\blacksquare$
+**Demostración · [Proposición 11.1](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-discreto).** $X$ toma valores en un conjunto numerable $C$ con $P(X\in C)=1$, así que $g(X)$ toma valores en el conjunto numerable $g(C)$. El suceso $\{g(X)=y\}$ es la unión disjunta de los sucesos $\{X=x\}$ con $x\in C$ y $g(x)=y$, y la aditividad numerable da [(11.1)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-preimagen).
 
 ∎
 
@@ -83,7 +83,7 @@ $$
 P(Y\in B)=P\bigl(X\in h(B)\bigr)=\int_{h(B)}f_X(x)\,dx=\int_Bf_X\bigl(h(y)\bigr)\,|J_h(y)|\,dy,
 $$
 
-donde la última igualdad es el teorema del cambio de variables para integrales de funciones no negativas, aplicado al difeomorfismo $h:V\to U$. Si $B$ es un boreliano cualquiera de $\mathbb R^n$, $P(Y\in B)=P(Y\in B\cap V)$, porque $P(Y\in V)=1$. Así, la función de [(11.3)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-jacobiano) es no negativa, medible, y su integral sobre cada boreliano $B$ es $P(Y\in B)$: es una densidad de $Y$. $\blacksquare$
+donde la última igualdad es el teorema del cambio de variables para integrales de funciones no negativas, aplicado al difeomorfismo $h:V\to U$. Si $B$ es un boreliano cualquiera de $\mathbb R^n$, $P(Y\in B)=P(Y\in B\cap V)$, porque $P(Y\in V)=1$. Así, la función de [(11.3)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-jacobiano) es no negativa, medible, y su integral sobre cada boreliano $B$ es $P(Y\in B)$: es una densidad de $Y$.
 
 ∎
 
@@ -127,7 +127,7 @@ $$
 f_Y(y)=\sum_{i=1}^{k}f_X\bigl(h_i(y)\bigr)\,|J_{h_i}(y)|\,\mathbf 1_{V_i}(y).
 $$
 
-**Demostración · [Corolario 11.8](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-trozos).** Para un boreliano $B$, $P(Y\in B)=\sum_iP(Y\in B,\ X\in U_i)=\sum_iP\bigl(X\in h_i(B\cap V_i)\bigr)$, porque los $U_i$ son disjuntos y cubren a $X$ con probabilidad uno. Cada término es $\int_{B}f_X(h_i(y))|J_{h_i}(y)|\mathbf 1_{V_i}(y)\,dy$ por la demostración del [Teorema 11.5](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-jacobiano), y se suman las integrales. $\blacksquare$
+**Demostración · [Corolario 11.8](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-trozos).** Para un boreliano $B$, $P(Y\in B)=\sum_iP(Y\in B,\ X\in U_i)=\sum_iP\bigl(X\in h_i(B\cap V_i)\bigr)$, porque los $U_i$ son disjuntos y cubren a $X$ con probabilidad uno. Cada término es $\int_{B}f_X(h_i(y))|J_{h_i}(y)|\mathbf 1_{V_i}(y)\,dy$ por la demostración del [Teorema 11.5](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-jacobiano), y se suman las integrales.
 
 ∎
 
@@ -166,7 +166,7 @@ $$
 
 Si además son idénticamente distribuidas, con densidad $f$ y distribución $F$, el máximo y el mínimo tienen densidades $f_M=nF^{n-1}f$ y $f_m=n(1-F)^{n-1}f$.
 
-**Demostración · [Proposición 11.11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-max-min).** $\{M\le x\}=\bigcap_i\{X_i\le x\}$, y por la independencia $P(M\le x)=\prod_iP(X_i\le x)$. Del mismo modo, $\{m>x\}=\bigcap_i\{X_i>x\}$, así que $P(m>x)=\prod_i(1-F_i(x))$. En el caso iid, $F_M=F^n$ y $F_m=1-(1-F)^n$ son derivables donde $F$ lo es, con las derivadas del enunciado; como $F^n$ es absolutamente continua cuando $F$ lo es, esas derivadas son densidades. $\blacksquare$
+**Demostración · [Proposición 11.11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-max-min).** $\{M\le x\}=\bigcap_i\{X_i\le x\}$, y por la independencia $P(M\le x)=\prod_iP(X_i\le x)$. Del mismo modo, $\{m>x\}=\bigcap_i\{X_i>x\}$, así que $P(m>x)=\prod_i(1-F_i(x))$. En el caso iid, $F_M=F^n$ y $F_m=1-(1-F)^n$ son derivables donde $F$ lo es, con las derivadas del enunciado; como $F^n$ es absolutamente continua cuando $F$ lo es, esas derivadas son densidades.
 
 ∎
 
@@ -198,7 +198,7 @@ $$
 f_Z(z)=\int_{-\infty}^{\infty}|y|\,f_X(zy)\,f_Y(y)\,dy.\tag{11.5}
 $$
 
-**Demostración · [Proposición 11.15](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-cociente).** Sea $U=\{(x,y):y\ne0\}$, con $P((X,Y)\in U)=1$, y $g(x,y)=(x/y,\,y)$, una biyección de $U$ en sí mismo con inversa $h(z,w)=(zw,\,w)$, de clase $C^1$ y jacobiano $\det\begin{pmatrix}w&z\\0&1\end{pmatrix}=w\ne0$. Por el [Teorema 11.5](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-jacobiano) y la independencia, $(Z,W)$ tiene densidad $f_X(zw)f_Y(w)|w|$. La densidad marginal de $Z$ se obtiene integrando en $w$ ([cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html)), y es [(11.5)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-cociente). $\blacksquare$
+**Demostración · [Proposición 11.15](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-cociente).** Sea $U=\{(x,y):y\ne0\}$, con $P((X,Y)\in U)=1$, y $g(x,y)=(x/y,\,y)$, una biyección de $U$ en sí mismo con inversa $h(z,w)=(zw,\,w)$, de clase $C^1$ y jacobiano $\det\begin{pmatrix}w&z\\0&1\end{pmatrix}=w\ne0$. Por el [Teorema 11.5](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-jacobiano) y la independencia, $(Z,W)$ tiene densidad $f_X(zw)f_Y(w)|w|$. La densidad marginal de $Z$ se obtiene integrando en $w$ ([cap. 10](https://aaramirez.github.io/mate-probabilidad/10-vectores-aleatorios.html)), y es [(11.5)](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#eq:prob11-cociente).
 
 ∎
 
@@ -248,7 +248,7 @@ $$
 P(X+Y\le z)=\int\!\!\int_{-\infty}^{z}f_X(u-y)\,du\,dP_Y(y)=\int_{-\infty}^{z}E\bigl(f_X(u-Y)\bigr)\,du.
 $$
 
-Una función cuya integral hasta $z$ es la función de distribución, para todo $z$, es una densidad. Si $Y$ tiene densidad $f_Y$, $E(f_X(u-Y))=\int f_X(u-y)f_Y(y)\,dy=(f_X*f_Y)(u)$. $\blacksquare$
+Una función cuya integral hasta $z$ es la función de distribución, para todo $z$, es una densidad. Si $Y$ tiene densidad $f_Y$, $E(f_X(u-Y))=\int f_X(u-y)f_Y(y)\,dy=(f_X*f_Y)(u)$.
 
 ∎
 
@@ -294,7 +294,7 @@ $$
 
 y $M_{X+Y}(t)=M_X(t)M_Y(t)$ para todo $t$ en que las dos generatrices de momentos son finitas. Si $X,Y\ge0$, lo mismo vale para la **transformada de Laplace** (*Laplace transform*) $\mathcal L_X(s)=E(e^{-sX})$, $s\ge0$.
 
-**Demostración · [Proposición 11.23](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-producto-transformadas).** Para funciones medibles $u$ y $v$, las variables $u(X)$ y $v(Y)$ son independientes, porque $\{u(X)\in A\}=\{X\in u^{-1}(A)\}$ y lo mismo para $v$. Si son integrables, $E\bigl(u(X)v(Y)\bigr)=E(u(X))\,E(v(Y))$: es el teorema de la esperanza del producto, que el [cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html) demuestra en general. Con densidades basta Fubini: $\iint u(x)v(y)f_X(x)f_Y(y)\,dx\,dy=\int u f_X\cdot\int vf_Y$. Se aplica con $u(x)=e^{tx}$, $v(y)=e^{ty}$ para $M$; con $s^x$ y $s^y$ para $G$; con $e^{-sx}$ y $e^{-sy}$ para $\mathcal L$; y con $\cos$ y $\operatorname{sen}$ por separado para $\varphi$, porque $e^{it(x+y)}=e^{itx}e^{ity}$ y la esperanza de una variable compleja acotada es la de su parte real más $i$ por la de su parte imaginaria. $\blacksquare$
+**Demostración · [Proposición 11.23](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-producto-transformadas).** Para funciones medibles $u$ y $v$, las variables $u(X)$ y $v(Y)$ son independientes, porque $\{u(X)\in A\}=\{X\in u^{-1}(A)\}$ y lo mismo para $v$. Si son integrables, $E\bigl(u(X)v(Y)\bigr)=E(u(X))\,E(v(Y))$: es el teorema de la esperanza del producto, que el [cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html) demuestra en general. Con densidades basta Fubini: $\iint u(x)v(y)f_X(x)f_Y(y)\,dx\,dy=\int u f_X\cdot\int vf_Y$. Se aplica con $u(x)=e^{tx}$, $v(y)=e^{ty}$ para $M$; con $s^x$ y $s^y$ para $G$; con $e^{-sx}$ y $e^{-sy}$ para $\mathcal L$; y con $\cos$ y $\operatorname{sen}$ por separado para $\varphi$, porque $e^{it(x+y)}=e^{itx}e^{ity}$ y la esperanza de una variable compleja acotada es la de su parte real más $i$ por la de su parte imaginaria.
 
 ∎
 
@@ -418,13 +418,13 @@ $$
 E(e^{tS})=\sum_{n\ge0}E\bigl(e^{t(X_1+\dots+X_n)}\mathbf 1_{\{N=n\}}\bigr)=\sum_{n\ge0}P(N=n)\,M_X(t)^n=G_N\bigl(M_X(t)\bigr),
 $$
 
-usando la independencia de $N$ y las $X_i$ y la [Proposición 11.23](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-producto-transformadas). Con $G_N(u)=e^{\lambda(u-1)}$ sale la fórmula de la Poisson compuesta. $\blacksquare$
+usando la independencia de $N$ y las $X_i$ y la [Proposición 11.23](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-producto-transformadas). Con $G_N(u)=e^{\lambda(u-1)}$ sale la fórmula de la Poisson compuesta.
 
 ∎
 
 **Corolario 11.28** (media y varianza de la Poisson compuesta). Si $N\sim\text{Poi}(\lambda)$ y $M_X$ es finita cerca de cero, con $\mu=E(X)$, entonces $E(S)=\lambda\mu$ y $\operatorname{Var}(S)=\lambda E(X^2)$.
 
-**Demostración · [Corolario 11.28](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-media-var-compuesta).** Sea $K(t)=\ln M_S(t)=\lambda(M_X(t)-1)$. Como $K'=M_S'/M_S$ y $K''=M_S''/M_S-(M_S'/M_S)^2$, en $t=0$ queda $K'(0)=E(S)$ y $K''(0)=E(S^2)-E(S)^2=\operatorname{Var}(S)$. Y derivando $\lambda(M_X(t)-1)$, $K'(0)=\lambda M_X'(0)=\lambda\mu$ y $K''(0)=\lambda M_X''(0)=\lambda E(X^2)$. $\blacksquare$
+**Demostración · [Corolario 11.28](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html#prob11-media-var-compuesta).** Sea $K(t)=\ln M_S(t)=\lambda(M_X(t)-1)$. Como $K'=M_S'/M_S$ y $K''=M_S''/M_S-(M_S'/M_S)^2$, en $t=0$ queda $K'(0)=E(S)$ y $K''(0)=E(S^2)-E(S)^2=\operatorname{Var}(S)$. Y derivando $\lambda(M_X(t)-1)$, $K'(0)=\lambda M_X'(0)=\lambda\mu$ y $K''(0)=\lambda M_X''(0)=\lambda E(X^2)$.
 
 ∎
 

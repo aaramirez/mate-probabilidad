@@ -41,7 +41,7 @@ $$
 P(A)=\sum_{\omega\in A}p_\omega=\sum_{i}\sum_{\omega\in A_i}p_\omega=\sum_iP(A_i).
 $$
 
-Los tres axiomas se cumplen. $\blacksquare$
+Los tres axiomas se cumplen.
 
 ∎
 
@@ -81,7 +81,7 @@ La herramienta de base es la **regla del producto** (*rule of product*): si un r
 
 (d) sin orden y con reemplazo (**combinaciones con repetición**, *multisets*): $\dbinom{n+k-1}{k}$.
 
-**Demostración · [Proposición 3.6](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-extracciones).** (a) y (b) son la regla del producto: $n$ opciones en cada etapa, o $n,n-1,\dots,n-k+1$ si los objetos no vuelven. (c) Cada subconjunto de $k$ objetos se puede ordenar de $k!$ maneras, y cada lista sin repeticiones sale de exactamente un subconjunto; luego $(n)_k=k!\binom nk$. (d) Un multiconjunto de tamaño $k$ queda determinado por cuántas veces se elige cada objeto, y eso se codifica como una fila de $k$ estrellas y $n-1$ barras que separan los objetos: elegir las posiciones de las $k$ estrellas entre $n+k-1$ lugares da $\binom{n+k-1}k$. $\blacksquare$
+**Demostración · [Proposición 3.6](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-extracciones).** (a) y (b) son la regla del producto: $n$ opciones en cada etapa, o $n,n-1,\dots,n-k+1$ si los objetos no vuelven. (c) Cada subconjunto de $k$ objetos se puede ordenar de $k!$ maneras, y cada lista sin repeticiones sale de exactamente un subconjunto; luego $(n)_k=k!\binom nk$. (d) Un multiconjunto de tamaño $k$ queda determinado por cuántas veces se elige cada objeto, y eso se codifica como una fila de $k$ estrellas y $n-1$ barras que separan los objetos: elegir las posiciones de las $k$ estrellas entre $n+k-1$ lugares da $\binom{n+k-1}k$.
 
 ∎
 
@@ -99,7 +99,7 @@ Sin reemplazo, da lo mismo contar con orden o sin orden, siempre que se cuente i
 
 **Proposición 3.7** (el orden no cambia la probabilidad). Sea $A$ un suceso de una extracción de $k$ objetos sin reemplazo que solo depende de **qué** objetos salieron. Su probabilidad es la misma en el espacio de las $(n)_k$ listas equiprobables que en el de los $\binom nk$ subconjuntos equiprobables.
 
-**Demostración · [Proposición 3.7](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-orden).** Cada subconjunto corresponde a exactamente $k!$ listas, y si el subconjunto está en $A$ también lo están sus $k!$ listas. Así, $|A_{\text{listas}}|=k!\,|A_{\text{subconj}}|$ y $(n)_k=k!\binom nk$, y los cocientes de [(3.2)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-laplace) coinciden. $\blacksquare$
+**Demostración · [Proposición 3.7](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-orden).** Cada subconjunto corresponde a exactamente $k!$ listas, y si el subconjunto está en $A$ también lo están sus $k!$ listas. Así, $|A_{\text{listas}}|=k!\,|A_{\text{subconj}}|$ y $(n)_k=k!\binom nk$, y los cocientes de [(3.2)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-laplace) coinciden.
 
 ∎
 
@@ -117,7 +117,7 @@ $$
 
 Estas probabilidades suman $1$.
 
-**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-hiper).** Por la regla del producto, un subconjunto con exactamente $j$ marcados se arma eligiendo $j$ de los $K$ marcados y $n-j$ de los $N-K$ sin marcar: hay $\binom Kj\binom{N-K}{n-j}$. La regla de Laplace da [(3.3)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-hiper). Los sucesos $\{X=j\}$ son disjuntos y cubren $\Omega$, porque cada muestra tiene algún número de marcados; por la aditividad, sus probabilidades suman $P(\Omega)=1$. Leído al revés, esto demuestra la **identidad de Vandermonde** (*Vandermonde's identity*) $\sum_j\binom Kj\binom{N-K}{n-j}=\binom Nn$. $\blacksquare$
+**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-hiper).** Por la regla del producto, un subconjunto con exactamente $j$ marcados se arma eligiendo $j$ de los $K$ marcados y $n-j$ de los $N-K$ sin marcar: hay $\binom Kj\binom{N-K}{n-j}$. La regla de Laplace da [(3.3)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-hiper). Los sucesos $\{X=j\}$ son disjuntos y cubren $\Omega$, porque cada muestra tiene algún número de marcados; por la aditividad, sus probabilidades suman $P(\Omega)=1$. Leído al revés, esto demuestra la **identidad de Vandermonde** (*Vandermonde's identity*) $\sum_j\binom Kj\binom{N-K}{n-j}=\binom Nn$.
 
 ∎
 
@@ -135,7 +135,7 @@ $$
 P(X=j)=\binom nj p^j(1-p)^{n-j},\qquad p=\frac{K}{N},\quad j=0,1,\dots,n.\tag{3.4}
 $$
 
-**Demostración · [Teorema 3.10](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-binom).** Una lista con exactamente $j$ marcados se arma eligiendo las $j$ posiciones de los marcados, de $\binom nj$ maneras, después un objeto marcado para cada una de esas posiciones, de $K^j$ maneras, y uno sin marcar para cada una de las otras, de $(N-K)^{n-j}$ maneras. Al dividir entre $N^n$ queda $\binom nj(K/N)^j\bigl((N-K)/N\bigr)^{n-j}$. $\blacksquare$
+**Demostración · [Teorema 3.10](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-binom).** Una lista con exactamente $j$ marcados se arma eligiendo las $j$ posiciones de los marcados, de $\binom nj$ maneras, después un objeto marcado para cada una de esas posiciones, de $K^j$ maneras, y uno sin marcar para cada una de las otras, de $(N-K)^{n-j}$ maneras. Al dividir entre $N^n$ queda $\binom nj(K/N)^j\bigl((N-K)/N\bigr)^{n-j}$.
 
 ∎
 
@@ -158,7 +158,7 @@ $$
 =\binom nj\prod_{i=0}^{j-1}\frac{K-i}{N-i}\cdot\prod_{i=0}^{n-j-1}\frac{N-K-i}{N-j-i},
 $$
 
-donde el denominador $(N)_n=N(N-1)\cdots(N-n+1)$ se repartió entre los dos productos. Para $i$ fijo, $\frac{K_N-i}{N-i}=\frac{K_N/N-i/N}{1-i/N}\to p$ y $\frac{N-K_N-i}{N-j-i}\to1-p$. Hay $j$ factores del primer tipo y $n-j$ del segundo, un número fijo, así que el producto converge a $p^j(1-p)^{n-j}$. $\blacksquare$
+donde el denominador $(N)_n=N(N-1)\cdots(N-n+1)$ se repartió entre los dos productos. Para $i$ fijo, $\frac{K_N-i}{N-i}=\frac{K_N/N-i/N}{1-i/N}\to p$ y $\frac{N-K_N-i}{N-j-i}\to1-p$. Hay $j$ factores del primer tipo y $n-j$ del segundo, un número fijo, así que el producto converge a $p^j(1-p)^{n-j}$.
 
 ∎
 
@@ -235,7 +235,7 @@ $$
 P(N_1=n_1,\dots,N_r=n_r)=\frac{n!}{n_1!\,n_2!\cdots n_r!}\,p_1^{n_1}p_2^{n_2}\cdots p_r^{n_r}.\tag{3.5}
 $$
 
-**Demostración · [Teorema 3.12](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-multinomial).** Los pesos son no negativos y suman $\sum_\omega\prod_ip_{\omega_i}=(p_1+\dots+p_r)^n=1$, al desarrollar el producto de $n$ factores iguales; por la [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-pesos), definen una probabilidad. Todas las listas con $n_i$ resultados $i$ para cada $i$ tienen el mismo peso, $\prod_ip_i^{n_i}$, porque el producto no depende del orden. Cuántas son: hay que elegir las $n_1$ posiciones del resultado $1$, de $\binom n{n_1}$ maneras, después las $n_2$ del resultado $2$ entre las $n-n_1$ que quedan, y así sucesivamente; el producto de los combinatorios se simplifica en el **coeficiente multinomial** (*multinomial coefficient*) $\frac{n!}{n_1!\cdots n_r!}$. La aditividad suma los pesos iguales. $\blacksquare$
+**Demostración · [Teorema 3.12](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-multinomial).** Los pesos son no negativos y suman $\sum_\omega\prod_ip_{\omega_i}=(p_1+\dots+p_r)^n=1$, al desarrollar el producto de $n$ factores iguales; por la [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-pesos), definen una probabilidad. Todas las listas con $n_i$ resultados $i$ para cada $i$ tienen el mismo peso, $\prod_ip_i^{n_i}$, porque el producto no depende del orden. Cuántas son: hay que elegir las $n_1$ posiciones del resultado $1$, de $\binom n{n_1}$ maneras, después las $n_2$ del resultado $2$ entre las $n-n_1$ que quedan, y así sucesivamente; el producto de los combinatorios se simplifica en el **coeficiente multinomial** (*multinomial coefficient*) $\frac{n!}{n_1!\cdots n_r!}$. La aditividad suma los pesos iguales.
 
 ∎
 
@@ -263,7 +263,7 @@ La [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-
 
 **Proposición 3.14** (no hay probabilidad uniforme en los naturales). Si $\Omega$ es infinito numerable, ninguna probabilidad sobre $\mathcal P(\Omega)$ da el mismo peso a todos los puntos.
 
-**Demostración · [Proposición 3.14](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-no-uniforme).** Si $p_\omega=c$ para todo $\omega$, la [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-pesos) da $1=\sum_{\omega\in\Omega}c$. Si $c=0$, la suma vale $0$; si $c>0$, la serie de infinitos términos iguales a $c$ diverge. Ninguno de los dos casos da $1$. $\blacksquare$
+**Demostración · [Proposición 3.14](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-no-uniforme).** Si $p_\omega=c$ para todo $\omega$, la [Proposición 3.2](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#prob03-pesos) da $1=\sum_{\omega\in\Omega}c$. Si $c=0$, la suma vale $0$; si $c>0$, la serie de infinitos términos iguales a $c$ diverge. Ninguno de los dos casos da $1$.
 
 ∎
 
@@ -337,7 +337,7 @@ $$
 \int_0^{\pi/2}\frac\ell2\operatorname{sen}\theta\,d\theta=\frac\ell2\Bigl[-\cos\theta\Bigr]_0^{\pi/2}=\frac\ell2,
 $$
 
-y el área del rectángulo es $\frac d2\cdot\frac\pi2=\frac{\pi d}4$. Por [(3.7)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-geom), $P(\text{cruza})=\frac{\ell/2}{\pi d/4}=\frac{2\ell}{\pi d}$. $\blacksquare$
+y el área del rectángulo es $\frac d2\cdot\frac\pi2=\frac{\pi d}4$. Por [(3.7)](https://aaramirez.github.io/mate-probabilidad/03-espacios-probabilizados.html#eq:prob03-geom), $P(\text{cruza})=\frac{\ell/2}{\pi d/4}=\frac{2\ell}{\pi d}$.
 
 ∎
 
@@ -369,7 +369,7 @@ En su *Calcul des probabilités* de 1889, Joseph Bertrand propuso un problema de
 
 (b) La distancia $\rho$ es uniforme en $[0,r]$, y $\rho<r/2$ tiene probabilidad $1/2$.
 
-(c) El punto medio cae en el disco de radio $r/2$, de área $\pi r^2/4$, con probabilidad $\frac{\pi r^2/4}{\pi r^2}=1/4$. $\blacksquare$
+(c) El punto medio cae en el disco de radio $r/2$, de área $\pi r^2/4$, con probabilidad $\frac{\pi r^2/4}{\pi r^2}=1/4$.
 
 ∎
 

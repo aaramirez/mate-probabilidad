@@ -41,7 +41,7 @@ $$
 
 **Paso 3: integrables.** Por el paso 2 aplicado a $|X|$ y $|Y|$, $E|XY|=E|X|\,E|Y|<\infty$: $XY$ es integrable. Escribe $X=X^+-X^-$ e $Y=Y^+-Y^-$; cada parte de $X$ es función de $X$ y cada parte de $Y$ es función de $Y$, así que el paso 2 se aplica a los cuatro productos, y la linealidad da $E(XY)=E(X^+-X^-)\,E(Y^+-Y^-)$.
 
-Para la consecuencia, $g(X)$ y $h(Y)$ son independientes, porque $\{g(X)\in C\}=\{X\in g^{-1}(C)\}$, y se aplica lo anterior. $\blacksquare$
+Para la consecuencia, $g(X)$ y $h(Y)$ son independientes, porque $\{g(X)\in C\}=\{X\in g^{-1}(C)\}$, y se aplica lo anterior.
 
 ∎
 
@@ -73,7 +73,7 @@ La esperanza existe porque $|XY|\le\tfrac12(X^2+Y^2)$, y la segunda forma sale d
 
 (c) es bilineal: $\operatorname{Cov}\bigl(\sum_ia_iX_i,\;\sum_jb_jY_j\bigr)=\sum_{i,j}a_ib_j\operatorname{Cov}(X_i,Y_j)$.
 
-**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-cov-prop).** (a) Es la definición. (b) $(aX+b)-E(aX+b)=a(X-\mu_X)$ y lo mismo para $Y$; se saca $ac$ de la esperanza. (c) $\sum_ia_iX_i-E(\cdot)=\sum_ia_i(X_i-\mu_i)$; el producto de dos sumas es la suma doble de los productos, y la esperanza es lineal. $\blacksquare$
+**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-cov-prop).** (a) Es la definición. (b) $(aX+b)-E(aX+b)=a(X-\mu_X)$ y lo mismo para $Y$; se saca $ac$ de la esperanza. (c) $\sum_ia_iX_i-E(\cdot)=\sum_ia_i(X_i-\mu_i)$; el producto de dos sumas es la suma doble de los productos, y la esperanza es lineal.
 
 ∎
 
@@ -85,7 +85,7 @@ $$
 
 En particular, si las $X_i$ son no correlacionadas dos a dos (por ejemplo, independientes), la varianza de la suma es la suma de las varianzas.
 
-**Demostración · [Corolario 12.4](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-var-suma).** Por (a) y (c), $\operatorname{Var}(\sum_iX_i)=\operatorname{Cov}(\sum_iX_i,\sum_jX_j)=\sum_{i,j}\operatorname{Cov}(X_i,X_j)$. Los términos con $i=j$ son las varianzas, y cada par $i\ne j$ aparece dos veces, como $(i,j)$ y como $(j,i)$. $\blacksquare$
+**Demostración · [Corolario 12.4](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-var-suma).** Por (a) y (c), $\operatorname{Var}(\sum_iX_i)=\operatorname{Cov}(\sum_iX_i,\sum_jX_j)=\sum_{i,j}\operatorname{Cov}(X_i,X_j)$. Los términos con $i=j$ son las varianzas, y cada par $i\ne j$ aparece dos veces, como $(i,j)$ y como $(j,i)$.
 
 ∎
 
@@ -117,7 +117,7 @@ Para un vector $X=(X_1,\dots,X_n)^\top$ con segundos momentos finitos, todas las
 
 **Proposición 12.8** (la matriz de covarianzas es semidefinida positiva). $\Sigma$ es simétrica y, para todo $a\in\mathbb R^n$, $\operatorname{Var}(a^\top X)=a^\top\Sigma a\ge0$. Para una matriz $A$ de $m\times n$, $Y=AX+b$ tiene media $A\mu+b$ y matriz de covarianzas $A\Sigma A^\top$.
 
-**Demostración · [Proposición 12.8](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-sigma).** La simetría es la de la covarianza. $a^\top X-a^\top\mu=a^\top(X-\mu)$, así que $\operatorname{Var}(a^\top X)=E\bigl(a^\top(X-\mu)(X-\mu)^\top a\bigr)=a^\top\Sigma a$, y una varianza no es negativa. Para $Y$, $Y-E(Y)=A(X-\mu)$ y $E\bigl(A(X-\mu)(X-\mu)^\top A^\top\bigr)=A\Sigma A^\top$, por la linealidad de la esperanza aplicada entrada por entrada. $\blacksquare$
+**Demostración · [Proposición 12.8](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-sigma).** La simetría es la de la covarianza. $a^\top X-a^\top\mu=a^\top(X-\mu)$, así que $\operatorname{Var}(a^\top X)=E\bigl(a^\top(X-\mu)(X-\mu)^\top a\bigr)=a^\top\Sigma a$, y una varianza no es negativa. Para $Y$, $Y-E(Y)=A(X-\mu)$ y $E\bigl(A(X-\mu)(X-\mu)^\top A^\top\bigr)=A\Sigma A^\top$, por la linealidad de la esperanza aplicada entrada por entrada.
 
 ∎
 
@@ -151,7 +151,7 @@ $$
 0\le q(t)=E\bigl((Y-tX)^2\bigr)=E(Y^2)-2t\,E(XY)+t^2E(X^2).
 $$
 
-Un polinomio cuadrático con coeficiente principal positivo que no toma valores negativos tiene discriminante no positivo: $4E(XY)^2-4E(X^2)E(Y^2)\le0$, que es [(12.4)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-cs). Hay igualdad si y solo si el discriminante es cero, es decir, si $q$ tiene una raíz $t_0$: $E\bigl((Y-t_0X)^2\bigr)=0$, que equivale a $Y=t_0X$ con probabilidad uno. Recíprocamente, si $aX+bY=0$ con $b\ne0$, entonces $Y=-(a/b)X$ y $q(-a/b)=0$; si $b=0$, entonces $a\ne0$, $X=0$ y estamos en el primer caso. $\blacksquare$
+Un polinomio cuadrático con coeficiente principal positivo que no toma valores negativos tiene discriminante no positivo: $4E(XY)^2-4E(X^2)E(Y^2)\le0$, que es [(12.4)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-cs). Hay igualdad si y solo si el discriminante es cero, es decir, si $q$ tiene una raíz $t_0$: $E\bigl((Y-t_0X)^2\bigr)=0$, que equivale a $Y=t_0X$ con probabilidad uno. Recíprocamente, si $aX+bY=0$ con $b\ne0$, entonces $Y=-(a/b)X$ y $q(-a/b)=0$; si $b=0$, entonces $a\ne0$, $X=0$ y estamos en el primer caso.
 
 ∎
 
@@ -159,7 +159,7 @@ Un polinomio cuadrático con coeficiente principal positivo que no toma valores 
 
 **Corolario 12.11** (la correlación está entre −1 y 1). $|\rho_{XY}|\le1$, y $|\rho_{XY}|=1$ si y solo si $Y=a+bX$ con probabilidad uno para algunas constantes $a$ y $b\ne0$, con $b$ del signo de $\rho$.
 
-**Demostración · [Corolario 12.11](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-rho-cota).** Aplica el teorema a $X-\mu_X$ e $Y-\mu_Y$: $\operatorname{Cov}(X,Y)^2\le\operatorname{Var}(X)\operatorname{Var}(Y)$, que es $\rho^2\le1$. La igualdad ocurre si y solo si $Y-\mu_Y=t_0(X-\mu_X)$ con probabilidad uno (el caso $X-\mu_X=0$ queda excluido porque $\operatorname{Var}(X)>0$), es decir, $Y=a+bX$ con $b=t_0$ y $a=\mu_Y-t_0\mu_X$. Entonces $\operatorname{Cov}(X,Y)=b\operatorname{Var}(X)$ tiene el signo de $b$, y $b\ne0$ porque $\operatorname{Var}(Y)>0$. $\blacksquare$
+**Demostración · [Corolario 12.11](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-rho-cota).** Aplica el teorema a $X-\mu_X$ e $Y-\mu_Y$: $\operatorname{Cov}(X,Y)^2\le\operatorname{Var}(X)\operatorname{Var}(Y)$, que es $\rho^2\le1$. La igualdad ocurre si y solo si $Y-\mu_Y=t_0(X-\mu_X)$ con probabilidad uno (el caso $X-\mu_X=0$ queda excluido porque $\operatorname{Var}(X)>0$), es decir, $Y=a+bX$ con $b=t_0$ y $a=\mu_Y-t_0\mu_X$. Entonces $\operatorname{Cov}(X,Y)=b\operatorname{Var}(X)$ tiene el signo de $b$, y $b\ne0$ porque $\operatorname{Var}(Y)>0$.
 
 ∎
 
@@ -241,7 +241,7 @@ donde el cambio del orden de las sumas está permitido porque la serie doble con
 
 **Caso con densidad.** Igual, con integrales y Fubini: $\int h(x)\Bigl(\int y\frac{f_{X,Y}(x,y)}{f_X(x)}dy\Bigr)f_X(x)\,dx=\iint h(x)\,y\,f_{X,Y}(x,y)\,dy\,dx$.
 
-Con $h=1$ sale $E(m(X))=E(Y)$. $\blacksquare$
+Con $h=1$ sale $E(m(X))=E(Y)$.
 
 ∎
 
@@ -249,7 +249,7 @@ La igualdad [(12.5)](https://aaramirez.github.io/mate-probabilidad/12-momentos-d
 
 **Corolario 12.17** (media de una suma aleatoria). Si $N$ toma valores en $\{0,1,2,\dots\}$ y es independiente de las $X_i$ iid integrables con media $\mu$, la suma $S=X_1+\dots+X_N$ tiene $E(S)=E(N)\,\mu$.
 
-**Demostración · [Corolario 12.17](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-wald).** Dado $N=n$, $S$ es la suma de $n$ variables independientes de $N$, así que $E(S\mid N=n)=n\mu$ y $E(S\mid N)=N\mu$. La ley de la esperanza total da $E(S)=E(N\mu)=\mu E(N)$. (Para aplicarla con $S$ integrable, se hace primero con $|X_i|$, que da $E\sum_{i\le N}|X_i|=E(N)E|X_1|$, finito si $E(N)<\infty$.) $\blacksquare$
+**Demostración · [Corolario 12.17](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-wald).** Dado $N=n$, $S$ es la suma de $n$ variables independientes de $N$, así que $E(S\mid N=n)=n\mu$ y $E(S\mid N)=N\mu$. La ley de la esperanza total da $E(S)=E(N\mu)=\mu E(N)$. (Para aplicarla con $S$ integrable, se hace primero con $|X_i|$, que da $E\sum_{i\le N}|X_i|=E(N)E|X_1|$, finito si $E(N)<\infty$.)
 
 ∎
 
@@ -275,13 +275,13 @@ $$
 \operatorname{Var}(Y)=E\bigl(\operatorname{Var}(Y\mid X)\bigr)+E(m^2)-E(m)^2=E\bigl(\operatorname{Var}(Y\mid X)\bigr)+\operatorname{Var}(m).
 $$
 
-$m$ tiene segundo momento finito porque, por Cauchy-Schwarz aplicada a la ley condicional, $m(x)^2\le E(Y^2\mid X=x)$, y la esperanza de lo de la derecha es $E(Y^2)$. $\blacksquare$
+$m$ tiene segundo momento finito porque, por Cauchy-Schwarz aplicada a la ley condicional, $m(x)^2\le E(Y^2\mid X=x)$, y la esperanza de lo de la derecha es $E(Y^2)$.
 
 ∎
 
 **Corolario 12.19** (varianza de una suma aleatoria). Con las hipótesis del corolario anterior y $\sigma^2=\operatorname{Var}(X_i)$ y $E(N^2)$ finitos, $\operatorname{Var}(S)=E(N)\,\sigma^2+\operatorname{Var}(N)\,\mu^2$. Si $N\sim\text{Poi}(\lambda)$, $\operatorname{Var}(S)=\lambda\sigma^2+\lambda\mu^2=\lambda E(X^2)$.
 
-**Demostración · [Corolario 12.19](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-var-suma-aleatoria).** $\operatorname{Var}(S\mid N)=N\sigma^2$ y $E(S\mid N)=N\mu$. Por el teorema, $\operatorname{Var}(S)=E(N\sigma^2)+\operatorname{Var}(N\mu)=E(N)\sigma^2+\mu^2\operatorname{Var}(N)$. Para la Poisson, $E(N)=\operatorname{Var}(N)=\lambda$. $\blacksquare$
+**Demostración · [Corolario 12.19](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-var-suma-aleatoria).** $\operatorname{Var}(S\mid N)=N\sigma^2$ y $E(S\mid N)=N\mu$. Por el teorema, $\operatorname{Var}(S)=E(N\sigma^2)+\operatorname{Var}(N\mu)=E(N)\sigma^2+\mu^2\operatorname{Var}(N)$. Para la Poisson, $E(N)=\operatorname{Var}(N)=\lambda$.
 
 ∎
 
@@ -397,7 +397,7 @@ $$
 E\bigl((Y-h)^2\bigr)=E\bigl((Y-m)^2\bigr)+2E\bigl((Y-m)(m-h)\bigr)+E\bigl((m-h)^2\bigr).
 $$
 
-La función $g(X)=m(X)-h(X)$ tiene segundo momento finito (el de $m(X)$ lo es por la demostración de la varianza total), así que $g(X)Y$ es integrable por Cauchy-Schwarz, y [(12.5)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-propiedad) con $h=g$ da $E\bigl(g(X)(Y-m(X))\bigr)=0$. El término cruzado desaparece y queda [(12.7)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-pitagoras). El último sumando es no negativo y vale cero solo si $h(X)=m(X)$ con probabilidad uno. $\blacksquare$
+La función $g(X)=m(X)-h(X)$ tiene segundo momento finito (el de $m(X)$ lo es por la demostración de la varianza total), así que $g(X)Y$ es integrable por Cauchy-Schwarz, y [(12.5)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-propiedad) con $h=g$ da $E\bigl(g(X)(Y-m(X))\bigr)=0$. El término cruzado desaparece y queda [(12.7)](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#eq:prob12-pitagoras). El último sumando es no negativo y vale cero solo si $h(X)=m(X)$ con probabilidad uno.
 
 ∎
 
@@ -421,7 +421,7 @@ $$
 E\bigl((\tilde Y-b\tilde X)^2\bigr)+c^2=\sigma_Y^2-2b\operatorname{Cov}(X,Y)+b^2\sigma_X^2+c^2 .
 $$
 
-Se minimiza con $c=0$ y, completando el cuadrado en $b$, con $b=\operatorname{Cov}(X,Y)/\sigma_X^2$. El valor mínimo es $\sigma_Y^2-\operatorname{Cov}(X,Y)^2/\sigma_X^2=\sigma_Y^2(1-\rho^2)$. $\blacksquare$
+Se minimiza con $c=0$ y, completando el cuadrado en $b$, con $b=\operatorname{Cov}(X,Y)/\sigma_X^2$. El valor mínimo es $\sigma_Y^2-\operatorname{Cov}(X,Y)^2/\sigma_X^2=\sigma_Y^2(1-\rho^2)$.
 
 ∎
 
@@ -475,7 +475,7 @@ cuando es finita en un entorno de $t=0$.
 
 (c) **independencia:** si las coordenadas son independientes, $M_X(t)=\prod_iM_{X_i}(t_i)$; y recíprocamente, si $M_X$ factoriza así en un entorno de cero, las coordenadas son independientes.
 
-**Demostración · [Proposición 12.26](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-fgm-prop).** (a) Es sustituir: $e^{t^\top X}$ con $t=ua$ es $e^{u\,a^\top X}$. (b) Supón $M_X$ finita en el cubo $(-2\delta,2\delta)^n$. Como $e^{\delta|x|}\le e^{\delta x}+e^{-\delta x}$, el producto $e^{\delta\sum_i|X_i|}$ está acotado por una suma de $2^n$ términos $e^{t^\top X}$ con $t\in\{\pm\delta\}^n$, todos integrables. Para $|t_i|<\delta/2$, las derivadas $X_ie^{t^\top X}$ y $X_iX_je^{t^\top X}$ están acotadas por una constante por $e^{\delta\sum_i|X_i|}$, porque $|x|e^{-\delta|x|/2}$ es acotada; por convergencia dominada se puede derivar bajo la esperanza, como en una variable. Derivando $e^{t^\top X}$ respecto de $t_i$ sale $X_ie^{t^\top X}$, y otra vez respecto de $t_j$, $X_iX_je^{t^\top X}$; en $t=0$ quedan $E(X_i)$ y $E(X_iX_j)$. (c) Si son independientes, $e^{t^\top X}=\prod_ie^{t_iX_i}$ es un producto de funciones de variables independientes, y el [Teorema 12.1](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-producto) da el producto de las esperanzas. Para la recíproca, el producto $\prod_iM_{X_i}(t_i)$ es la generatriz de un vector con las mismas marginales y coordenadas independientes; si las dos generatrices coinciden en un entorno de cero, el **teorema de unicidad** para vectores (la generatriz finita cerca de cero determina la ley conjunta) dice que los dos vectores tienen la misma ley, y por lo tanto las coordenadas de $X$ son independientes. La unicidad se enuncia aquí y se demuestra, con la función característica, en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html). $\blacksquare$
+**Demostración · [Proposición 12.26](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-fgm-prop).** (a) Es sustituir: $e^{t^\top X}$ con $t=ua$ es $e^{u\,a^\top X}$. (b) Supón $M_X$ finita en el cubo $(-2\delta,2\delta)^n$. Como $e^{\delta|x|}\le e^{\delta x}+e^{-\delta x}$, el producto $e^{\delta\sum_i|X_i|}$ está acotado por una suma de $2^n$ términos $e^{t^\top X}$ con $t\in\{\pm\delta\}^n$, todos integrables. Para $|t_i|<\delta/2$, las derivadas $X_ie^{t^\top X}$ y $X_iX_je^{t^\top X}$ están acotadas por una constante por $e^{\delta\sum_i|X_i|}$, porque $|x|e^{-\delta|x|/2}$ es acotada; por convergencia dominada se puede derivar bajo la esperanza, como en una variable. Derivando $e^{t^\top X}$ respecto de $t_i$ sale $X_ie^{t^\top X}$, y otra vez respecto de $t_j$, $X_iX_je^{t^\top X}$; en $t=0$ quedan $E(X_i)$ y $E(X_iX_j)$. (c) Si son independientes, $e^{t^\top X}=\prod_ie^{t_iX_i}$ es un producto de funciones de variables independientes, y el [Teorema 12.1](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html#prob12-producto) da el producto de las esperanzas. Para la recíproca, el producto $\prod_iM_{X_i}(t_i)$ es la generatriz de un vector con las mismas marginales y coordenadas independientes; si las dos generatrices coinciden en un entorno de cero, el **teorema de unicidad** para vectores (la generatriz finita cerca de cero determina la ley conjunta) dice que los dos vectores tienen la misma ley, y por lo tanto las coordenadas de $X$ son independientes. La unicidad se enuncia aquí y se demuestra, con la función característica, en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/temario.html).
 
 ∎
 
